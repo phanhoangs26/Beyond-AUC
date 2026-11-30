@@ -8,3 +8,6 @@ release/
 deployment-receipt.json
 scripts/deploy-auth-check.mjs
 scripts/github-repository.mjs
+
+.vercel
+.env*

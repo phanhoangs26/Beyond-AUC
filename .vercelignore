@@ -9,3 +9,6 @@ scripts/browser-qa.mjs
 scripts/browser-faq-qa.mjs
 scripts/author-questions.py
 *.log
+.env
+.env.*
+deployment-receipt.json
