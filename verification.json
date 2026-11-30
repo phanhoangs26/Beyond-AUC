@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": 1104,
+  "formulaImages": 46,
+  "evidenceTablePreviews": 73,
+  "counts": {
+    "lessons": 3,
+    "terms": 74,
+    "profiles": 11,
+    "expressions": 46,
+    "examples": 24,
+    "claims": 47,
+    "gaps": 12,
+    "sourceRecords": 68,
+    "theory": 14,
+    "outline": 14,
+    "questions": 70,
+    "generalQuestions": 60,
+    "criticalQuestions": 10
+  },
+  "sourceInputsVerified": 12,
+  "sourceInputReceipts": 12,
+  "canonicalUnchanged": true,
+  "individualLearnerDataIncluded": false,
+  "scope": "Kiểm đóng gói và truy nguồn nội dung; khi thiếu kho phase2 chỉ kiểm snapshot/assets đã khóa, không nhận vừa kiểm lại nguồn gốc hoặc chạy lại train/rollout/bootstrap."
+}

@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "canonicalSha256": "b8e57193bd76a4fbd4a897ffcb49c643d1becd43eb3cd3a06c873d5b7cfda25f",
+  "inputs": [
+    {
+      "path": "phase2/lessons/01_Bai_toan_va_dong_gop.json",
+      "sha256": "5c62a05ff92849f34aa8946c2f5f806582ab73f6b196413f3a9e80630bda1ad4"
+    },
+    {
+      "path": "phase2/lessons/02_GEG_va_nen_tang_toan.json",
+      "sha256": "4ec553496a074906f46b9a5fff643fe45b284c26c584c9dd17b0c1f9877fe70c"
+    },
+    {
+      "path": "phase2/lessons/03_Doc_ket_qua_BKT_IRT.json",
+      "sha256": "214f55063912469531763b09b0c3e451d1bd8fb295f5128294a69f83a314ef9e"
+    },
+    {
+      "path": "phase2/knowledge_base/glossary_vi.json",
+      "sha256": "6c9365cdd744239d5afc51925fef326664bd0a321a175e4930d86d1101d7415e"
+    },
+    {
+      "path": "phase2/knowledge_base/formula_profiles_vi.json",
+      "sha256": "41aa3509ee16ae17488d7d9c45705a8e89a9e1231039f6bcd97ca41f9be546b4"
+    },
+    {
+      "path": "phase2/knowledge_plan/claim_evidence.json",
+      "sha256": "55c332d5be237b38b89cbc0648ed2b70b6352f6cbe6fa1794b1e016b225b5d6c"
+    },
+    {
+      "path": "phase2/knowledge_plan/evidence_gaps.json",
+      "sha256": "594099cd15ee93daad088058518ee642051f94154c3181ee09a5af3e57ef3f8b"
+    },
+    {
+      "path": "phase2/knowledge_base/source_registry.json",
+      "sha256": "92832070677c6b30237e44f1b9699c1f25334bba1434879933f7a6a8a57d8b19"
+    },
+    {
+      "path": "phase2/knowledge_plan/curriculum_outline.json",
+      "sha256": "c98d07aa22752187102b079593fdbc7f4b84d37cb2958f8cccc836feadbbaf4c"
+    },
+    {
+      "path": "phase2/theory_audit/source_audit_vi.json",
+      "sha256": "3dca516dcb14305ddd1252229f67af69829031d32a5ce3f6e236d8b57139cf72"
+    },
+    {
+      "path": "phase2/lessons/theory_source_addendum.json",
+      "sha256": "1bdeb8cbb7de9689a48f192d5f333a4890e174e6bad7cedb796d6287f7718f10"
+    },
+    {
+      "path": "phase2/theory_audit/web_readiness_vi.json",
+      "sha256": "a8f6499bc44e7bf300a5996fe2eaae5f89c381c2f5293953333fa8828bd7e0b2"
+    }
+  ],
+  "counts": {
+    "lessons": 3,
+    "terms": 74,
+    "profiles": 11,
+    "expressions": 46,
+    "examples": 24,
+    "claims": 47,
+    "gaps": 12,
+    "sourceRecords": 68,
+    "theory": 14,
+    "outline": 14,
+    "questions": 70,
+    "generalQuestions": 60,
+    "criticalQuestions": 10
+  },
+  "questionsSha256": "8e46efb5f852358b492efc36356d7311c6daf8229b30f464a70ec6cb59e63c07",
+  "individualLearnerDataIncluded": false,
+  "originalFilesChanged": false
+}

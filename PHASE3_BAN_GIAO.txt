@@ -1,0 +1,13 @@
+PHASE 3 — CẬP NHẬT HỎI ĐÁP · BẢN 1.1
+
+Đã thêm 60 câu nền tảng và 10 câu phản biện riêng bằng tiếng Việt, có câu trả lời và nguồn.
+Trang #qa có lọc chủ đề, tìm không dấu, mở/thu câu trả lời và liên kết riêng #question/HD-001 hoặc #question/PB-01.
+
+Nội dung nền: 3 bài/26 phần/19 ví dụ trong bài; 74 thuật ngữ; 11 hồ sơ công thức/46 biểu thức/24 ví dụ hồ sơ; 47 kết luận; 73 bảng trích; 14 phiếu lý thuyết; 68 nguồn và 12 mục giới hạn.
+
+Kiểm chứng: npm test, npm run check; qa/faq-browser-verification.json ghi kiểm 70 câu, tìm kiếm, lọc, điều hướng và responsive. qa/ là dữ liệu kiểm cục bộ, không đưa vào repo.
+
+Repo bao gồm toàn bộ mã website, nội dung và assets cần để build. Gói train/raw learner data/weights không thuộc mã website.
+Build độc lập: npm run build:static. Cấu hình Vercel: vercel.json, output dist.
+
+Giới hạn nghiên cứu vẫn được công khai trong câu trả lời. Chưa có thí nghiệm mới khi xây web hoặc tạo FAQ.

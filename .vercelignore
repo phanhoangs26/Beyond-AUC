@@ -1,0 +1,11 @@
+.git
+node_modules
+qa
+release
+tests
+scripts/deploy-auth-check.mjs
+scripts/github-repository.mjs
+scripts/browser-qa.mjs
+scripts/browser-faq-qa.mjs
+scripts/author-questions.py
+*.log

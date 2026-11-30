@@ -1,0 +1,10 @@
+node_modules/
+qa/
+*.log
+.vercel/
+.env
+.env.*
+release/
+deployment-receipt.json
+scripts/deploy-auth-check.mjs
+scripts/github-repository.mjs
