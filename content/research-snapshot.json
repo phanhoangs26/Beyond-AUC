@@ -1314,22 +1314,23 @@
       "kind": "Thiết kế/kết quả/giới hạn theo PDF Revised",
       "status": "Hỗ trợ trong phạm vi bản Revised; chưa tái chạy độc lập",
       "paper_pages": [
-        4
+        4,
+        3
       ],
-      "paper_locator": "Bảng 2; §4.1",
+      "paper_locator": "Bảng 2; §4.1; §3.4",
       "scope": "Mean và sample SD qua năm checkpoint; ASSIST full-test, CSEDM matched learners",
       "unit": "AUC 0–1",
       "inference_family": "Mô tả thiết kế; không phải kiểm định",
       "evidence": [
         {
           "source_id": "REV",
-          "locator": "Bảng 2; §4.1",
+          "locator": "Bảng 2; §4.1; §3.4",
           "filters": {},
           "columns": []
         },
         {
           "source_id": "REV-T2",
-          "locator": "Bảng 2; §4.1",
+          "locator": "Bảng 2; §4.1; §3.4",
           "filters": {},
           "columns": [
             "dataset",
@@ -3503,14 +3504,14 @@
       "paper_pages": [
         7
       ],
-      "paper_locator": "Availability and reproducibility",
+      "paper_locator": "Availability and ethics",
       "scope": "Hash hỗ trợ dựng lại báo cáo từ aggregate",
       "unit": "Theo nội dung kết luận",
       "inference_family": "Mô tả thiết kế; không phải kiểm định",
       "evidence": [
         {
           "source_id": "REV",
-          "locator": "Availability and reproducibility",
+          "locator": "Availability and ethics",
           "filters": {},
           "columns": []
         }
@@ -5333,7 +5334,7 @@
         {
           "latex": "p(1)=b(1-s)+(1-b)g",
           "plain": "Xác suất đúng của observer một KC.",
-          "origin": "Công thức chuẩn viết ra để giải thích tên metric trong PDF; chưa đối chiếu implementation của bản Revised",
+          "origin": "Suy ra trường hợp một KC từ p_BKT ở §3.2; minh họa toán học",
           "source": "Revised tr.3 · §3.2",
           "image": "assets/formulas/CT-03_1.png",
           "displayWidth": 318
@@ -7380,35 +7381,35 @@
       "id": "REV-T1",
       "path": "content/revised/REV-T1.csv",
       "role": "Bảng 1 chép từ PDF Revised; chưa tính lại từ raw outputs",
-      "sha256": "f414f73f368121d9078bb033815583a8cc0f8500d215c22149db622c8793c0a6",
+      "sha256": "e25d860ab002369c5d6cb804a28c7127b1daf2b156014bb7387f802a247fb350",
       "download": "documents/REV-T1.csv"
     },
     {
       "id": "REV-T2",
       "path": "content/revised/REV-T2.csv",
       "role": "Bảng 2 chép từ PDF Revised; chưa tính lại từ raw outputs",
-      "sha256": "06b075c7e2f3fa63e82078df3029f2daae323a7ec9a9dbf4b73da6ff050bc189",
+      "sha256": "0dbd8debccc65beef2717dba24acf7a380475e4f87c7f43844b60f3b7ed5ec70",
       "download": "documents/REV-T2.csv"
     },
     {
       "id": "REV-T3",
       "path": "content/revised/REV-T3.csv",
       "role": "Bảng 3 chép từ PDF Revised; chưa tính lại từ raw outputs",
-      "sha256": "32c18bf33231853965e5e09c04f23faa98a59257c16ecf76782267252398542b",
+      "sha256": "eafa934c45307bb2dc3029434c0bab026acbf6d344a8745ca6be76d2112f83c6",
       "download": "documents/REV-T3.csv"
     },
     {
       "id": "REV-T4",
       "path": "content/revised/REV-T4.csv",
       "role": "Bảng 4 chép từ PDF Revised; chưa tính lại từ raw outputs",
-      "sha256": "ccddc4b2ee580ec0d8b20ccd3de41ce661d249fb2bbb3543a46645305b06feea",
+      "sha256": "e89b14cf9900abc960c0ab038b1be1ebb0901660cb42c21055aeb0f7cd374ba0",
       "download": "documents/REV-T4.csv"
     },
     {
       "id": "REV-T5",
       "path": "content/revised/REV-T5.csv",
       "role": "Bảng 5 chép từ PDF Revised; chưa tính lại từ raw outputs",
-      "sha256": "56ec462d508fe68f8e0e2f8c3afba87e29f7085cd3951157dac98601db0275cc",
+      "sha256": "29136b1de8df7ed35f2cdb4aa1134b4fcf734d1f84b4bbf773d6df5c71e291b7",
       "download": "documents/REV-T5.csv"
     }
   ],

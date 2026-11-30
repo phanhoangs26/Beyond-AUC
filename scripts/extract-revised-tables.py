@@ -43,7 +43,7 @@ assert len(t5)==8
 tables={'REV-T1':t1,'REV-T2':t2,'REV-T3':t3,'REV-T4':t4,'REV-T5':t5}
 for key,rows in tables.items():
  with (O/(key+'.csv')).open('w',encoding='utf8',newline='') as f:
-  w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
+  w=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator='\n');w.writeheader();w.writerows(rows)
 (O/'tables.json').write_text(json.dumps(tables,ensure_ascii=False,indent=2),encoding='utf8')
 receipt={'source':'Beyond_AUC_Revised.pdf','sha256':d['sha256'],'method':'Bảng 2–5 trích từ text PDF và giữ số đã in; Bảng 1 chép có kiểm đọc. Đã đối chiếu ảnh trang 2,4,5,6. Không phải tính lại từ train outputs.','rows':{k:len(v) for k,v in tables.items()},'geg_positive_CIs':sum(r['geg_low']>0 for r in t3),'pairwise_CIs_excluding_zero':sum(r['low']>0 or r['high']<0 for r in t4)}
 (O/'table-extraction-receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf8')

@@ -122,7 +122,7 @@ formula(2,'Brier, RMSE và ECE10',2,'§3.1',[
 formula(3,'Một bước BKT: belief, đáp án và học',3,'§3.2',[
  'BKT phân biệt belief b và trạng thái z. Các biểu thức Bayes dưới đây là ví dụ chuẩn một KC để hiểu cập nhật, không thay cho implementation multi-KC factorized của paper.',
  'Cập nhật belief sau đáp án rồi chuyển học không quên. BKT của nghiên cứu fit development, không lấy tham số ví dụ này làm fitted parameter.'],[
- (r'p(1)=b(1-s)+(1-b)g','Xác suất đúng của observer một KC.',standard),
+ (r'p(1)=b(1-s)+(1-b)g','Xác suất đúng của observer một KC.','Suy ra trường hợp một KC từ p_BKT ở §3.2; minh họa toán học'),
  (r'b^{+}=\frac{b(1-s)}{b(1-s)+(1-b)g}','Posterior nếu đáp án đúng.',illustration),
  (r'b^{-}=\frac{bs}{bs+(1-b)(1-g)}','Posterior nếu đáp án sai.',illustration),
  (r'b_{\mathrm{next}}=b^{\mathrm{post}}+(1-b^{\mathrm{post}})T','Sau quan sát, KC chưa biết có thể học với xác suất T.',illustration)],
