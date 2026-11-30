@@ -19,6 +19,8 @@ Chỉ dùng `Beyond_AUC_Revised.pdf`, 8 trang, SHA-256 `1a6c55ba7b8946cdf8ddce58
 
 ## Các điểm kiểm đọc quan trọng
 
+Biên tập lại mục hỏi đáp theo yêu cầu luyện bảo vệ: 60 câu đơn giản về mục tiêu, mô hình, dữ liệu, cách chọn bài, đánh giá và kết luận; 10 câu phản biện đều hỏi “Vì sao…”. Mỗi câu chỉ hiện một trả lời ngắn, bỏ các khối giải thích/bằng chứng/đề xuất lặp lại. Giữ citation Revised trong mục nguồn thu gọn và giữ nguyên các bảng kết quả.
+
 - Bank câu/KC: ASSIST2009 13.814/118, ASSIST2017 488/83, CSEDM 50/18.
 - Primary cohort 531/337/101; sensitivity cohort 354/330/100; không tráo hai nhóm.
 - World duy nhất được nghiên cứu: BKT development-fitted, không quên; primary warm-up 10/horizon 30/menu 8/seed42.

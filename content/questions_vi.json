@@ -1,30 +1,30 @@
 {
-  "version": 4,
+  "version": 5,
   "canonical_source": "Beyond_AUC_Revised.pdf",
   "canonical_sha256": "1a6c55ba7b8946cdf8ddce58631476167b1af296972d26d461275fd162657784",
   "language": "vi",
-  "critical_priority_note": "Thứ tự do biên tập để luyện bảo vệ; không phải xếp hạng điểm yếu bằng thí nghiệm. Phần khắc phục là đề xuất chưa thực hiện.",
+  "answer_style": "direct",
+  "critical_priority_note": "10 câu “Vì sao…” để luyện trả lời hội đồng; câu trả lời ngắn theo phạm vi bản Revised.",
   "questions": [
     {
       "id": "HD-001",
       "kind": "general",
-      "category": "Thiết kế và dữ liệu",
-      "question": "Beyond AUC nghiên cứu gì?",
-      "short_answer": "Nghiên cứu xem mô hình dự đoán đúng tốt hơn có giúp chọn chuỗi bài luyện tốt hơn trong BKT simulator hay không.",
+      "category": "Hiểu đề tài",
+      "question": "Nghiên cứu Beyond AUC để làm gì?",
+      "short_answer": "Để kiểm tra mô hình dự đoán học viên trả lời đúng tốt hơn có giúp chọn bài luyện tốt hơn hay không. Nhóm đánh giá điều này trong môi trường mô phỏng.",
       "answer": [
-        "DKT, SAKT, AKT và simpleKT; ba bộ dữ liệu.",
-        "Không phải kiến trúc KT mới và chưa đo lợi ích học trên người thật."
+        "Để kiểm tra mô hình dự đoán học viên trả lời đúng tốt hơn có giúp chọn bài luyện tốt hơn hay không. Nhóm đánh giá điều này trong môi trường mô phỏng."
       ],
       "claim_ids": [
-        "KL-01"
+        "KL-01",
+        "KL-47"
       ],
       "formula_ids": [],
-      "term_ids": [
-        "TN-001",
-        "TN-002"
-      ],
+      "term_ids": [],
       "gap_ids": [
-        "TH-01"
+        "TH-01",
+        "TH-02",
+        "TH-05"
       ],
       "lesson_ids": [
         "P2-L01"
@@ -37,1685 +37,7 @@
           "paper_pages": [
             1
           ]
-        }
-      ]
-    },
-    {
-      "id": "HD-002",
-      "kind": "general",
-      "category": "Thiết kế và dữ liệu",
-      "question": "Vì sao dùng cả năm checkpoint của mỗi mô hình?",
-      "short_answer": "Để khảo sát đủ năm checkpoint theo protocol, thay vì chọn một fold thuận lợi cho sequencing.",
-      "answer": [
-        "Tách learner development/test xấp xỉ 80/20.",
-        "Năm fold không phải năm training seed độc lập; train chồng lấn và test dùng chung."
-      ],
-      "claim_ids": [
-        "KL-02"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-012",
-        "TN-013"
-      ],
-      "gap_ids": [
-        "TH-05"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-02",
-          "locator": "§3.1",
-          "paper_pages": [
-            2
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-003",
-      "kind": "general",
-      "category": "Thiết kế và dữ liệu",
-      "question": "Test cohort, primary cohort và sensitivity cohort có giống nhau?",
-      "short_answer": "Không. Bảng 1 tách rõ ba nhóm; phải dùng đúng mẫu khi đọc mean và CI.",
-      "answer": [
-        "ASSIST2009, ASSIST2017, CSEDM.",
-        "Đơn vị event và điều kiện lọc khác nhau giữa các dataset."
-      ],
-      "claim_ids": [
-        "KL-03"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-010",
-        "TN-016",
-        "TN-017"
-      ],
-      "gap_ids": [
-        "TH-07"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-03",
-          "locator": "Bảng 1",
-          "paper_pages": [
-            2
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-004",
-      "kind": "general",
-      "category": "Thiết kế và dữ liệu",
-      "question": "ASSIST2009 có dùng scaffolding trong bank chọn bài không?",
-      "short_answer": "Không. Main/scaffolding vào prediction, nhưng bank chọn bài chỉ main problems.",
-      "answer": [
-        "Corrected collapsed skill-builder; bỏ thiếu KC và chuỗi dưới ba event.",
-        "Lọc thiếu KC có tính chọn lọc; không mô tả mọi học viên gốc."
-      ],
-      "claim_ids": [
-        "KL-04"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-008",
-        "TN-014"
-      ],
-      "gap_ids": [
-        "TH-07"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-04",
-          "locator": "§3.1",
-          "paper_pages": [
-            2
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-005",
-      "kind": "general",
-      "category": "Thiết kế và dữ liệu",
-      "question": "Một event ASSIST2017 là một bài hoàn chỉnh?",
-      "short_answer": "Không nhất thiết. Paper giữ từng action, gồm hints và retries.",
-      "answer": [
-        "Sắp theo action_num; giải quyết xung đột khóa problem.",
-        "Action không tương đương một lần giải bài hoàn chỉnh."
-      ],
-      "claim_ids": [
-        "KL-05"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-008"
-      ],
-      "gap_ids": [
-        "TH-07"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-05",
-          "locator": "§3.1",
-          "paper_pages": [
-            2
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-006",
-      "kind": "general",
-      "category": "Thiết kế và dữ liệu",
-      "question": "CSEDM có dùng source code của bài nộp làm input?",
-      "short_answer": "Không. Paper dùng tương tác Run.Program đầu tiên và nhãn Score=1; source code không là input.",
-      "answer": [
-        "Sắp theo ProgSnap2Order.",
-        "Còn 20 đảo thứ tự timestamp và chưa rõ thời điểm công bố score."
-      ],
-      "claim_ids": [
-        "KL-06"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-008",
-        "TN-071"
-      ],
-      "gap_ids": [
-        "TH-08"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-06",
-          "locator": "§3.1",
-          "paper_pages": [
-            2
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-007",
-      "kind": "general",
-      "category": "Thiết kế và dữ liệu",
-      "question": "Một câu nhiều KC được chấm thế nào?",
-      "short_answer": "Event được mở rộng thành token và chấm ở KC đầu tiên trước đáp án; đây là proxy có phụ thuộc thứ tự.",
-      "answer": [
-        "Mọi scorer nhận KC/response; AKT và simpleKT còn nhận QID; context tối đa 200 token.",
-        "Đây là proxy phụ thuộc thứ tự, không phải hợp nhất mọi KC."
-      ],
-      "claim_ids": [
-        "KL-07"
-      ],
-      "formula_ids": [
-        "CT-04"
-      ],
-      "term_ids": [
-        "TN-006",
-        "TN-022"
-      ],
-      "gap_ids": [
-        "TH-09"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-07",
-          "locator": "§3.1",
-          "paper_pages": [
-            2
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-008",
-      "kind": "general",
-      "category": "Thiết kế và dữ liệu",
-      "question": "Khác biệt model có thể quy hoàn toàn cho kiến trúc không?",
-      "short_answer": "Chưa thể. Ngân sách huấn luyện và cấu hình của các model không bằng nhau.",
-      "answer": [
-        "pyKT eec087e, Adam, training seed 42; ASSIST tối đa 30 epoch, CSEDM tối đa 100.",
-        "Cần supplement để so khớp đủ heads/blocks/dropout và cấu hình."
-      ],
-      "claim_ids": [
-        "KL-08"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-067"
-      ],
-      "gap_ids": [
-        "TH-10"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-08",
-          "locator": "§3.2",
-          "paper_pages": [
-            2
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-009",
-      "kind": "general",
-      "category": "Môi trường và policy",
-      "question": "BKT world được fit trên tập nào?",
-      "short_answer": "Development, với sáu vòng pooled EM, prior count shrinkage 150 và không quên.",
-      "answer": [
-        "Bốn tham số mỗi KC: initial mastery, guess, slip, learning.",
-        "PDF không cung cấp đủ công thức EM/shrinkage và tham số để tái lập độc lập."
-      ],
-      "claim_ids": [
-        "KL-09"
-      ],
-      "formula_ids": [
-        "CT-03",
-        "CT-04"
-      ],
-      "term_ids": [
-        "TN-023",
-        "TN-033",
-        "TN-034"
-      ],
-      "gap_ids": [
-        "TH-02",
-        "TH-10"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-09",
-          "locator": "§3.2",
-          "paper_pages": [
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-010",
-      "kind": "general",
-      "category": "Môi trường và policy",
-      "question": "Belief b, mastery z và p̂ neural khác nhau thế nào?",
-      "short_answer": "b là niềm tin mastery, z là trạng thái nhị phân của world, p̂ là xác suất đáp án do neural scorer dự đoán.",
-      "answer": [
-        "Warm-up cập nhật belief, rồi lấy mẫu trạng thái mastery khởi đầu.",
-        "Không gọi xác suất dự đoán neural là mastery thật."
-      ],
-      "claim_ids": [
-        "KL-10"
-      ],
-      "formula_ids": [
-        "CT-03",
-        "CT-04"
-      ],
-      "term_ids": [
-        "TN-024",
-        "TN-025",
-        "TN-036"
-      ],
-      "gap_ids": [
-        "TH-02"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-10",
-          "locator": "§3.2",
-          "paper_pages": [
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-011",
-      "kind": "general",
-      "category": "Môi trường và policy",
-      "question": "World multi-KC có giống observer không?",
-      "short_answer": "Không. World kiểm mọi z cần thiết; observer dùng tích belief và cập nhật factorized xấp xỉ.",
-      "answer": [
-        "Đúng với xác suất 1−slip trung bình nếu mọi KC đã biết, ngược lại guess trung bình.",
-        "Không phải posterior joint chính xác cho mọi KC."
-      ],
-      "claim_ids": [
-        "KL-11"
-      ],
-      "formula_ids": [
-        "CT-04"
-      ],
-      "term_ids": [
-        "TN-031",
-        "TN-032",
-        "TN-035"
-      ],
-      "gap_ids": [
-        "TH-02",
-        "TH-09"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-11",
-          "locator": "§3.2",
-          "paper_pages": [
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-012",
-      "kind": "general",
-      "category": "Môi trường và policy",
-      "question": "Rollout chính dùng cấu hình nào?",
-      "short_answer": "Warm-up 10 event, horizon 30, menu 8 và simulation seed 42.",
-      "answer": [
-        "Bank development phải biết ở mọi fold; ASSIST không bỏ qua event unknown để đủ warm-up.",
-        "Lịch sử sau warm-up là đáp án tổng hợp; menu giữa các policy có thể phân kỳ."
-      ],
-      "claim_ids": [
-        "KL-12"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-018",
-        "TN-019",
-        "TN-066"
-      ],
-      "gap_ids": [
-        "TH-01",
-        "TH-05"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-12",
-          "locator": "§3.3",
-          "paper_pages": [
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-013",
-      "kind": "general",
-      "category": "Môi trường và policy",
-      "question": "TC và GEG khác nhau ở đâu?",
-      "short_answer": "TC tìm p̂ gần 0,70; GEG tối đa (1−p̂) nhân mean learning probability T của KC câu.",
-      "answer": [
-        "Predictor đóng băng làm scorer trong menu.",
-        "GEG là heuristic, không phải expected gain chính xác hay tối ưu dài hạn."
-      ],
-      "claim_ids": [
-        "KL-13"
-      ],
-      "formula_ids": [
-        "CT-05",
-        "CT-06"
-      ],
-      "term_ids": [
-        "TN-037",
-        "TN-038"
-      ],
-      "gap_ids": [
-        "TH-02"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-13",
-          "locator": "§3.3; Eq. (2)",
-          "paper_pages": [
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-014",
-      "kind": "general",
-      "category": "Môi trường và policy",
-      "question": "Mastery learning có dừng khi đạt ngưỡng 0,95 không?",
-      "short_answer": "Không. Ngưỡng dùng để chấm câu; khi mọi score bằng 0 vẫn chọn tiếp đến horizon cố định.",
-      "answer": [
-        "Chọn trong menu hiện tại.",
-        "Không có thực nghiệm stopping/tiết kiệm số câu trong bản Revised."
-      ],
-      "claim_ids": [
-        "KL-14"
-      ],
-      "formula_ids": [
-        "CT-08"
-      ],
-      "term_ids": [
-        "TN-040"
-      ],
-      "gap_ids": [],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-14",
-          "locator": "§3.3",
-          "paper_pages": [
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-015",
-      "kind": "general",
-      "category": "Môi trường và policy",
-      "question": "Vì sao oracle không bảo đảm thắng Random?",
-      "short_answer": "Oracle là myopic: tối đa score tức thời trong menu, không tối ưu realized gain của cả horizon.",
-      "answer": [
-        "Oracle nhìn z, có lợi thế thông tin.",
-        "Không bảo đảm lớn nhất về utility hiện thực sau toàn bộ horizon."
-      ],
-      "claim_ids": [
-        "KL-15"
-      ],
-      "formula_ids": [
-        "CT-08"
-      ],
-      "term_ids": [
-        "TN-041"
-      ],
-      "gap_ids": [
-        "TH-02"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-15",
-          "locator": "§3.3",
-          "paper_pages": [
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-016",
-      "kind": "general",
-      "category": "Môi trường và policy",
-      "question": "Utility và N được định nghĩa thế nào?",
-      "short_answer": "U là phần tăng KC mastery trong bank. N là gain so Random chia oracle gap, chỉ khi gap dương.",
-      "answer": [
-        "ΔU là mean utility policy trừ mean Random; N không clipping.",
-        "KC chỉ xuất hiện trong warm-up nằm ngoài mẫu số; không đổi sang số câu hoặc probe correctness."
-      ],
-      "claim_ids": [
-        "KL-16"
-      ],
-      "formula_ids": [
-        "CT-07"
-      ],
-      "term_ids": [
-        "TN-044",
-        "TN-045",
-        "TN-046"
-      ],
-      "gap_ids": [],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-16",
-          "locator": "§3.3; Eq. (1)",
-          "paper_pages": [
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-017",
-      "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Vì sao cần cả AUC, Brier, ECE và Rank?",
-      "short_answer": "Chúng mô tả phân biệt, sai số xác suất, calibration và ranking trong learner; không cái nào tự là utility.",
-      "answer": [
-        "Rank là AUC trong learner gộp theo số cặp; ECE dùng 10 bin độ rộng bằng nhau.",
-        "Rank không đo xếp hạng menu phản thực; RMSE=√Brier nên tương quan thứ hạng của chúng dư thừa."
-      ],
-      "claim_ids": [
-        "KL-17"
-      ],
-      "formula_ids": [
-        "CT-01",
-        "CT-02"
-      ],
-      "term_ids": [
-        "TN-049",
-        "TN-050",
-        "TN-052",
-        "TN-054"
-      ],
-      "gap_ids": [],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-17",
-          "locator": "§3.1",
-          "paper_pages": [
-            2
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-018",
-      "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Model nào có mean AUC cao nhất?",
-      "short_answer": "AKT trên cả ba dataset của Bảng 2; đó là thứ hạng mean, chưa là kiểm định ưu thế cặp.",
-      "answer": [
-        "Mean và sample SD qua năm checkpoint; ASSIST full-test, CSEDM matched learners.",
-        "Thứ hạng số học không phải kiểm định ưu thế cặp."
-      ],
-      "claim_ids": [
-        "KL-18"
-      ],
-      "formula_ids": [
-        "CT-01"
-      ],
-      "term_ids": [
-        "TN-049",
-        "TN-056"
-      ],
-      "gap_ids": [],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-18",
-          "locator": "Bảng 2; §4.1; §3.4",
-          "paper_pages": [
-            4,
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-019",
-      "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Model AUC tốt nhất có ECE tốt nhất luôn không?",
-      "short_answer": "Không. Mean ECE tốt nhất là DKT trên ASSIST2009/CSEDM và simpleKT trên ASSIST2017.",
-      "answer": [
-        "Chỉ so sánh mean ECE được in.",
-        "Không suy calibration tốt sẽ tạo utility cao hơn."
-      ],
-      "claim_ids": [
-        "KL-19"
-      ],
-      "formula_ids": [
-        "CT-02"
-      ],
-      "term_ids": [
-        "TN-052",
-        "TN-053"
-      ],
-      "gap_ids": [
-        "TH-06"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-19",
-          "locator": "Bảng 2",
-          "paper_pages": [
-            4
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-020",
-      "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Rank tốt nhất thuộc model nào?",
-      "short_answer": "simpleKT trên ASSIST2009; AKT trên ASSIST2017 và CSEDM, theo mean Bảng 2.",
-      "answer": [
-        "Pair-weighted within-learner AUC trên câu đã ghi nhận.",
-        "Không thay cho đánh giá menu chọn bài."
-      ],
-      "claim_ids": [
-        "KL-20"
-      ],
-      "formula_ids": [
-        "CT-01"
-      ],
-      "term_ids": [
-        "TN-054"
-      ],
-      "gap_ids": [],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-20",
-          "locator": "Bảng 2",
-          "paper_pages": [
-            4
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-021",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "Kết quả 8/12 GEG có nghĩa gì?",
-      "short_answer": "Tám tổ hợp model–dataset có CI learner-paired ΔU hoàn toàn dương; cả tám đều thuộc ASSIST.",
-      "answer": [
-        "Primary seed 42; ΔU=0,00089–0,00202 ở tám cell ASSIST.",
-        "CI chưa điều chỉnh nhiều so sánh; chưa phải lợi ích trên người thật."
-      ],
-      "claim_ids": [
-        "KL-21"
-      ],
-      "formula_ids": [
-        "CT-07",
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-045",
-        "TN-058"
-      ],
-      "gap_ids": [
-        "TH-01",
-        "TH-04"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-21",
-          "locator": "§4.1; Bảng 3",
-          "paper_pages": [
-            4,
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-022",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "GEG trên ASSIST2009 tăng bao nhiêu so Random?",
-      "short_answer": "Mean ΔU: AKT 0,00176; DKT 0,00089; SAKT 0,00182; simpleKT 0,00093.",
-      "answer": [
-        "Cohort chính 531 learner; seed 42.",
-        "Các CI này so với Random, không trực tiếp kiểm định hai kiến trúc."
-      ],
-      "claim_ids": [
-        "KL-22"
-      ],
-      "formula_ids": [
-        "CT-07"
-      ],
-      "term_ids": [
-        "TN-045"
-      ],
-      "gap_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-22",
-          "locator": "Bảng 3",
-          "paper_pages": [
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-023",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "GEG trên ASSIST2017 tăng bao nhiêu so Random?",
-      "short_answer": "Mean ΔU: AKT 0,00202; DKT 0,00201; SAKT 0,00171; simpleKT 0,00178.",
-      "answer": [
-        "Cohort chính 337 learner; seed 42.",
-        "Gần nhau về mean không chứng minh tương đương."
-      ],
-      "claim_ids": [
-        "KL-23"
-      ],
-      "formula_ids": [
-        "CT-07"
-      ],
-      "term_ids": [
-        "TN-045"
-      ],
-      "gap_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-23",
-          "locator": "Bảng 3",
-          "paper_pages": [
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-024",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "CSEDM đã chứng minh GEG hoặc TC tốt hơn Random chưa?",
-      "short_answer": "Chưa. Không CI của bốn neural scorer loại trừ 0 trong Bảng 3.",
-      "answer": [
-        "Cohort chính 101 learner; seed 42.",
-        "Chưa đủ bằng chứng cải thiện hoặc tác hại; không chứng minh mọi policy bằng nhau."
-      ],
-      "claim_ids": [
-        "KL-24"
-      ],
-      "formula_ids": [
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-058",
-        "TN-062",
-        "TN-071"
-      ],
-      "gap_ids": [
-        "TH-08"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-24",
-          "locator": "Bảng 3",
-          "paper_pages": [
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-025",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "Có thể nói TC luôn tệ hơn Random không?",
-      "short_answer": "Không. TC ASSIST2009 chưa phân định; SAKT–TC ASSIST2017 còn có CI dương.",
-      "answer": [
-        "SAKT–TC ASSIST2017: 0,00084 [0,00011; 0,00157].",
-        "Không kết luận TC luôn kém Random."
-      ],
-      "claim_ids": [
-        "KL-25"
-      ],
-      "formula_ids": [
-        "CT-05"
-      ],
-      "term_ids": [
-        "TN-037",
-        "TN-060"
-      ],
-      "gap_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-25",
-          "locator": "§4.1; Bảng 3",
-          "paper_pages": [
-            4,
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-026",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "Tại sao N của CSEDM là NA?",
-      "short_answer": "Oracle gap=0,14191−0,14356=−0,00165, không dương nên N không xác định theo Eq. (1).",
-      "answer": [
-        "N chỉ dùng oracle gap dương.",
-        "Không ghi N=0, không lấy trị tuyệt đối mẫu số và không gọi oracle là trần."
-      ],
-      "claim_ids": [
-        "KL-26"
-      ],
-      "formula_ids": [
-        "CT-07"
-      ],
-      "term_ids": [
-        "TN-046",
-        "TN-047"
-      ],
-      "gap_ids": [
-        "TH-08"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-26",
-          "locator": "§4.1; Bảng 3",
-          "paper_pages": [
-            4,
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-027",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "Các baseline trên ASSIST2009 có mean utility thế nào?",
-      "short_answer": "Random 0,00723; myopic oracle 0,02238; mastery learning 0,01251.",
-      "answer": [
-        "Cohort và rollout chính; các mean in trong PDF.",
-        "Thứ hạng mean chưa cung cấp CI riêng cho mọi so sánh baseline."
-      ],
-      "claim_ids": [
-        "KL-27"
-      ],
-      "formula_ids": [
-        "CT-07",
-        "CT-08"
-      ],
-      "term_ids": [
-        "TN-039",
-        "TN-040",
-        "TN-041"
-      ],
-      "gap_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-27",
-          "locator": "§4.1",
-          "paper_pages": [
-            4
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-028",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "Mastery learning thấp hơn Random ở ASSIST2017 đã là bằng chứng kém hơn?",
-      "short_answer": "Chưa. Mean 0,00225 thấp hơn 0,00265, nhưng paper chưa cho CI riêng của contrast đó.",
-      "answer": [
-        "Cohort và rollout chính; các mean in trong PDF.",
-        "Mastery learning thấp hơn Random về mean chưa đủ chứng minh kém hơn có ý nghĩa."
-      ],
-      "claim_ids": [
-        "KL-28"
-      ],
-      "formula_ids": [
-        "CT-08",
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-040",
-        "TN-058"
-      ],
-      "gap_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-28",
-          "locator": "§4.1",
-          "paper_pages": [
-            4
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-029",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "Đã có BKT-scored TC/GEG cho cả ba dataset chưa?",
-      "short_answer": "Chưa. Chỉ CSEDM được báo; cả hai CI CSEDM so Random chứa 0.",
-      "answer": [
-        "GEG 0,00550 [−0,01597; 0,02640]; TC −0,02035 [−0,03960; 0,00055]; 1.000 draws.",
-        "Chưa có BKT-scored ASSIST2009/2017; không suy scorer neural thắng BKT."
-      ],
-      "claim_ids": [
-        "KL-29"
-      ],
-      "formula_ids": [
-        "CT-05",
-        "CT-06"
-      ],
-      "term_ids": [
-        "TN-035"
-      ],
-      "gap_ids": [
-        "TH-03"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-29",
-          "locator": "§3.3; §4.1",
-          "paper_pages": [
-            3,
-            4
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-030",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "Muốn so AKT và SAKT phải mở bảng nào?",
-      "short_answer": "Bảng 4: contrast GEG A−B ghép cặp theo learner; không dùng hai CI so Random thay contrast.",
-      "answer": [
-        "Effect A−B; âm ủng hộ B; gộp năm fold trong learner trước bootstrap.",
-        "Không điều chỉnh multiplicity; CI chứa 0 không phải kiểm định equivalence."
-      ],
-      "claim_ids": [
-        "KL-30"
-      ],
-      "formula_ids": [
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-061"
-      ],
-      "gap_ids": [
-        "TH-04"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-30",
-          "locator": "Bảng 4",
-          "paper_pages": [
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-031",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "ASSIST2009 có thể xếp hạng nghiêm ngặt cả bốn model không?",
-      "short_answer": "Chưa. AKT/SAKT cao hơn DKT/simpleKT theo bốn CI, nhưng hai cặp còn lại chứa 0.",
-      "answer": [
-        "SAKT−DKT 0,00092 [0,00047; 0,00140]; SAKT−simpleKT 0,00089 [0,00043; 0,00133].",
-        "AKT−SAKT và DKT−simpleKT chứa 0; không xếp được thứ tự nghiêm ngặt cả bốn."
-      ],
-      "claim_ids": [
-        "KL-31"
-      ],
-      "formula_ids": [
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-061",
-        "TN-062"
-      ],
-      "gap_ids": [
-        "TH-04"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-31",
-          "locator": "Bảng 4; §4.1",
-          "paper_pages": [
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-032",
-      "kind": "general",
-      "category": "Kết quả và diễn giải",
-      "question": "ASSIST2017 có model thắng mọi model khác về GEG chưa?",
-      "short_answer": "Chưa. Không contrast model nào có CI loại trừ 0, dù mean có khác nhau.",
-      "answer": [
-        "Mười hai contrast; âm/dương theo A−B.",
-        "Không thiết lập mô hình thắng phổ quát và không chứng minh tương đương."
-      ],
-      "claim_ids": [
-        "KL-32"
-      ],
-      "formula_ids": [
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-062"
-      ],
-      "gap_ids": [
-        "TH-04"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-32",
-          "locator": "Bảng 4",
-          "paper_pages": [
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-033",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "AUC–utility primary tương quan thế nào?",
-      "short_answer": "Spearman ρ=0,021 trên ASSIST2009 và 0,464 trên ASSIST2017; cần đọc cả bất định.",
-      "answer": [
-        "20 checkpoint phụ thuộc trên mỗi dataset; seed 42.",
-        "ρ dương của ASSIST2017 chưa bền theo cách resample kiến trúc và seed."
-      ],
-      "claim_ids": [
-        "KL-33"
-      ],
-      "formula_ids": [
-        "CT-11"
-      ],
-      "term_ids": [
-        "TN-063"
-      ],
-      "gap_ids": [
-        "TH-05",
-        "TH-06"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-33",
-          "locator": "§4.2; Bảng 5",
-          "paper_pages": [
-            5,
-            6
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-034",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Vì sao kết luận tương quan dương trên ASSIST2017 chưa vững?",
-      "short_answer": "Fold-block CI dương, nhưng architecture-block CI [−0,500;0,764] chứa 0; ba seed còn làm đổi dấu.",
-      "answer": [
-        "Năm block fold so với bốn block kiến trúc.",
-        "Chỉ bốn kiến trúc; cả hai cách vẫn không loại bỏ phụ thuộc do test chung/train chồng lấn."
-      ],
-      "claim_ids": [
-        "KL-34"
-      ],
-      "formula_ids": [
-        "CT-11"
-      ],
-      "term_ids": [
-        "TN-064",
-        "TN-065"
-      ],
-      "gap_ids": [
-        "TH-05"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-34",
-          "locator": "Bảng 5",
-          "paper_pages": [
-            6
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-035",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "ECE–GEG dương có nghĩa calibration tốt tạo gain cao?",
-      "short_answer": "Không. ECE càng thấp càng tốt; tương quan dương với ECE là cùng chiều với lỗi calibration.",
-      "answer": [
-        "Brier/ECE thấp tốt hơn; AUC/Rank cao tốt hơn.",
-        "ASSIST2017 ECE–GEG ρ=0,295 là cùng chiều với lỗi calibration, không gọi đó là chất lượng tốt hơn."
-      ],
-      "claim_ids": [
-        "KL-35"
-      ],
-      "formula_ids": [
-        "CT-02",
-        "CT-11"
-      ],
-      "term_ids": [
-        "TN-052",
-        "TN-063"
-      ],
-      "gap_ids": [
-        "TH-06"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-35",
-          "locator": "§4.2; Bảng 5",
-          "paper_pages": [
-            5,
-            6
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-036",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Vì sao không có tương quan CSEDM trong Bảng 5?",
-      "short_answer": "Paper loại CSEDM vì utility resolution thấp và oracle gap không ổn định.",
-      "answer": [
-        "Chỉ ASSIST2009/2017 có Bảng 5 và Figure 1.",
-        "Không tạo ρ CSEDM từ các mean của Bảng 2/3."
-      ],
-      "claim_ids": [
-        "KL-36"
-      ],
-      "formula_ids": [
-        "CT-11"
-      ],
-      "term_ids": [
-        "TN-071"
-      ],
-      "gap_ids": [
-        "TH-08"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-36",
-          "locator": "§3.4; chú thích Bảng 5",
-          "paper_pages": [
-            3,
-            6
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-037",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "11 scenario sensitivity gồm những gì?",
-      "short_answer": "Base; guess/slip/T riêng ±50%; hai warm-up; hai horizon, với ba simulation seed 42–44.",
-      "answer": [
-        "Base; guess/slip/learning riêng ±50%; hai warm-up; hai horizon.",
-        "Đổi tham số trong một BKT world không phải độc lập nhiều simulator."
-      ],
-      "claim_ids": [
-        "KL-37"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-066",
-        "TN-068",
-        "TN-069"
-      ],
-      "gap_ids": [
-        "TH-02",
-        "TH-05"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-37",
-          "locator": "Bảng 1; §3.4",
-          "paper_pages": [
-            2,
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-038",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Trung bình ba seed có giữ tương quan AUC–GEG dương không?",
-      "short_answer": "Không. ρ trở thành −0,099 và −0,295 ở hai ASSIST, nhưng cả CI vẫn chứa 0.",
-      "answer": [
-        "Fold-block CI tương ứng [−0,351; 0,140] và [−0,519; 0,093].",
-        "Cả hai CI chứa 0; không kết luận AUC cao gây utility thấp."
-      ],
-      "claim_ids": [
-        "KL-38"
-      ],
-      "formula_ids": [
-        "CT-11"
-      ],
-      "term_ids": [
-        "TN-063",
-        "TN-066"
-      ],
-      "gap_ids": [
-        "TH-05",
-        "TH-06"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-38",
-          "locator": "§4.2",
-          "paper_pages": [
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-039",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Bridge 330 learner ASSIST2017 giúp kiểm gì?",
-      "short_answer": "Giữ cùng cohort vẫn thấy dấu dương seed42 thành âm khi gộp ba seed; đổi cohort không giải thích toàn bộ.",
-      "answer": [
-        "Giữ cohort để kiểm ảnh hưởng đổi mẫu.",
-        "Loại trừ đổi cohort là lời giải thích duy nhất; chưa xác định cơ chế nhân quả."
-      ],
-      "claim_ids": [
-        "KL-39"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-070"
-      ],
-      "gap_ids": [
-        "TH-06"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-39",
-          "locator": "§4.2",
-          "paper_pages": [
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-040",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "43/44 và 44/44 cell dương có là nhiều lần tái lập độc lập?",
-      "short_answer": "Không. Đó là các cell model×scenario có dữ liệu và cấu hình chồng lấn trong một họ world.",
-      "answer": [
-        "Bốn kiến trúc × 11 scenario; gộp ba seed theo mô tả.",
-        "Các cell chồng lấn, không phải 87 lần tái lập độc lập; PDF chưa in bảng chi tiết từng cell."
-      ],
-      "claim_ids": [
-        "KL-40"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-068",
-        "TN-069"
-      ],
-      "gap_ids": [
-        "TH-05",
-        "TH-10"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-40",
-          "locator": "§4.2",
-          "paper_pages": [
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-041",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Sample SD và CI95% có cùng nghĩa không?",
-      "short_answer": "Không. SD tóm tắt phân tán checkpoint; learner CI đánh giá bất định theo resample learner.",
-      "answer": [
-        "CI sau khi gộp fold/seed trong learner; điều kiện trên checkpoint, simulator và seed.",
-        "Không lấy SD làm CI; không cộng số checkpoint vào số learner."
-      ],
-      "claim_ids": [
-        "KL-41"
-      ],
-      "formula_ids": [
-        "CT-09",
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-057",
-        "TN-058"
-      ],
-      "gap_ids": [
-        "TH-05"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-41",
-          "locator": "§3.4; chú thích Bảng 3",
-          "paper_pages": [
-            3,
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-042",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Các CI đã được điều chỉnh nhiều so sánh chưa?",
-      "short_answer": "Chưa. Paper nêu unadjusted; CI chứa 0 cũng không thiết lập equivalence.",
-      "answer": [
-        "Primary utility 1.000 draws ASSIST2009, 2.000 các dataset khác; contrast 2.000.",
-        "Không gắn kết luận Holm/p-value từ phiên bản cũ lên bản Revised."
-      ],
-      "claim_ids": [
-        "KL-42"
-      ],
-      "formula_ids": [
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-060",
-        "TN-062"
-      ],
-      "gap_ids": [
-        "TH-04"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-42",
-          "locator": "§3.4; Bảng 4",
-          "paper_pages": [
-            3,
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-043",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Đã chứng minh QID hoặc synthetic history gây mismatch chưa?",
-      "short_answer": "Chưa. Đây là giả thuyết cơ chế; QID/KC ablation và simulator độc lập còn thiếu.",
-      "answer": [
-        "Chưa có QID/KC representation ablation hoặc simulator độc lập.",
-        "Không mô tả ablation là thí nghiệm đã làm."
-      ],
-      "claim_ids": [
-        "KL-43"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-007",
-        "TN-020",
-        "TN-072"
-      ],
-      "gap_ids": [
-        "TH-02",
-        "TH-06",
-        "TH-09"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-43",
-          "locator": "§5",
-          "paper_pages": [
-            6
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-044",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Kết quả khác nhau có chứng minh toán dễ cải thiện hơn lập trình?",
-      "short_answer": "Không. Event, bank, eligibility, cấu hình và timing khác nhau; không có thiết kế nhân quả giữa miền.",
-      "answer": [
-        "CSEDM là chẩn đoán hạn chế; không đối sánh can thiệp giữa miền.",
-        "Không so raw ΔU thành effect size chung giữa dataset."
-      ],
-      "claim_ids": [
-        "KL-44"
-      ],
-      "formula_ids": [
-        "CT-07"
-      ],
-      "term_ids": [
-        "TN-071"
-      ],
-      "gap_ids": [
-        "TH-07",
-        "TH-08"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-44",
-          "locator": "§5",
-          "paper_pages": [
-            6
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-045",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Repo website có phải repo tái lập nghiên cứu đầy đủ không?",
-      "short_answer": "Không. Website đóng gói nội dung; paper chưa thiết lập public experiment repo hay clean-machine end-to-end rerun.",
-      "answer": [
-        "Hash hỗ trợ dựng lại báo cáo từ aggregate.",
-        "Chưa thiết lập repo thí nghiệm công khai hay clean-machine end-to-end rerun. Repo website chỉ đóng gói nội dung."
-      ],
-      "claim_ids": [
-        "KL-45"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-073"
-      ],
-      "gap_ids": [
-        "TH-10"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-45",
-          "locator": "Availability and ethics",
-          "paper_pages": [
-            7
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-046",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "15 phiếu tham khảo đã là đọc toàn văn 15 paper chưa?",
-      "short_answer": "Chưa. Đợt Revised mới đối chiếu danh mục và vai trò trích dẫn trong PDF; phần chưa đọc được ghi rõ.",
-      "answer": [
-        "Không kế thừa số thứ tự hoặc trạng thái đọc toàn văn từ bản cũ.",
-        "Cần thẩm định nguồn gốc riêng trước khi giảng chi tiết kiến trúc hay claim novelty."
-      ],
-      "claim_ids": [
-        "KL-46"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-074"
-      ],
-      "gap_ids": [
-        "TH-11"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-46",
-          "locator": "References [1]–[15]",
-          "paper_pages": [
-            7,
-            8
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-047",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Kết luận nghiên cứu nên nói ngắn gọn thế nào?",
-      "short_answer": "Đánh giá prediction và sequencing riêng: AUC chưa xếp utility ổn định trong các BKT setting đã khảo sát.",
-      "answer": [
-        "ASSIST có gain nhỏ dương; CSEDM chưa rõ; liên hệ AUC–utility phụ thuộc thiết lập.",
-        "Không diễn đạt thành AUC vô ích hoặc mô hình kém chính xác giúp học tốt hơn."
-      ],
-      "claim_ids": [
-        "KL-47"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-001",
-        "TN-002",
-        "TN-044"
-      ],
-      "gap_ids": [
-        "TH-01",
-        "TH-02",
-        "TH-05"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
+        },
         {
           "source_id": "REV",
           "claim_id": "KL-47",
@@ -1729,14 +51,526 @@
       ]
     },
     {
-      "id": "HD-048",
+      "id": "HD-002",
       "kind": "general",
-      "category": "Thiết kế và dữ liệu",
-      "question": "DKT, SAKT, AKT và simpleKT dùng để làm gì?",
-      "short_answer": "Cả bốn là scorer KT: đọc lịch sử để dự đoán p̂ cho câu. Policy dùng p̂ để chọn bài; BKT world sinh đáp án.",
+      "category": "Hiểu đề tài",
+      "question": "Các mô hình chính trong nghiên cứu là gì?",
+      "short_answer": "Có bốn mô hình: DKT, SAKT, AKT và simpleKT. Chúng đọc lịch sử làm bài để dự đoán khả năng học viên trả lời đúng câu tiếp theo.",
       "answer": [
-        "DKT dùng recurrence; SAKT dùng attention; AKT/simpleKT dùng attention cùng biến thiên theo câu hỏi, theo mô tả khái quát ở §2.",
-        "Đây là bốn mô hình sẵn có làm đối tượng so sánh. Muốn giảng chi tiết từng layer cần kiểm nguồn gốc và code đúng revision."
+        "Có bốn mô hình: DKT, SAKT, AKT và simpleKT. Chúng đọc lịch sử làm bài để dự đoán khả năng học viên trả lời đúng câu tiếp theo."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-07"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-003",
+      "kind": "general",
+      "category": "Hiểu đề tài",
+      "question": "Tên Beyond AUC có nghĩa là gì?",
+      "short_answer": "Có thể hiểu là “nhìn xa hơn chỉ số AUC”. Nhóm không chỉ đo mô hình dự đoán tốt đến đâu, mà còn đo kết quả khi dùng dự đoán ấy để chọn bài luyện.",
+      "answer": [
+        "Có thể hiểu là “nhìn xa hơn chỉ số AUC”. Nhóm không chỉ đo mô hình dự đoán tốt đến đâu, mà còn đo kết quả khi dùng dự đoán ấy để chọn bài luyện."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-17",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-004",
+      "kind": "general",
+      "category": "Hiểu đề tài",
+      "question": "Vấn đề chính mà đề tài muốn làm rõ là gì?",
+      "short_answer": "Mô hình giỏi đoán đúng hoặc sai chưa chắc chọn được bài giúp người học tiến bộ hơn. Đề tài kiểm tra khoảng cách giữa hai việc đó.",
+      "answer": [
+        "Mô hình giỏi đoán đúng hoặc sai chưa chắc chọn được bài giúp người học tiến bộ hơn. Đề tài kiểm tra khoảng cách giữa hai việc đó."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-005",
+      "kind": "general",
+      "category": "Hiểu đề tài",
+      "question": "Nghiên cứu này hướng tới ứng dụng nào?",
+      "short_answer": "Đề tài hướng tới cách đánh giá việc chọn bài trong hệ thống học thích ứng. Kết quả hiện tại mới ở mô phỏng, chưa xác nhận hiệu quả khi áp dụng cho học viên thật.",
+      "answer": [
+        "Đề tài hướng tới cách đánh giá việc chọn bài trong hệ thống học thích ứng. Kết quả hiện tại mới ở mô phỏng, chưa xác nhận hiệu quả khi áp dụng cho học viên thật."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-006",
+      "kind": "general",
+      "category": "Hiểu đề tài",
+      "question": "Theo dõi tri thức là gì?",
+      "short_answer": "Đó là dùng lịch sử học viên làm câu nào, đúng hay sai, để dự đoán khả năng trả lời đúng ở bước tiếp theo. Trong đề tài, nhiệm vụ này do các mô hình KT thực hiện.",
+      "answer": [
+        "Đó là dùng lịch sử học viên làm câu nào, đúng hay sai, để dự đoán khả năng trả lời đúng ở bước tiếp theo. Trong đề tài, nhiệm vụ này do các mô hình KT thực hiện."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-07"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-007",
+      "kind": "general",
+      "category": "Hiểu đề tài",
+      "question": "Dự đoán đúng và chọn bài phù hợp khác nhau thế nào?",
+      "short_answer": "Dự đoán trả lời câu hỏi “học viên có thể làm đúng không?”. Chọn bài trả lời câu hỏi “nên cho học viên luyện câu nào tiếp theo?”. Một dự đoán tốt chưa tự quyết định được lựa chọn tốt.",
+      "answer": [
+        "Dự đoán trả lời câu hỏi “học viên có thể làm đúng không?”. Chọn bài trả lời câu hỏi “nên cho học viên luyện câu nào tiếp theo?”. Một dự đoán tốt chưa tự quyết định được lựa chọn tốt."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-13"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-008",
+      "kind": "general",
+      "category": "Hiểu đề tài",
+      "question": "Đóng góp chính của nhóm là gì?",
+      "short_answer": "Nhóm đánh giá cả chất lượng dự đoán và kết quả chọn bài của các mô hình, rồi kiểm tra mối liên hệ giữa chúng. Đóng góp nằm ở việc đánh giá này trong các thiết lập được khảo sát.",
+      "answer": [
+        "Nhóm đánh giá cả chất lượng dự đoán và kết quả chọn bài của các mô hình, rồi kiểm tra mối liên hệ giữa chúng. Đóng góp nằm ở việc đánh giá này trong các thiết lập được khảo sát."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-009",
+      "kind": "general",
+      "category": "Hiểu đề tài",
+      "question": "Nhóm có tạo ra một mô hình AI mới không?",
+      "short_answer": "Không. Nhóm dùng DKT, SAKT, AKT và simpleKT có sẵn để so sánh, tập trung vào việc dự đoán tốt có chuyển thành chọn bài tốt hay không.",
+      "answer": [
+        "Không. Nhóm dùng DKT, SAKT, AKT và simpleKT có sẵn để so sánh, tập trung vào việc dự đoán tốt có chuyển thành chọn bài tốt hay không."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-08"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-08",
+          "locator": "§3.2",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-010",
+      "kind": "general",
+      "category": "Hiểu đề tài",
+      "question": "Kết quả chọn bài được đánh giá ở đâu?",
+      "short_answer": "Trong môi trường BKT mô phỏng. Môi trường này tạo đáp án và mô phỏng sự thay đổi mức thành thạo của học viên sau khi luyện.",
+      "answer": [
+        "Trong môi trường BKT mô phỏng. Môi trường này tạo đáp án và mô phỏng sự thay đổi mức thành thạo của học viên sau khi luyện."
+      ],
+      "claim_ids": [
+        "KL-09",
+        "KL-10"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-02",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-09",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-10",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-011",
+      "kind": "general",
+      "category": "Các mô hình",
+      "question": "DKT hoạt động như thế nào?",
+      "short_answer": "DKT dùng mạng hồi quy để cập nhật thông tin từ chuỗi làm bài trước đó. Từ lịch sử ấy, mô hình dự đoán khả năng trả lời đúng ở bước tiếp theo.",
+      "answer": [
+        "DKT dùng mạng hồi quy để cập nhật thông tin từ chuỗi làm bài trước đó. Từ lịch sử ấy, mô hình dự đoán khả năng trả lời đúng ở bước tiếp theo."
+      ],
+      "claim_ids": [
+        "KL-07",
+        "KL-08"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-09",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-08",
+          "locator": "§3.2",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-012",
+      "kind": "general",
+      "category": "Các mô hình",
+      "question": "SAKT hoạt động như thế nào?",
+      "short_answer": "SAKT dùng attention để chú ý tới những lần làm bài trước có liên quan đến câu đang xét. Những thông tin đó được dùng để dự đoán xác suất trả lời đúng.",
+      "answer": [
+        "SAKT dùng attention để chú ý tới những lần làm bài trước có liên quan đến câu đang xét. Những thông tin đó được dùng để dự đoán xác suất trả lời đúng."
+      ],
+      "claim_ids": [
+        "KL-07",
+        "KL-08"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-09",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-08",
+          "locator": "§3.2",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-013",
+      "kind": "general",
+      "category": "Các mô hình",
+      "question": "AKT có điểm gì đáng chú ý?",
+      "short_answer": "AKT dùng attention có xét ngữ cảnh của lịch sử học và khác biệt giữa câu hỏi. Trong nghiên cứu này, nó nhận thêm mã câu hỏi bên cạnh kỹ năng và đáp án.",
+      "answer": [
+        "AKT dùng attention có xét ngữ cảnh của lịch sử học và khác biệt giữa câu hỏi. Trong nghiên cứu này, nó nhận thêm mã câu hỏi bên cạnh kỹ năng và đáp án."
+      ],
+      "claim_ids": [
+        "KL-07",
+        "KL-08"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-09",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-08",
+          "locator": "§3.2",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-014",
+      "kind": "general",
+      "category": "Các mô hình",
+      "question": "simpleKT là gì?",
+      "short_answer": "simpleKT là một mô hình nền tương đối đơn giản, dùng attention và biểu diễn khác biệt giữa câu hỏi để dự đoán đáp án. Nó được đưa vào để so sánh với ba mô hình còn lại.",
+      "answer": [
+        "simpleKT là một mô hình nền tương đối đơn giản, dùng attention và biểu diễn khác biệt giữa câu hỏi để dự đoán đáp án. Nó được đưa vào để so sánh với ba mô hình còn lại."
       ],
       "claim_ids": [
         "KL-01",
@@ -1744,11 +578,7 @@
         "KL-08"
       ],
       "formula_ids": [],
-      "term_ids": [
-        "TN-001",
-        "TN-003",
-        "TN-007"
-      ],
+      "term_ids": [],
       "gap_ids": [
         "TH-01",
         "TH-09",
@@ -1785,32 +615,70 @@
       ]
     },
     {
-      "id": "HD-049",
+      "id": "HD-015",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Tính một AUC nhỏ từng bước thế nào?",
-      "short_answer": "So mọi cặp đúng–sai, cho 1 điểm khi score đúng cao hơn và 0,5 khi hòa, rồi chia số cặp.",
+      "category": "Các mô hình",
+      "question": "Attention có thể hiểu đơn giản là gì?",
+      "short_answer": "Có thể hiểu là cách mô hình chú ý nhiều hơn tới phần lịch sử có liên quan khi đưa ra dự đoán. Đây là giải thích khái quát để hiểu SAKT, AKT và simpleKT.",
       "answer": [
-        "Ví dụ giả: nhãn đúng có score 0,9/0,6; nhãn sai 0,6/0,2. Có bốn cặp.",
-        "Tổng điểm=2+1,5=3,5; AUC=3,5/4=0,875. CT-01 có từng bước và giới hạn."
+        "Có thể hiểu là cách mô hình chú ý nhiều hơn tới phần lịch sử có liên quan khi đưa ra dự đoán. Đây là giải thích khái quát để hiểu SAKT, AKT và simpleKT."
       ],
       "claim_ids": [
-        "KL-17"
+        "KL-07",
+        "KL-08"
       ],
-      "formula_ids": [
-        "CT-01"
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-09",
+        "TH-10"
       ],
-      "term_ids": [
-        "TN-049"
-      ],
-      "gap_ids": [],
       "lesson_ids": [
         "P2-L01"
       ],
       "source_refs": [
         {
           "source_id": "REV",
-          "claim_id": "KL-17",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-08",
+          "locator": "§3.2",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-016",
+      "kind": "general",
+      "category": "Các mô hình",
+      "question": "Các mô hình cần thông tin gì để dự đoán?",
+      "short_answer": "Chúng dùng lịch sử kỹ năng của câu hỏi và đáp án đúng hoặc sai. AKT và simpleKT còn dùng thêm mã câu hỏi.",
+      "answer": [
+        "Chúng dùng lịch sử kỹ năng của câu hỏi và đáp án đúng hoặc sai. AKT và simpleKT còn dùng thêm mã câu hỏi."
+      ],
+      "claim_ids": [
+        "KL-07"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
           "locator": "§3.1",
           "paper_pages": [
             2
@@ -1819,32 +687,283 @@
       ]
     },
     {
-      "id": "HD-050",
+      "id": "HD-017",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Tại sao Rank không là trung bình đều AUC learner?",
-      "short_answer": "Paper gộp theo số cặp đúng–sai, nên learner có nhiều cặp có trọng số lớn hơn.",
+      "category": "Các mô hình",
+      "question": "Kết quả mà mô hình trả ra là gì?",
+      "short_answer": "Một xác suất trả lời đúng. Ví dụ minh họa, giá trị 0,8 nghĩa là mô hình dự đoán học viên có 80% khả năng làm đúng câu đang xét.",
       "answer": [
-        "Ví dụ giả: A có một cặp AUC=1, B có bốn cặp AUC=0.",
-        "Rank=(1×1+4×0)/5=0,2; trung bình đều là 0,5. Không suy ranking menu từ metric trên log."
+        "Một xác suất trả lời đúng. Ví dụ minh họa, giá trị 0,8 nghĩa là mô hình dự đoán học viên có 80% khả năng làm đúng câu đang xét."
       ],
       "claim_ids": [
-        "KL-17"
+        "KL-01",
+        "KL-13"
       ],
-      "formula_ids": [
-        "CT-01"
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02"
       ],
-      "term_ids": [
-        "TN-054"
-      ],
-      "gap_ids": [],
       "lesson_ids": [
         "P2-L01"
       ],
       "source_refs": [
         {
           "source_id": "REV",
-          "claim_id": "KL-17",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-018",
+      "kind": "general",
+      "category": "Các mô hình",
+      "question": "Bốn mô hình có tự chọn bài luyện không?",
+      "short_answer": "Chúng cung cấp xác suất dự đoán. Một quy tắc riêng như TC hoặc GEG dùng những xác suất đó để chọn câu trong danh sách ứng viên.",
+      "answer": [
+        "Chúng cung cấp xác suất dự đoán. Một quy tắc riêng như TC hoặc GEG dùng những xác suất đó để chọn câu trong danh sách ứng viên."
+      ],
+      "claim_ids": [
+        "KL-10",
+        "KL-13"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-02"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-10",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-019",
+      "kind": "general",
+      "category": "Các mô hình",
+      "question": "BKT giữ vai trò gì trong đề tài?",
+      "short_answer": "BKT làm môi trường mô phỏng: tạo đáp án và cập nhật trạng thái thành thạo. Bốn mô hình KT chủ yếu cung cấp dự đoán để hướng dẫn việc chọn bài.",
+      "answer": [
+        "BKT làm môi trường mô phỏng: tạo đáp án và cập nhật trạng thái thành thạo. Bốn mô hình KT chủ yếu cung cấp dự đoán để hướng dẫn việc chọn bài."
+      ],
+      "claim_ids": [
+        "KL-09",
+        "KL-10"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-02",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-09",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-10",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-020",
+      "kind": "general",
+      "category": "Các mô hình",
+      "question": "Mô hình có được huấn luyện lại sau mỗi câu luyện không?",
+      "short_answer": "Không. Trọng số mô hình được giữ cố định khi chạy mô phỏng; lịch sử đầu vào vẫn được cập nhật bằng các đáp án mô phỏng mới.",
+      "answer": [
+        "Không. Trọng số mô hình được giữ cố định khi chạy mô phỏng; lịch sử đầu vào vẫn được cập nhật bằng các đáp án mô phỏng mới."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-12"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-12",
+          "locator": "§3.3",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-021",
+      "kind": "general",
+      "category": "Dữ liệu và thử nghiệm",
+      "question": "Nghiên cứu dùng những bộ dữ liệu nào?",
+      "short_answer": "ASSISTments 2009, ASSISTments 2017 và CodeWorkout/CSEDM. Hai bộ ASSIST là thực nghiệm chính; CSEDM cung cấp kiểm tra bổ sung có giới hạn.",
+      "answer": [
+        "ASSISTments 2009, ASSISTments 2017 và CodeWorkout/CSEDM. Hai bộ ASSIST là thực nghiệm chính; CSEDM cung cấp kiểm tra bổ sung có giới hạn."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-03"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-07"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-03",
+          "locator": "Bảng 1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-022",
+      "kind": "general",
+      "category": "Dữ liệu và thử nghiệm",
+      "question": "ASSIST2009 và ASSIST2017 là dữ liệu gì?",
+      "short_answer": "Đó là dữ liệu tương tác học toán trên hệ thống ASSISTments. Nhóm dùng lịch sử làm bài và đáp án để đánh giá mô hình dự đoán.",
+      "answer": [
+        "Đó là dữ liệu tương tác học toán trên hệ thống ASSISTments. Nhóm dùng lịch sử làm bài và đáp án để đánh giá mô hình dự đoán."
+      ],
+      "claim_ids": [
+        "KL-04",
+        "KL-05",
+        "KL-44"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-07",
+        "TH-08"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-04",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-05",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-44",
+          "locator": "§5",
+          "paper_pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-023",
+      "kind": "general",
+      "category": "Dữ liệu và thử nghiệm",
+      "question": "CSEDM là dữ liệu gì?",
+      "short_answer": "Trong đề tài này, CSEDM là dữ liệu tương tác làm bài lập trình trên CodeWorkout. Nhóm lấy lần chạy chương trình đầu tiên của mỗi học viên ở mỗi câu để tạo dữ liệu đánh giá.",
+      "answer": [
+        "Trong đề tài này, CSEDM là dữ liệu tương tác làm bài lập trình trên CodeWorkout. Nhóm lấy lần chạy chương trình đầu tiên của mỗi học viên ở mỗi câu để tạo dữ liệu đánh giá."
+      ],
+      "claim_ids": [
+        "KL-06"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-08"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-06",
           "locator": "§3.1",
           "paper_pages": [
             2
@@ -1853,33 +972,29 @@
       ]
     },
     {
-      "id": "HD-051",
+      "id": "HD-024",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Brier 0,225 tương ứng RMSE bao nhiêu?",
-      "short_answer": "Trên cùng mẫu, RMSE=√0,225≈0,474342. Đây là số minh họa, không là kết quả nghiên cứu.",
+      "category": "Dữ liệu và thử nghiệm",
+      "question": "Nhóm có phân tích mã nguồn học viên đã viết không?",
+      "short_answer": "Không. Nghiên cứu dùng các tương tác và nhãn đúng hoặc sai, không đưa nội dung mã nguồn bài nộp vào mô hình.",
       "answer": [
-        "Ví dụ p=[0,8;0,6;0,3;0,1], y=[1;0;1;0] có tổng lỗi bình phương 0,90.",
-        "Brier=0,90/4=0,225. Không lấy căn mean Brier qua fold rồi coi là mean RMSE chính xác."
+        "Không. Nghiên cứu dùng các tương tác và nhãn đúng hoặc sai, không đưa nội dung mã nguồn bài nộp vào mô hình."
       ],
       "claim_ids": [
-        "KL-17"
+        "KL-06"
       ],
-      "formula_ids": [
-        "CT-02"
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-08"
       ],
-      "term_ids": [
-        "TN-050",
-        "TN-051"
-      ],
-      "gap_ids": [],
       "lesson_ids": [
         "P2-L01"
       ],
       "source_refs": [
         {
           "source_id": "REV",
-          "claim_id": "KL-17",
+          "claim_id": "KL-06",
           "locator": "§3.1",
           "paper_pages": [
             2
@@ -1888,28 +1003,289 @@
       ]
     },
     {
-      "id": "HD-052",
+      "id": "HD-025",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Tính một bước BKT khi b=0,8 thì làm sao?",
-      "short_answer": "Với g=s=0,1, T=0,2: p(đúng)=0,74; sau đáp án đúng và học, belief≈0,978378.",
+      "category": "Dữ liệu và thử nghiệm",
+      "question": "Một kỹ năng trong nghiên cứu là gì?",
+      "short_answer": "Là một thành phần kiến thức cần cho bài tập, được gọi là KC. Một câu hỏi có thể yêu cầu một hoặc nhiều kỹ năng.",
       "answer": [
-        "Đây là ví dụ một KC tự tạo. Posterior đúng=0,8×0,9/0,74≈0,972973.",
-        "Sau học: 0,972973+(1−0,972973)×0,2≈0,978378. Nhánh sai phải bắt đầu lại từ cùng prior."
+        "Là một thành phần kiến thức cần cho bài tập, được gọi là KC. Một câu hỏi có thể yêu cầu một hoặc nhiều kỹ năng."
+      ],
+      "claim_ids": [
+        "KL-07",
+        "KL-11"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-02",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-11",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-026",
+      "kind": "general",
+      "category": "Dữ liệu và thử nghiệm",
+      "question": "Một bài tập liên quan nhiều kỹ năng được xử lý thế nào?",
+      "short_answer": "Trong dữ liệu dự đoán, tương tác được tách theo các kỹ năng và chấm ở vị trí kỹ năng đầu tiên. Trong mô phỏng, BKT xét các kỹ năng mà câu hỏi yêu cầu.",
+      "answer": [
+        "Trong dữ liệu dự đoán, tương tác được tách theo các kỹ năng và chấm ở vị trí kỹ năng đầu tiên. Trong mô phỏng, BKT xét các kỹ năng mà câu hỏi yêu cầu."
+      ],
+      "claim_ids": [
+        "KL-07",
+        "KL-11"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-02",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-11",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-027",
+      "kind": "general",
+      "category": "Dữ liệu và thử nghiệm",
+      "question": "Dữ liệu học và kiểm tra được tách thế nào?",
+      "short_answer": "Nhóm tách theo học viên: khoảng 80% cho phát triển mô hình và 20% cho kiểm tra. Học viên ở tập kiểm tra không thuộc tập phát triển.",
+      "answer": [
+        "Nhóm tách theo học viên: khoảng 80% cho phát triển mô hình và 20% cho kiểm tra. Học viên ở tập kiểm tra không thuộc tập phát triển."
+      ],
+      "claim_ids": [
+        "KL-02"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-02",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-028",
+      "kind": "general",
+      "category": "Dữ liệu và thử nghiệm",
+      "question": "Mỗi mô hình có bao nhiêu bản để đánh giá?",
+      "short_answer": "Mỗi mô hình có năm bản trọng số được chọn từ năm phần chia của tập phát triển. Cả năm được đánh giá trên cùng tập kiểm tra; chúng không phải năm lần huấn luyện hoàn toàn độc lập.",
+      "answer": [
+        "Mỗi mô hình có năm bản trọng số được chọn từ năm phần chia của tập phát triển. Cả năm được đánh giá trên cùng tập kiểm tra; chúng không phải năm lần huấn luyện hoàn toàn độc lập."
+      ],
+      "claim_ids": [
+        "KL-02"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-02",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-029",
+      "kind": "general",
+      "category": "Dữ liệu và thử nghiệm",
+      "question": "Ngân hàng bài tập là gì?",
+      "short_answer": "Là tập câu hỏi đủ điều kiện để được chọn khi chạy mô phỏng. Ngân hàng này được xây dựng từ dữ liệu phát triển, không phải lấy toàn bộ câu trong tập kiểm tra.",
+      "answer": [
+        "Là tập câu hỏi đủ điều kiện để được chọn khi chạy mô phỏng. Ngân hàng này được xây dựng từ dữ liệu phát triển, không phải lấy toàn bộ câu trong tập kiểm tra."
+      ],
+      "claim_ids": [
+        "KL-12"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-12",
+          "locator": "§3.3",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-030",
+      "kind": "general",
+      "category": "Dữ liệu và thử nghiệm",
+      "question": "Trước khi bắt đầu luyện mô phỏng, nhóm làm gì?",
+      "short_answer": "Nhóm dùng 10 tương tác đầu của học viên để khởi tạo thông tin về mức thành thạo. Sau đó mới bắt đầu chuỗi chọn bài và đáp án mô phỏng.",
+      "answer": [
+        "Nhóm dùng 10 tương tác đầu của học viên để khởi tạo thông tin về mức thành thạo. Sau đó mới bắt đầu chuỗi chọn bài và đáp án mô phỏng."
+      ],
+      "claim_ids": [
+        "KL-10",
+        "KL-12"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-10",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-12",
+          "locator": "§3.3",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-031",
+      "kind": "general",
+      "category": "Cách chọn bài",
+      "question": "Một lượt luyện mô phỏng diễn ra thế nào?",
+      "short_answer": "Mô hình dự đoán cho các câu ứng viên, quy tắc chọn một câu, rồi BKT tạo đáp án và cập nhật mức thành thạo. Quá trình này lặp lại đến hết số bước luyện.",
+      "answer": [
+        "Mô hình dự đoán cho các câu ứng viên, quy tắc chọn một câu, rồi BKT tạo đáp án và cập nhật mức thành thạo. Quá trình này lặp lại đến hết số bước luyện."
+      ],
+      "claim_ids": [
+        "KL-10",
+        "KL-12",
+        "KL-13"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-10",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-12",
+          "locator": "§3.3",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-032",
+      "kind": "general",
+      "category": "Cách chọn bài",
+      "question": "Ai tạo đáp án đúng hoặc sai trong mô phỏng?",
+      "short_answer": "BKT tạo đáp án dựa trên trạng thái kỹ năng và các tham số của môi trường. Đáp án đó không do bốn mô hình dự đoán tự quyết định.",
+      "answer": [
+        "BKT tạo đáp án dựa trên trạng thái kỹ năng và các tham số của môi trường. Đáp án đó không do bốn mô hình dự đoán tự quyết định."
       ],
       "claim_ids": [
         "KL-10",
         "KL-11"
       ],
-      "formula_ids": [
-        "CT-03"
-      ],
-      "term_ids": [
-        "TN-025",
-        "TN-027",
-        "TN-028",
-        "TN-029"
-      ],
+      "formula_ids": [],
+      "term_ids": [],
       "gap_ids": [
         "TH-02",
         "TH-09"
@@ -1937,24 +1313,126 @@
       ]
     },
     {
-      "id": "HD-053",
+      "id": "HD-033",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "TC chọn câu nào giữa p̂=0,68 và 0,85?",
-      "short_answer": "Chọn 0,68 vì cách 0,70 là 0,02, nhỏ hơn 0,15. Đây là menu giả để học cách tính.",
+      "category": "Cách chọn bài",
+      "question": "Một lượt luyện chính có bao nhiêu bước?",
+      "short_answer": "Có 30 bước chọn bài sau phần khởi tạo bằng lịch sử. Đây là độ dài của lượt mô phỏng chính trong bản nghiên cứu.",
       "answer": [
-        "TC tối thiểu độ lệch tuyệt đối tới 0,70.",
-        "Lựa chọn này chỉ tối ưu score TC trong menu; chưa chứng minh gain cao hơn câu còn lại."
+        "Có 30 bước chọn bài sau phần khởi tạo bằng lịch sử. Đây là độ dài của lượt mô phỏng chính trong bản nghiên cứu."
+      ],
+      "claim_ids": [
+        "KL-12"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-12",
+          "locator": "§3.3",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-034",
+      "kind": "general",
+      "category": "Cách chọn bài",
+      "question": "Mỗi bước có bao nhiêu câu để lựa chọn?",
+      "short_answer": "Thiết lập chính dùng danh sách tám câu ứng viên. Quy tắc chọn bài đưa ra quyết định trong danh sách đó.",
+      "answer": [
+        "Thiết lập chính dùng danh sách tám câu ứng viên. Quy tắc chọn bài đưa ra quyết định trong danh sách đó."
+      ],
+      "claim_ids": [
+        "KL-12"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-12",
+          "locator": "§3.3",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-035",
+      "kind": "general",
+      "category": "Cách chọn bài",
+      "question": "Random chọn bài như thế nào?",
+      "short_answer": "Random chọn ngẫu nhiên đều trong danh sách ứng viên. Nó là mốc so sánh để xem cách chọn có hướng dẫn có mang lại kết quả tốt hơn chọn ngẫu nhiên không.",
+      "answer": [
+        "Random chọn ngẫu nhiên đều trong danh sách ứng viên. Nó là mốc so sánh để xem cách chọn có hướng dẫn có mang lại kết quả tốt hơn chọn ngẫu nhiên không."
+      ],
+      "claim_ids": [
+        "KL-13",
+        "KL-21"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-04"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-21",
+          "locator": "§4.1; Bảng 3",
+          "paper_pages": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-036",
+      "kind": "general",
+      "category": "Cách chọn bài",
+      "question": "TC chọn bài như thế nào?",
+      "short_answer": "TC chọn câu mà mô hình dự đoán học viên có khả năng làm đúng gần 70% nhất. Đây là cách đặt một mức độ khó mục tiêu.",
+      "answer": [
+        "TC chọn câu mà mô hình dự đoán học viên có khả năng làm đúng gần 70% nhất. Đây là cách đặt một mức độ khó mục tiêu."
       ],
       "claim_ids": [
         "KL-13"
       ],
-      "formula_ids": [
-        "CT-05"
-      ],
-      "term_ids": [
-        "TN-037"
-      ],
+      "formula_ids": [],
+      "term_ids": [],
       "gap_ids": [
         "TH-02"
       ],
@@ -1973,29 +1451,21 @@
       ]
     },
     {
-      "id": "HD-054",
+      "id": "HD-037",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "GEG luôn chọn câu khó nhất theo p̂ phải không?",
-      "short_answer": "Chỉ khi mean T của các câu bằng nhau. Khi T khác nhau, câu p̂ cao hơn vẫn có thể thắng score.",
+      "category": "Cách chọn bài",
+      "question": "GEG chọn bài như thế nào?",
+      "short_answer": "GEG kết hợp xác suất trả lời sai với tham số xác suất học được kỹ năng trong BKT để chấm câu. Nó chọn câu có điểm cao nhất theo quy tắc đó.",
       "answer": [
-        "Ví dụ giả: A có p̂=0,4,T̄=0,2 → score 0,12. B có p̂=0,7,T̄=0,5 → score 0,15.",
-        "GEG chọn B. Score heuristic chưa là realized utility."
+        "GEG kết hợp xác suất trả lời sai với tham số xác suất học được kỹ năng trong BKT để chấm câu. Nó chọn câu có điểm cao nhất theo quy tắc đó."
       ],
       "claim_ids": [
-        "KL-13",
-        "KL-43"
+        "KL-13"
       ],
-      "formula_ids": [
-        "CT-06"
-      ],
-      "term_ids": [
-        "TN-038"
-      ],
+      "formula_ids": [],
+      "term_ids": [],
       "gap_ids": [
-        "TH-02",
-        "TH-06",
-        "TH-09"
+        "TH-02"
       ],
       "lesson_ids": [
         "P2-L02"
@@ -2008,335 +1478,149 @@
           "paper_pages": [
             3
           ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-43",
-          "locator": "§5",
-          "paper_pages": [
-            6
-          ]
         }
       ]
     },
     {
-      "id": "HD-055",
+      "id": "HD-038",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "ΔU=0,00202 là tăng bao nhiêu phần trăm?",
-      "short_answer": "Đó là 0,202 điểm phần trăm trên thang tỷ phần KC bank; chưa phải phần trăm tăng tương đối.",
+      "category": "Cách chọn bài",
+      "question": "TC và GEG khác nhau ở điểm nào?",
+      "short_answer": "TC tìm câu gần mức 70% khả năng đúng. GEG kết hợp dự đoán đúng hoặc sai với tham số học của kỹ năng, nên hai cách có thể chọn các câu khác nhau.",
       "answer": [
-        "Đổi fraction sang điểm phần trăm: 0,00202×100=0,202.",
-        "Muốn phần trăm tăng tương đối còn cần baseline và câu hỏi so sánh tương ứng. Không diễn giải thành tăng điểm số học viên."
+        "TC tìm câu gần mức 70% khả năng đúng. GEG kết hợp dự đoán đúng hoặc sai với tham số học của kỹ năng, nên hai cách có thể chọn các câu khác nhau."
       ],
       "claim_ids": [
-        "KL-16",
-        "KL-21"
-      ],
-      "formula_ids": [
-        "CT-07"
-      ],
-      "term_ids": [
-        "TN-045",
-        "TN-048"
-      ],
-      "gap_ids": [
-        "TH-01",
-        "TH-04"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-16",
-          "locator": "§3.3; Eq. (1)",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-21",
-          "locator": "§4.1; Bảng 3",
-          "paper_pages": [
-            4,
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-056",
-      "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "N có bị giới hạn vào khoảng 0 đến 1 không?",
-      "short_answer": "Không clipping. N có thể nằm ngoài [0,1] khi oracle gap dương; khi gap không dương thì không xác định.",
-      "answer": [
-        "N dùng myopic oracle làm mốc, không phải trần tối ưu horizon.",
-        "Ví dụ giả ΔU=0,02 và gap=0,01 cho N=2. Đây không là số đo được báo trong paper."
-      ],
-      "claim_ids": [
-        "KL-16",
-        "KL-26"
-      ],
-      "formula_ids": [
-        "CT-07"
-      ],
-      "term_ids": [
-        "TN-046",
-        "TN-047"
-      ],
-      "gap_ids": [
-        "TH-08"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-16",
-          "locator": "§3.3; Eq. (1)",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-26",
-          "locator": "§4.1; Bảng 3",
-          "paper_pages": [
-            4,
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-057",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Training seed 42 và simulation seed 42 có cùng vai trò?",
-      "short_answer": "Không. Một điều khiển huấn luyện neural, một điều khiển rollout; cùng giá trị số vẫn là hai nguồn ngẫu nhiên khác nhau.",
-      "answer": [
-        "Paper dùng training seed 42; primary simulation seed 42; sensitivity simulation seeds 42–44.",
-        "Không gọi năm fold là năm seed hoặc ba simulation seeds là ba lần train độc lập."
-      ],
-      "claim_ids": [
-        "KL-08",
-        "KL-12",
-        "KL-37"
+        "KL-13"
       ],
       "formula_ids": [],
-      "term_ids": [
-        "TN-066",
-        "TN-067"
-      ],
+      "term_ids": [],
       "gap_ids": [
-        "TH-01",
-        "TH-02",
-        "TH-05",
-        "TH-10"
+        "TH-02"
       ],
       "lesson_ids": [
-        "P2-L03"
+        "P2-L02"
       ],
       "source_refs": [
         {
           "source_id": "REV",
-          "claim_id": "KL-08",
-          "locator": "§3.2",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
           "paper_pages": [
-            2
+            3
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "HD-039",
+      "kind": "general",
+      "category": "Cách chọn bài",
+      "question": "Mastery learning là cách chọn bài gì?",
+      "short_answer": "Nó ưu tiên câu chứa kỹ năng mà hệ thống ước lượng học viên chưa thành thạo. Trong nghiên cứu này, cách chọn đó vẫn chạy đủ số bước, không tự dừng khi đạt ngưỡng.",
+      "answer": [
+        "Nó ưu tiên câu chứa kỹ năng mà hệ thống ước lượng học viên chưa thành thạo. Trong nghiên cứu này, cách chọn đó vẫn chạy đủ số bước, không tự dừng khi đạt ngưỡng."
+      ],
+      "claim_ids": [
+        "KL-14"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
         {
           "source_id": "REV",
-          "claim_id": "KL-12",
+          "claim_id": "KL-14",
           "locator": "§3.3",
           "paper_pages": [
             3
           ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-37",
-          "locator": "Bảng 1; §3.4",
-          "paper_pages": [
-            2,
-            3
-          ]
         }
       ]
     },
     {
-      "id": "HD-058",
+      "id": "HD-040",
       "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Thanh CI trong Figure 1 có là CI của Spearman không?",
-      "short_answer": "Không. Nó là learner-paired CI cho utility từng checkpoint, với 1.000 draws; CI tương quan nằm ở Bảng 5.",
+      "category": "Cách chọn bài",
+      "question": "Oracle là gì trong nghiên cứu này?",
+      "short_answer": "Là cách chọn được biết trạng thái thành thạo thật trong mô phỏng và dùng thông tin đó để chọn câu. Oracle chỉ tối ưu điểm chọn ở bước hiện tại, không bảo đảm kết quả tốt nhất cả chuỗi.",
       "answer": [
-        "Figure 1 chỉ hai bộ ASSIST, 20 điểm phụ thuộc mỗi dataset.",
-        "Không suy CI tương quan bằng độ dài thanh sai số trên các điểm và không so raw gain như effect size giữa dataset."
+        "Là cách chọn được biết trạng thái thành thạo thật trong mô phỏng và dùng thông tin đó để chọn câu. Oracle chỉ tối ưu điểm chọn ở bước hiện tại, không bảo đảm kết quả tốt nhất cả chuỗi."
       ],
       "claim_ids": [
-        "KL-33",
-        "KL-34"
-      ],
-      "formula_ids": [
-        "CT-11"
-      ],
-      "term_ids": [
-        "TN-058",
-        "TN-063"
-      ],
-      "gap_ids": [
-        "TH-05",
-        "TH-06"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-33",
-          "locator": "§4.2; Bảng 5",
-          "paper_pages": [
-            5,
-            6
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-34",
-          "locator": "Bảng 5",
-          "paper_pages": [
-            6
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-059",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Dùng hash PDF chứng minh được điều gì?",
-      "short_answer": "Nhận diện đúng bản file đang làm chuẩn. Nó chưa chứng minh số liệu đúng hoặc nghiên cứu tái lập đầu cuối.",
-      "answer": [
-        "Build/check website xác minh liên kết, tài liệu và số đã chép.",
-        "Tái lập nghiên cứu còn cần dữ liệu, adapter, train, fit world, rollout và uncertainty pipeline đúng phiên bản."
-      ],
-      "claim_ids": [
-        "KL-45"
+        "KL-15"
       ],
       "formula_ids": [],
-      "term_ids": [
-        "TN-073",
-        "TN-074"
-      ],
+      "term_ids": [],
       "gap_ids": [
-        "TH-10"
+        "TH-02"
       ],
       "lesson_ids": [
-        "P2-L03"
+        "P2-L02"
       ],
       "source_refs": [
         {
           "source_id": "REV",
-          "claim_id": "KL-45",
-          "locator": "Availability and ethics",
-          "paper_pages": [
-            7
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HD-060",
-      "kind": "general",
-      "category": "Bất định và giới hạn",
-      "question": "Phần nào trên web là ví dụ và phần nào là kết quả thật?",
-      "short_answer": "Bảng 1–5 và claim có trang PDF là số đã in. Hộp “Ví dụ tự tạo” chỉ dạy cách tính; mục đề xuất chưa là thí nghiệm.",
-      "answer": [
-        "Các bảng CSV được chép từ Revised, chưa tính lại từ train outputs của phiên bản này.",
-        "Đọc nhãn nguồn, scope và giới hạn trước khi dùng số. Tài liệu cũ không tự là bằng chứng cho protocol Revised."
-      ],
-      "claim_ids": [
-        "KL-16",
-        "KL-45",
-        "KL-47"
-      ],
-      "formula_ids": [
-        "CT-07"
-      ],
-      "term_ids": [
-        "TN-073",
-        "TN-074"
-      ],
-      "gap_ids": [
-        "TH-01",
-        "TH-02",
-        "TH-05",
-        "TH-10"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-16",
-          "locator": "§3.3; Eq. (1)",
+          "claim_id": "KL-15",
+          "locator": "§3.3",
           "paper_pages": [
             3
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "HD-041",
+      "kind": "general",
+      "category": "Cách đánh giá",
+      "question": "AUC cho biết điều gì?",
+      "short_answer": "AUC cho biết mô hình phân biệt câu trả lời đúng và sai tốt đến đâu trên dữ liệu được chấm. AUC cao hơn thường nghĩa là phân biệt hai nhóm này tốt hơn.",
+      "answer": [
+        "AUC cho biết mô hình phân biệt câu trả lời đúng và sai tốt đến đâu trên dữ liệu được chấm. AUC cao hơn thường nghĩa là phân biệt hai nhóm này tốt hơn."
+      ],
+      "claim_ids": [
+        "KL-17"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
         {
           "source_id": "REV",
-          "claim_id": "KL-45",
-          "locator": "Availability and ethics",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
           "paper_pages": [
-            7
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-47",
-          "locator": "Abstract; §5; §6",
-          "paper_pages": [
-            1,
-            6,
-            7
+            2
           ]
         }
       ]
     },
     {
-      "id": "PB-01",
-      "kind": "critical",
-      "category": "Điểm yếu trọng yếu",
-      "question": "Điểm yếu lớn nhất có phải chưa đo học thật?",
-      "short_answer": "Có. Utility chỉ được đo trong BKT world, nên chưa biết lựa chọn này giúp learner thật đến mức nào.",
+      "id": "HD-042",
+      "kind": "general",
+      "category": "Cách đánh giá",
+      "question": "AUC cao có nghĩa học viên học tốt hơn không?",
+      "short_answer": "Chưa thể kết luận như vậy. AUC đo dự đoán trên dữ liệu; muốn biết việc chọn bài giúp học ra sao phải đo thêm kết quả sau chuỗi luyện.",
       "answer": [
-        "Beyond AUC kiểm tra chất lượng dự đoán có đi cùng hiệu quả chọn chuỗi bài tập trong môi trường BKT hay không.",
-        "Không diễn đạt thành AUC vô ích hoặc mô hình kém chính xác giúp học tốt hơn."
+        "Chưa thể kết luận như vậy. AUC đo dự đoán trên dữ liệu; muốn biết việc chọn bài giúp học ra sao phải đo thêm kết quả sau chuỗi luyện."
       ],
-      "why_it_matters": "Một can thiệp học thật có thể khác world về quên, động lực, phản hồi và hành vi.",
-      "current_evidence": "Beyond AUC kiểm tra chất lượng dự đoán có đi cùng hiệu quả chọn chuỗi bài tập trong môi trường BKT hay không. GEG có CI learner-paired hoàn toàn dương ở 8/12 tổ hợp model–dataset, tất cả thuộc ASSIST.",
-      "missing_evidence": "Chỉ có gain mastery mô phỏng; không có điểm thi hay outcome học thật.",
-      "proposed_next_step": "Thử nghiệm learner thật với endpoint, đối chứng và thời gian theo dõi xác định trước.",
       "claim_ids": [
         "KL-01",
-        "KL-21",
+        "KL-17",
         "KL-47"
       ],
       "formula_ids": [],
       "term_ids": [],
       "gap_ids": [
-        "TH-01"
+        "TH-01",
+        "TH-02",
+        "TH-05"
       ],
       "lesson_ids": [
         "P2-L03"
@@ -2352,10 +1636,496 @@
         },
         {
           "source_id": "REV",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-043",
+      "kind": "general",
+      "category": "Cách đánh giá",
+      "question": "Utility là gì?",
+      "short_answer": "Là mức tăng thành thạo kỹ năng sau khi luyện trong mô phỏng. Nghiên cứu tính mức tăng đó trên các kỹ năng thuộc ngân hàng bài tập.",
+      "answer": [
+        "Là mức tăng thành thạo kỹ năng sau khi luyện trong mô phỏng. Nghiên cứu tính mức tăng đó trên các kỹ năng thuộc ngân hàng bài tập."
+      ],
+      "claim_ids": [
+        "KL-16"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-16",
+          "locator": "§3.3; Eq. (1)",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-044",
+      "kind": "general",
+      "category": "Cách đánh giá",
+      "question": "Nhóm đo tiến bộ học tập trong mô phỏng như thế nào?",
+      "short_answer": "Nhóm so trạng thái thành thạo trước và sau chuỗi luyện, rồi chia số kỹ năng tăng thêm cho tổng số kỹ năng trong ngân hàng. Đây là tiến bộ theo mô phỏng, chưa phải điểm số học thật.",
+      "answer": [
+        "Nhóm so trạng thái thành thạo trước và sau chuỗi luyện, rồi chia số kỹ năng tăng thêm cho tổng số kỹ năng trong ngân hàng. Đây là tiến bộ theo mô phỏng, chưa phải điểm số học thật."
+      ],
+      "claim_ids": [
+        "KL-16"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-16",
+          "locator": "§3.3; Eq. (1)",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-045",
+      "kind": "general",
+      "category": "Cách đánh giá",
+      "question": "Tốt hơn Random được hiểu là gì?",
+      "short_answer": "Nghĩa là cách chọn bài đó tạo mức tăng thành thạo trung bình cao hơn cách chọn ngẫu nhiên trong cùng thiết lập. Nhóm còn xem khoảng tin cậy để đánh giá mức chắc chắn của chênh lệch.",
+      "answer": [
+        "Nghĩa là cách chọn bài đó tạo mức tăng thành thạo trung bình cao hơn cách chọn ngẫu nhiên trong cùng thiết lập. Nhóm còn xem khoảng tin cậy để đánh giá mức chắc chắn của chênh lệch."
+      ],
+      "claim_ids": [
+        "KL-21",
+        "KL-41"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-04",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
           "claim_id": "KL-21",
           "locator": "§4.1; Bảng 3",
           "paper_pages": [
             4,
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-41",
+          "locator": "§3.4; chú thích Bảng 3",
+          "paper_pages": [
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-046",
+      "kind": "general",
+      "category": "Cách đánh giá",
+      "question": "Brier và RMSE dùng để làm gì?",
+      "short_answer": "Chúng đo sai số giữa xác suất mô hình dự đoán và đáp án thực tế. Giá trị thấp hơn là tốt hơn; với cùng dữ liệu, RMSE là căn bậc hai của Brier.",
+      "answer": [
+        "Chúng đo sai số giữa xác suất mô hình dự đoán và đáp án thực tế. Giá trị thấp hơn là tốt hơn; với cùng dữ liệu, RMSE là căn bậc hai của Brier."
+      ],
+      "claim_ids": [
+        "KL-17"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-047",
+      "kind": "general",
+      "category": "Cách đánh giá",
+      "question": "ECE dùng để làm gì?",
+      "short_answer": "ECE kiểm tra xác suất dự đoán có phù hợp với tỉ lệ đúng quan sát được không. Ví dụ, nhóm câu được dự đoán gần 80% thì có thực sự đúng khoảng 80% không; đây là ví dụ giải thích, không phải số liệu nghiên cứu.",
+      "answer": [
+        "ECE kiểm tra xác suất dự đoán có phù hợp với tỉ lệ đúng quan sát được không. Ví dụ, nhóm câu được dự đoán gần 80% thì có thực sự đúng khoảng 80% không; đây là ví dụ giải thích, không phải số liệu nghiên cứu."
+      ],
+      "claim_ids": [
+        "KL-17"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-048",
+      "kind": "general",
+      "category": "Cách đánh giá",
+      "question": "Rank dùng để làm gì?",
+      "short_answer": "Rank đo khả năng phân biệt đúng hoặc sai trong lịch sử của cùng học viên. Nó không trực tiếp cho biết mô hình chọn tốt các câu chưa được đưa ra luyện.",
+      "answer": [
+        "Rank đo khả năng phân biệt đúng hoặc sai trong lịch sử của cùng học viên. Nó không trực tiếp cho biết mô hình chọn tốt các câu chưa được đưa ra luyện."
+      ],
+      "claim_ids": [
+        "KL-17"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-049",
+      "kind": "general",
+      "category": "Cách đánh giá",
+      "question": "Khoảng tin cậy giúp hiểu kết quả thế nào?",
+      "short_answer": "Nó giúp thấy mức bất định của chênh lệch giữa hai cách làm. Khi cả khoảng chênh lệch đều dương, kết quả ủng hộ cách đang xét tốt hơn đối chứng trong phạm vi phép so sánh đó.",
+      "answer": [
+        "Nó giúp thấy mức bất định của chênh lệch giữa hai cách làm. Khi cả khoảng chênh lệch đều dương, kết quả ủng hộ cách đang xét tốt hơn đối chứng trong phạm vi phép so sánh đó."
+      ],
+      "claim_ids": [
+        "KL-21",
+        "KL-41",
+        "KL-42"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-04",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-21",
+          "locator": "§4.1; Bảng 3",
+          "paper_pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-41",
+          "locator": "§3.4; chú thích Bảng 3",
+          "paper_pages": [
+            3,
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-42",
+          "locator": "§3.4; Bảng 4",
+          "paper_pages": [
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-050",
+      "kind": "general",
+      "category": "Cách đánh giá",
+      "question": "Chưa thấy khác biệt rõ có nghĩa hai mô hình bằng nhau không?",
+      "short_answer": "Không. Điều đó nghĩa là bằng chứng hiện tại chưa đủ để phân biệt chúng rõ ràng. Muốn kết luận tương đương cần một cách kiểm tra riêng.",
+      "answer": [
+        "Không. Điều đó nghĩa là bằng chứng hiện tại chưa đủ để phân biệt chúng rõ ràng. Muốn kết luận tương đương cần một cách kiểm tra riêng."
+      ],
+      "claim_ids": [
+        "KL-32",
+        "KL-42"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-04"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-32",
+          "locator": "Bảng 4",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-42",
+          "locator": "§3.4; Bảng 4",
+          "paper_pages": [
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-051",
+      "kind": "general",
+      "category": "Kết luận và ứng dụng",
+      "question": "Mô hình nào có AUC trung bình cao nhất?",
+      "short_answer": "AKT có AUC trung bình cao nhất trên cả ba bộ dữ liệu được báo cáo. Kết quả này nói về dự đoán, chưa chứng minh AKT chọn bài tốt nhất.",
+      "answer": [
+        "AKT có AUC trung bình cao nhất trên cả ba bộ dữ liệu được báo cáo. Kết quả này nói về dự đoán, chưa chứng minh AKT chọn bài tốt nhất."
+      ],
+      "claim_ids": [
+        "KL-18",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-18",
+          "locator": "Bảng 2; §4.1; §3.4",
+          "paper_pages": [
+            4,
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-052",
+      "kind": "general",
+      "category": "Kết luận và ứng dụng",
+      "question": "GEG cho kết quả chính như thế nào?",
+      "short_answer": "GEG có mức tăng tốt hơn Random với khoảng tin cậy hoàn toàn dương ở tám trong 12 tổ hợp mô hình và bộ dữ liệu. Cả tám đều thuộc hai bộ ASSIST; mức tăng được báo cáo còn nhỏ.",
+      "answer": [
+        "GEG có mức tăng tốt hơn Random với khoảng tin cậy hoàn toàn dương ở tám trong 12 tổ hợp mô hình và bộ dữ liệu. Cả tám đều thuộc hai bộ ASSIST; mức tăng được báo cáo còn nhỏ."
+      ],
+      "claim_ids": [
+        "KL-21"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-04"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-21",
+          "locator": "§4.1; Bảng 3",
+          "paper_pages": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-053",
+      "kind": "general",
+      "category": "Kết luận và ứng dụng",
+      "question": "TC có luôn kém chọn ngẫu nhiên không?",
+      "short_answer": "Không. Nhiều kết quả TC chưa khác rõ so với Random; riêng SAKT kết hợp TC trên ASSIST2017 có khoảng tin cậy dương.",
+      "answer": [
+        "Không. Nhiều kết quả TC chưa khác rõ so với Random; riêng SAKT kết hợp TC trên ASSIST2017 có khoảng tin cậy dương."
+      ],
+      "claim_ids": [
+        "KL-25"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-25",
+          "locator": "§4.1; Bảng 3",
+          "paper_pages": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-054",
+      "kind": "general",
+      "category": "Kết luận và ứng dụng",
+      "question": "Kết quả trên CSEDM cho biết điều gì?",
+      "short_answer": "Chưa đủ bằng chứng để nói GEG hoặc TC cải thiện rõ so với Random trên CSEDM. Vì vậy, nghiên cứu xem bộ này là kiểm tra bổ sung và giữ kết luận thận trọng.",
+      "answer": [
+        "Chưa đủ bằng chứng để nói GEG hoặc TC cải thiện rõ so với Random trên CSEDM. Vì vậy, nghiên cứu xem bộ này là kiểm tra bổ sung và giữ kết luận thận trọng."
+      ],
+      "claim_ids": [
+        "KL-24",
+        "KL-44"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-07",
+        "TH-08"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-24",
+          "locator": "Bảng 3",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-44",
+          "locator": "§5",
+          "paper_pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-055",
+      "kind": "general",
+      "category": "Kết luận và ứng dụng",
+      "question": "Có mô hình nào chọn bài tốt nhất trong mọi trường hợp không?",
+      "short_answer": "Chưa có bằng chứng như vậy. Thứ hạng dự đoán và kết quả chọn bài không ổn định cùng nhau; các so sánh cũng chưa xác lập một mô hình thắng ở mọi thiết lập.",
+      "answer": [
+        "Chưa có bằng chứng như vậy. Thứ hạng dự đoán và kết quả chọn bài không ổn định cùng nhau; các so sánh cũng chưa xác lập một mô hình thắng ở mọi thiết lập."
+      ],
+      "claim_ids": [
+        "KL-31",
+        "KL-32",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-04",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-31",
+          "locator": "Bảng 4; §4.1",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-32",
+          "locator": "Bảng 4",
+          "paper_pages": [
             5
           ]
         },
@@ -2372,28 +2142,24 @@
       ]
     },
     {
-      "id": "PB-02",
-      "kind": "critical",
-      "category": "Điểm yếu trọng yếu",
-      "question": "GEG có được lợi vì phù hợp công thức world không?",
-      "short_answer": "Có nguy cơ đó: GEG dùng T, phù hợp world BKT không quên; chưa tách được lợi thế này.",
+      "id": "HD-056",
+      "kind": "general",
+      "category": "Kết luận và ứng dụng",
+      "question": "Đổi lần chạy mô phỏng có thể làm kết quả thay đổi không?",
+      "short_answer": "Có. Khi tổng hợp ba lần chạy với nguồn ngẫu nhiên khác nhau, mối liên hệ giữa AUC và kết quả chọn bài thay đổi. Vì thế không nên dựa vào một lần chạy để kết luận chắc chắn.",
       "answer": [
-        "BKT được fit trên development với sáu vòng pooled EM, prior count shrinkage 150 và không quên.",
-        "Không mô tả ablation là thí nghiệm đã làm."
+        "Có. Khi tổng hợp ba lần chạy với nguồn ngẫu nhiên khác nhau, mối liên hệ giữa AUC và kết quả chọn bài thay đổi. Vì thế không nên dựa vào một lần chạy để kết luận chắc chắn."
       ],
-      "why_it_matters": "Kết quả có thể phụ thuộc cách world gán learning probability và no forgetting.",
-      "current_evidence": "BKT được fit trên development với sáu vòng pooled EM, prior count shrinkage 150 và không quên. TC chọn xác suất gần 0,70 nhất; GEG tối đa hóa (1−p̂) nhân learning rate trung bình của KC.",
-      "missing_evidence": "Chỉ perturb tham số một world; chưa có simulator độc lập có quên/tương tác.",
-      "proposed_next_step": "Thử simulator khác và ablation policy dùng/không dùng T trên cùng protocol.",
       "claim_ids": [
-        "KL-09",
-        "KL-13",
-        "KL-43"
+        "KL-37",
+        "KL-38"
       ],
       "formula_ids": [],
       "term_ids": [],
       "gap_ids": [
-        "TH-02"
+        "TH-02",
+        "TH-05",
+        "TH-06"
       ],
       "lesson_ids": [
         "P2-L03"
@@ -2401,20 +2167,49 @@
       "source_refs": [
         {
           "source_id": "REV",
-          "claim_id": "KL-09",
-          "locator": "§3.2",
+          "claim_id": "KL-37",
+          "locator": "Bảng 1; §3.4",
           "paper_pages": [
+            2,
             3
           ]
         },
         {
           "source_id": "REV",
-          "claim_id": "KL-13",
-          "locator": "§3.3; Eq. (2)",
+          "claim_id": "KL-38",
+          "locator": "§4.2",
           "paper_pages": [
-            3
+            5
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "HD-057",
+      "kind": "general",
+      "category": "Kết luận và ứng dụng",
+      "question": "Hạn chế lớn nhất của nghiên cứu là gì?",
+      "short_answer": "Kết quả mới nằm trong môi trường BKT mô phỏng, chưa được xác nhận bằng việc học của học viên thật. Các giả định của môi trường có thể ảnh hưởng kết quả chọn bài.",
+      "answer": [
+        "Kết quả mới nằm trong môi trường BKT mô phỏng, chưa được xác nhận bằng việc học của học viên thật. Các giả định của môi trường có thể ảnh hưởng kết quả chọn bài."
+      ],
+      "claim_ids": [
+        "KL-43",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05",
+        "TH-06",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
         {
           "source_id": "REV",
           "claim_id": "KL-43",
@@ -2422,31 +2217,42 @@
           "paper_pages": [
             6
           ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
         }
       ]
     },
     {
-      "id": "PB-03",
-      "kind": "critical",
-      "category": "Điểm yếu trọng yếu",
-      "question": "Thiếu BKT-scored ASSIST làm kết luận yếu ở đâu?",
-      "short_answer": "Chưa biết neural scorer có thêm giá trị so với chính belief scorer của world trên ASSIST.",
+      "id": "HD-058",
+      "kind": "general",
+      "category": "Kết luận và ứng dụng",
+      "question": "Nghiên cứu cần làm gì tiếp theo?",
+      "short_answer": "Cần kiểm tra thêm môi trường mô phỏng khác, bổ sung đối chứng BKT trên ASSIST và thử các cách biểu diễn dữ liệu. Bước quan trọng tiếp theo là đánh giá bằng kết quả học quan sát được trên học viên thật.",
       "answer": [
-        "BKT-scored GEG và TC chỉ được báo cáo trên CSEDM; cả hai CI so với Random đều chứa 0.",
-        "Không mô tả ablation là thí nghiệm đã làm."
+        "Cần kiểm tra thêm môi trường mô phỏng khác, bổ sung đối chứng BKT trên ASSIST và thử các cách biểu diễn dữ liệu. Bước quan trọng tiếp theo là đánh giá bằng kết quả học quan sát được trên học viên thật."
       ],
-      "why_it_matters": "Hai bộ ASSIST là nơi GEG có CI dương; thiếu scorer baseline làm khó quy công cho neural.",
-      "current_evidence": "BKT-scored GEG và TC chỉ được báo cáo trên CSEDM; cả hai CI so với Random đều chứa 0. GEG dùng learning rate phù hợp với BKT không quên; cơ chế mismatch do độ khó hoặc synthetic history mới là giả thuyết.",
-      "missing_evidence": "BKT-scored TC/GEG mới có CSEDM và CI đều chứa 0.",
-      "proposed_next_step": "Chạy p_BKT-scored TC/GEG cùng bank/menu/cohort/seed và learner-paired contrast.",
       "claim_ids": [
         "KL-29",
-        "KL-43"
+        "KL-43",
+        "KL-47"
       ],
       "formula_ids": [],
       "term_ids": [],
       "gap_ids": [
-        "TH-03"
+        "TH-01",
+        "TH-02",
+        "TH-03",
+        "TH-05",
+        "TH-06",
+        "TH-09"
       ],
       "lesson_ids": [
         "P2-L03"
@@ -2468,34 +2274,333 @@
           "paper_pages": [
             6
           ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-059",
+      "kind": "general",
+      "category": "Kết luận và ứng dụng",
+      "question": "Website Beyond AUC giúp gì cho đề tài?",
+      "short_answer": "Website tập hợp bài học, giải thích mô hình, công thức, kết quả và hỏi đáp bằng tiếng Việt để hiểu đề tài và ôn bảo vệ. Website trình bày nghiên cứu, không tự tạo thêm kết quả thí nghiệm.",
+      "answer": [
+        "Website tập hợp bài học, giải thích mô hình, công thức, kết quả và hỏi đáp bằng tiếng Việt để hiểu đề tài và ôn bảo vệ. Website trình bày nghiên cứu, không tự tạo thêm kết quả thí nghiệm."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-45"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-45",
+          "locator": "Availability and ethics",
+          "paper_pages": [
+            7
+          ]
+        }
+      ],
+      "source_note": "Vai trò website được mô tả từ các chức năng hiện có; PDF là nguồn cho nội dung nghiên cứu."
+    },
+    {
+      "id": "HD-060",
+      "kind": "general",
+      "category": "Kết luận và ứng dụng",
+      "question": "Có thể tóm tắt đề tài trong một câu không?",
+      "short_answer": "Beyond AUC kiểm tra liệu dự đoán học viên trả lời đúng tốt hơn có giúp chọn bài luyện tốt hơn trong môi trường mô phỏng hay không.",
+      "answer": [
+        "Beyond AUC kiểm tra liệu dự đoán học viên trả lời đúng tốt hơn có giúp chọn bài luyện tốt hơn trong môi trường mô phỏng hay không."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-01",
+      "kind": "critical",
+      "category": "Vì sao — luyện bảo vệ",
+      "question": "Vì sao nghiên cứu không chỉ đánh giá bằng AUC?",
+      "short_answer": "Vì AUC đo khả năng dự đoán đúng hoặc sai, còn hệ thống học cần biết nên chọn bài nào để giúp học tiến bộ. Muốn đánh giá lựa chọn đó, nhóm phải đo thêm mức tăng thành thạo sau chuỗi luyện.",
+      "answer": [
+        "Vì AUC đo khả năng dự đoán đúng hoặc sai, còn hệ thống học cần biết nên chọn bài nào để giúp học tiến bộ. Muốn đánh giá lựa chọn đó, nhóm phải đo thêm mức tăng thành thạo sau chuỗi luyện."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-17",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-02",
+      "kind": "critical",
+      "category": "Vì sao — luyện bảo vệ",
+      "question": "Vì sao dùng DKT, SAKT, AKT và simpleKT thay vì tạo mô hình mới?",
+      "short_answer": "Vì câu hỏi của đề tài là chất lượng dự đoán có đi cùng kết quả chọn bài hay không. Bốn mô hình có sẵn cung cấp các bộ dự đoán để so sánh; đóng góp chính nằm ở cách đánh giá, không phải đề xuất kiến trúc mới.",
+      "answer": [
+        "Vì câu hỏi của đề tài là chất lượng dự đoán có đi cùng kết quả chọn bài hay không. Bốn mô hình có sẵn cung cấp các bộ dự đoán để so sánh; đóng góp chính nằm ở cách đánh giá, không phải đề xuất kiến trúc mới."
+      ],
+      "claim_ids": [
+        "KL-01",
+        "KL-07",
+        "KL-08"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-09",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-08",
+          "locator": "§3.2",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-03",
+      "kind": "critical",
+      "category": "Vì sao — luyện bảo vệ",
+      "question": "Vì sao dùng BKT tạo đáp án thay vì để các mô hình tự tạo?",
+      "short_answer": "Vì nghiên cứu tách bộ dự đoán khỏi môi trường sinh đáp án: các mô hình hướng dẫn chọn bài, còn BKT tạo phản hồi và thay đổi mức thành thạo. Kết quả vẫn phụ thuộc giả định của BKT, nên chưa thể khái quát cho mọi môi trường.",
+      "answer": [
+        "Vì nghiên cứu tách bộ dự đoán khỏi môi trường sinh đáp án: các mô hình hướng dẫn chọn bài, còn BKT tạo phản hồi và thay đổi mức thành thạo. Kết quả vẫn phụ thuộc giả định của BKT, nên chưa thể khái quát cho mọi môi trường."
+      ],
+      "claim_ids": [
+        "KL-10",
+        "KL-11",
+        "KL-43"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-02",
+        "TH-06",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-10",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-11",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-43",
+          "locator": "§5",
+          "paper_pages": [
+            6
+          ]
         }
       ]
     },
     {
       "id": "PB-04",
       "kind": "critical",
-      "category": "Điểm yếu trọng yếu",
-      "question": "CI unadjusted có khiến “8/12” dễ bị nói quá?",
-      "short_answer": "Có. Đó là các CI riêng chưa điều chỉnh; chưa là bảo đảm toàn family ở mức 95%.",
+      "category": "Vì sao — luyện bảo vệ",
+      "question": "Vì sao mới thử trong mô phỏng mà chưa kết luận trên học viên thật?",
+      "short_answer": "Vì bằng chứng hiện có chỉ đo thay đổi thành thạo trong BKT mô phỏng. Mô phỏng cho phép so các cách chọn bài trong môi trường có kiểm soát, nhưng muốn nói học viên thật học tốt hơn thì cần đánh giá thực tế.",
       "answer": [
-        "GEG có CI learner-paired hoàn toàn dương ở 8/12 tổ hợp model–dataset, tất cả thuộc ASSIST.",
-        "Không gắn kết luận Holm/p-value từ phiên bản cũ lên bản Revised."
+        "Vì bằng chứng hiện có chỉ đo thay đổi thành thạo trong BKT mô phỏng. Mô phỏng cho phép so các cách chọn bài trong môi trường có kiểm soát, nhưng muốn nói học viên thật học tốt hơn thì cần đánh giá thực tế."
       ],
-      "why_it_matters": "Nhiều contrast tăng cơ hội có kết quả dương ngẫu nhiên nếu không quản lý family.",
-      "current_evidence": "GEG có CI learner-paired hoàn toàn dương ở 8/12 tổ hợp model–dataset, tất cả thuộc ASSIST. Bảng 4 báo đủ 18 contrast GEG giữa kiến trúc: sáu cặp trên mỗi dataset.",
-      "missing_evidence": "Paper công khai unadjusted; chưa có family-wise analysis của Revised.",
-      "proposed_next_step": "Xác định family và phương pháp điều chỉnh từ kế hoạch phân tích, rồi báo effect cùng uncertainty.",
       "claim_ids": [
-        "KL-21",
-        "KL-30",
-        "KL-42"
+        "KL-01",
+        "KL-43",
+        "KL-47"
       ],
-      "formula_ids": [
-        "CT-10",
-        "CT-11"
-      ],
+      "formula_ids": [],
       "term_ids": [],
       "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05",
+        "TH-06",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-43",
+          "locator": "§5",
+          "paper_pages": [
+            6
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-05",
+      "kind": "critical",
+      "category": "Vì sao — luyện bảo vệ",
+      "question": "Vì sao phải so với cách chọn ngẫu nhiên Random?",
+      "short_answer": "Vì cần một mốc để biết cách chọn có hướng dẫn có mang lại lợi ích hơn chọn ngẫu nhiên hay không. Random cũng có thể giúp tăng thành thạo trong mô phỏng, nên chỉ thấy có tiến bộ là chưa đủ.",
+      "answer": [
+        "Vì cần một mốc để biết cách chọn có hướng dẫn có mang lại lợi ích hơn chọn ngẫu nhiên hay không. Random cũng có thể giúp tăng thành thạo trong mô phỏng, nên chỉ thấy có tiến bộ là chưa đủ."
+      ],
+      "claim_ids": [
+        "KL-21",
+        "KL-27",
+        "KL-28"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
         "TH-04"
       ],
       "lesson_ids": [
@@ -2513,86 +2618,18 @@
         },
         {
           "source_id": "REV",
-          "claim_id": "KL-30",
-          "locator": "Bảng 4",
+          "claim_id": "KL-27",
+          "locator": "§4.1",
           "paper_pages": [
-            5
+            4
           ]
         },
         {
           "source_id": "REV",
-          "claim_id": "KL-42",
-          "locator": "§3.4; Bảng 4",
+          "claim_id": "KL-28",
+          "locator": "§4.1",
           "paper_pages": [
-            3,
-            5
-          ]
-        }
-      ]
-    },
-    {
-      "id": "PB-05",
-      "kind": "critical",
-      "category": "Điểm yếu trọng yếu",
-      "question": "20 checkpoint và ba seed đã đủ chứng minh ổn định chưa?",
-      "short_answer": "Chưa. Checkpoint phụ thuộc, chỉ bốn kiến trúc và ba simulation seed; CI/dấu ρ còn thay đổi.",
-      "answer": [
-        "Mỗi kiến trúc có năm checkpoint từ năm fold development, chọn theo validation AUC; cả năm được đánh giá trên cùng test.",
-        "Không lấy SD làm CI; không cộng số checkpoint vào số learner."
-      ],
-      "why_it_matters": "Test dùng chung, train overlap và nguồn ngẫu nhiên hạn chế ảnh hưởng độ khái quát.",
-      "current_evidence": "Mỗi kiến trúc có năm checkpoint từ năm fold development, chọn theo validation AUC; cả năm được đánh giá trên cùng test. CI AUC–GEG của ASSIST2017 là [0,260; 0,690] khi fold-block, nhưng [−0,500; 0,764] khi architecture-block.",
-      "missing_evidence": "Chưa có nhiều training initialization, learner samples hay simulator độc lập.",
-      "proposed_next_step": "Mở rộng seed/kiến trúc và đánh giá bất định phân cấp; giữ cả fold-block và architecture-block.",
-      "claim_ids": [
-        "KL-02",
-        "KL-34",
-        "KL-38",
-        "KL-41"
-      ],
-      "formula_ids": [
-        "CT-10",
-        "CT-11"
-      ],
-      "term_ids": [],
-      "gap_ids": [
-        "TH-05"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-02",
-          "locator": "§3.1",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-34",
-          "locator": "Bảng 5",
-          "paper_pages": [
-            6
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-38",
-          "locator": "§4.2",
-          "paper_pages": [
-            5
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-41",
-          "locator": "§3.4; chú thích Bảng 3",
-          "paper_pages": [
-            3,
-            5
+            4
           ]
         }
       ]
@@ -2600,27 +2637,22 @@
     {
       "id": "PB-06",
       "kind": "critical",
-      "category": "Điểm yếu trọng yếu",
-      "question": "Vì sao chưa thể giải thích mismatch bằng QID hay calibration?",
-      "short_answer": "Vì tương quan và khác biệt kiến trúc chưa cô lập được cơ chế; representation ablation còn thiếu.",
+      "category": "Vì sao — luyện bảo vệ",
+      "question": "Vì sao sử dụng cách chọn bài GEG?",
+      "short_answer": "Vì GEG cho phép kết hợp dự đoán đúng hoặc sai với tham số xác suất học của kỹ năng trong BKT, rồi đánh giá kết quả chọn bài. Đây là một quy tắc gần đúng để kiểm tra, chưa phải cách chọn được chứng minh tối ưu.",
       "answer": [
-        "Multi-KC được mở rộng thành token trên ASSIST2009/CSEDM; chấm trước đáp án ở vị trí KC đầu tiên.",
-        "Không mô tả ablation là thí nghiệm đã làm."
+        "Vì GEG cho phép kết hợp dự đoán đúng hoặc sai với tham số xác suất học của kỹ năng trong BKT, rồi đánh giá kết quả chọn bài. Đây là một quy tắc gần đúng để kiểm tra, chưa phải cách chọn được chứng minh tối ưu."
       ],
-      "why_it_matters": "Một giải thích nghe hợp lý có thể đồng biến với cohort, seed hoặc world.",
-      "current_evidence": "Multi-KC được mở rộng thành token trên ASSIST2009/CSEDM; chấm trước đáp án ở vị trí KC đầu tiên. Brier, ECE và Rank không cho một cách giải thích thay thế nhất quán về utility.",
-      "missing_evidence": "Chưa có QID/KC ablation; cơ chế độ khó/synthetic history mới là giả thuyết.",
-      "proposed_next_step": "Thiết kế ablation có kiểm soát, bridge cùng cohort/seed và giữ nguyên các yếu tố còn lại.",
       "claim_ids": [
-        "KL-07",
-        "KL-35",
-        "KL-39",
+        "KL-13",
         "KL-43"
       ],
       "formula_ids": [],
       "term_ids": [],
       "gap_ids": [
-        "TH-06"
+        "TH-02",
+        "TH-06",
+        "TH-09"
       ],
       "lesson_ids": [
         "P2-L03"
@@ -2628,27 +2660,10 @@
       "source_refs": [
         {
           "source_id": "REV",
-          "claim_id": "KL-07",
-          "locator": "§3.1",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
           "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-35",
-          "locator": "§4.2; Bảng 5",
-          "paper_pages": [
-            5,
-            6
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-39",
-          "locator": "§4.2",
-          "paper_pages": [
-            5
+            3
           ]
         },
         {
@@ -2664,231 +2679,24 @@
     {
       "id": "PB-07",
       "kind": "critical",
-      "category": "Điểm yếu trọng yếu",
-      "question": "Lọc dữ liệu và đổi cohort ảnh hưởng khả năng khái quát thế nào?",
-      "short_answer": "Chỉ đánh giá learner/event được giữ lại; primary và sensitivity còn dùng mẫu khác nhau.",
+      "category": "Vì sao — luyện bảo vệ",
+      "question": "Vì sao AKT có AUC cao nhất nhưng chưa chắc chọn bài tốt nhất?",
+      "short_answer": "Vì nhận ra câu nào dễ đúng khác với chọn câu giúp tăng thành thạo nhiều hơn. Kết quả chọn bài còn phụ thuộc quy tắc chọn và môi trường mô phỏng; các so sánh hiện tại chưa xác lập AKT thắng trong mọi trường hợp.",
       "answer": [
-        "Bảng 1 phân biệt số learner test, cohort rollout chính và cohort sensitivity; các mẫu này không được hoán đổi.",
-        "Không so raw ΔU thành effect size chung giữa dataset."
+        "Vì nhận ra câu nào dễ đúng khác với chọn câu giúp tăng thành thạo nhiều hơn. Kết quả chọn bài còn phụ thuộc quy tắc chọn và môi trường mô phỏng; các so sánh hiện tại chưa xác lập AKT thắng trong mọi trường hợp."
       ],
-      "why_it_matters": "Learner có KC/warm-up hợp lệ có thể khác learner bị loại; event giữa dataset không cùng đơn vị.",
-      "current_evidence": "Bảng 1 phân biệt số learner test, cohort rollout chính và cohort sensitivity; các mẫu này không được hoán đổi. ASSIST2009 dùng main và scaffolding để dự đoán, nhưng bank chọn bài chỉ chứa main problems.",
-      "missing_evidence": "Chưa có attrition audit và đối sánh đầy đủ giữa các miền trong PDF.",
-      "proposed_next_step": "Báo luồng lọc, đặc điểm bị loại/giữ và bridge cùng cohort cho từng phép so quan trọng.",
-      "claim_ids": [
-        "KL-03",
-        "KL-04",
-        "KL-05",
-        "KL-37",
-        "KL-44"
-      ],
-      "formula_ids": [],
-      "term_ids": [],
-      "gap_ids": [
-        "TH-07"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-03",
-          "locator": "Bảng 1",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-04",
-          "locator": "§3.1",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-05",
-          "locator": "§3.1",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-37",
-          "locator": "Bảng 1; §3.4",
-          "paper_pages": [
-            2,
-            3
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-44",
-          "locator": "§5",
-          "paper_pages": [
-            6
-          ]
-        }
-      ]
-    },
-    {
-      "id": "PB-08",
-      "kind": "critical",
-      "category": "Điểm yếu trọng yếu",
-      "question": "CSEDM là bằng chứng chắc về thất bại trên lập trình không?",
-      "short_answer": "Không. Timing chưa rõ, bank nhỏ, CI rộng và oracle gap âm khiến kết quả chỉ có vai trò diagnostic.",
-      "answer": [
-        "CSEDM lấy Run.Program đầu tiên mỗi learner–question, Score=1 là đúng; source code không phải input.",
-        "Không tạo ρ CSEDM từ các mean của Bảng 2/3."
-      ],
-      "why_it_matters": "Chronology và feedback có thể ảnh hưởng lịch sử input; độ phân giải utility làm khó phân định.",
-      "current_evidence": "CSEDM lấy Run.Program đầu tiên mỗi learner–question, Score=1 là đúng; source code không phải input. Không CI GEG hoặc TC nào của bốn neural scorer trên CSEDM loại trừ 0.",
-      "missing_evidence": "Còn 20 timestamp inversions, score-publication timing chưa rõ; không có N hợp lệ.",
-      "proposed_next_step": "Làm rõ chronology/feedback, kiểm state/bank, mở rộng đánh giá phù hợp trước khi so miền.",
-      "claim_ids": [
-        "KL-06",
-        "KL-24",
-        "KL-26",
-        "KL-36"
-      ],
-      "formula_ids": [],
-      "term_ids": [],
-      "gap_ids": [
-        "TH-08"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-06",
-          "locator": "§3.1",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-24",
-          "locator": "Bảng 3",
-          "paper_pages": [
-            5
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-26",
-          "locator": "§4.1; Bảng 3",
-          "paper_pages": [
-            4,
-            5
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-36",
-          "locator": "§3.4; chú thích Bảng 5",
-          "paper_pages": [
-            3,
-            6
-          ]
-        }
-      ]
-    },
-    {
-      "id": "PB-09",
-      "kind": "critical",
-      "category": "Điểm yếu trọng yếu",
-      "question": "Chưa tái lập đầu cuối có phải điểm yếu về kiểm chứng?",
-      "short_answer": "Có. Đợt web này chỉ đối chiếu số trong PDF; paper cũng chưa thiết lập public experiment repo/clean-machine rerun.",
-      "answer": [
-        "Các kiến trúc có ngân sách cấu hình khác nhau; không thể quy mọi khác biệt chỉ cho kiến trúc.",
-        "Chưa thiết lập repo thí nghiệm công khai hay clean-machine end-to-end rerun. Repo website chỉ đóng gói nội dung."
-      ],
-      "why_it_matters": "Không thể kiểm độc lập mọi bước từ raw data tới CI chỉ từ bảng aggregate và hash.",
-      "current_evidence": "Các kiến trúc có ngân sách cấu hình khác nhau; không thể quy mọi khác biệt chỉ cho kiến trúc. BKT được fit trên development với sáu vòng pooled EM, prior count shrinkage 150 và không quên.",
-      "missing_evidence": "Thiếu mapping supplement đúng Revised, artifact/parameter/config và quy trình end-to-end được kiểm.",
-      "proposed_next_step": "Lập manifest phiên bản, lấy đủ artifact được phép và thực hiện clean-machine reproduction có log.",
-      "claim_ids": [
-        "KL-08",
-        "KL-09",
-        "KL-40",
-        "KL-45"
-      ],
-      "formula_ids": [],
-      "term_ids": [],
-      "gap_ids": [
-        "TH-10"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "source_refs": [
-        {
-          "source_id": "REV",
-          "claim_id": "KL-08",
-          "locator": "§3.2",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-09",
-          "locator": "§3.2",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-40",
-          "locator": "§4.2",
-          "paper_pages": [
-            5
-          ]
-        },
-        {
-          "source_id": "REV",
-          "claim_id": "KL-45",
-          "locator": "Availability and ethics",
-          "paper_pages": [
-            7
-          ]
-        }
-      ]
-    },
-    {
-      "id": "PB-10",
-      "kind": "critical",
-      "category": "Điểm yếu trọng yếu",
-      "question": "Có model thắng phổ quát hoặc AUC vô ích không?",
-      "short_answer": "Chưa có cả hai kết luận. Kết quả chỉ ủng hộ đo prediction và sequencing riêng trong các setting đã khảo sát.",
-      "answer": [
-        "AKT có mean test AUC cao nhất trên cả ba bộ dữ liệu trong Bảng 2.",
-        "Không diễn đạt thành AUC vô ích hoặc mô hình kém chính xác giúp học tốt hơn."
-      ],
-      "why_it_matters": "Chọn một model chung cho mọi policy/world/dataset vượt dữ liệu và contrast đang có.",
-      "current_evidence": "AKT có mean test AUC cao nhất trên cả ba bộ dữ liệu trong Bảng 2. Trên ASSIST2009, AKT và SAKT cao hơn DKT/simpleKT theo bốn CI contrast loại trừ 0.",
-      "missing_evidence": "Chỉ bốn kiến trúc, các contrast/CI phụ thuộc setting; chưa có outcome thật.",
-      "proposed_next_step": "Báo theo policy/world/endpoint, mở rộng evaluation và tránh gộp thứ hạng mean thành tuyên bố phổ quát.",
       "claim_ids": [
         "KL-18",
         "KL-31",
         "KL-32",
-        "KL-34",
         "KL-47"
       ],
-      "formula_ids": [
-        "CT-10",
-        "CT-11"
-      ],
+      "formula_ids": [],
       "term_ids": [],
       "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-04",
         "TH-05"
       ],
       "lesson_ids": [
@@ -2922,8 +2730,180 @@
         },
         {
           "source_id": "REV",
-          "claim_id": "KL-34",
-          "locator": "Bảng 5",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-08",
+      "kind": "critical",
+      "category": "Vì sao — luyện bảo vệ",
+      "question": "Vì sao kết quả CSEDM cần được diễn giải thận trọng?",
+      "short_answer": "Vì các khoảng tin cậy hiện tại chưa cho thấy GEG hoặc TC khác rõ so với Random. Bộ này còn có ngân hàng câu nhỏ và hạn chế về thứ tự, thời điểm phản hồi; nghiên cứu vì vậy chỉ xem đây là kiểm tra bổ sung.",
+      "answer": [
+        "Vì các khoảng tin cậy hiện tại chưa cho thấy GEG hoặc TC khác rõ so với Random. Bộ này còn có ngân hàng câu nhỏ và hạn chế về thứ tự, thời điểm phản hồi; nghiên cứu vì vậy chỉ xem đây là kiểm tra bổ sung."
+      ],
+      "claim_ids": [
+        "KL-06",
+        "KL-24",
+        "KL-26",
+        "KL-44"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-07",
+        "TH-08"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-06",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-24",
+          "locator": "Bảng 3",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-26",
+          "locator": "§4.1; Bảng 3",
+          "paper_pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-44",
+          "locator": "§5",
+          "paper_pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-09",
+      "kind": "critical",
+      "category": "Vì sao — luyện bảo vệ",
+      "question": "Vì sao cần kiểm tra thêm nhiều lần chạy mô phỏng?",
+      "short_answer": "Vì đáp án và quá trình học trong mô phỏng có yếu tố ngẫu nhiên, nên một lần chạy có thể cho bức tranh chưa ổn định. Nghiên cứu cho thấy mối liên hệ AUC với kết quả chọn bài thay đổi khi tổng hợp ba lần chạy.",
+      "answer": [
+        "Vì đáp án và quá trình học trong mô phỏng có yếu tố ngẫu nhiên, nên một lần chạy có thể cho bức tranh chưa ổn định. Nghiên cứu cho thấy mối liên hệ AUC với kết quả chọn bài thay đổi khi tổng hợp ba lần chạy."
+      ],
+      "claim_ids": [
+        "KL-12",
+        "KL-37",
+        "KL-38"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05",
+        "TH-06"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-12",
+          "locator": "§3.3",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-37",
+          "locator": "Bảng 1; §3.4",
+          "paper_pages": [
+            2,
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-38",
+          "locator": "§4.2",
+          "paper_pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-10",
+      "kind": "critical",
+      "category": "Vì sao — luyện bảo vệ",
+      "question": "Vì sao chưa thể khẳng định mô hình nào tốt nhất hoặc đưa ngay vào dạy thật?",
+      "short_answer": "Vì kết quả còn phụ thuộc dữ liệu, quy tắc chọn bài và giả định mô phỏng, đồng thời chưa có kiểm chứng trên học viên thật. Kết luận hiện tại là cần đánh giá cả dự đoán lẫn kết quả chọn bài trước khi quyết định áp dụng.",
+      "answer": [
+        "Vì kết quả còn phụ thuộc dữ liệu, quy tắc chọn bài và giả định mô phỏng, đồng thời chưa có kiểm chứng trên học viên thật. Kết luận hiện tại là cần đánh giá cả dự đoán lẫn kết quả chọn bài trước khi quyết định áp dụng."
+      ],
+      "claim_ids": [
+        "KL-32",
+        "KL-43",
+        "KL-44",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-04",
+        "TH-05",
+        "TH-06",
+        "TH-07",
+        "TH-08",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-32",
+          "locator": "Bảng 4",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-43",
+          "locator": "§5",
+          "paper_pages": [
+            6
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-44",
+          "locator": "§5",
           "paper_pages": [
             6
           ]

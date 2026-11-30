@@ -5,7 +5,7 @@ Thư viện nghiên cứu tiếng Việt. **Beyond_AUC_Revised.pdf (8 trang)** l
 - 3 bài học, 24 phần, 21 ví dụ tính/đọc kết quả.
 - 74 thuật ngữ, 11 hồ sơ công thức, 24 biểu thức và 18 ví dụ trong hồ sơ.
 - 47 kết luận gắn nguồn, 12 mục giới hạn và 5 bảng được chép từ PDF.
-- 60 câu hỏi nền tảng và 10 câu phản biện riêng.
+- 60 câu hỏi đơn giản để hiểu đề tài và 10 câu “Vì sao…” luyện trả lời hội đồng. Mỗi câu có một trả lời trực tiếp; nguồn được thu gọn.
 - 15 phiếu theo danh mục tham khảo; chưa nhận đã thẩm định toàn văn 15 nguồn trong đợt Revised.
 
 Website: [beyond-auc.vercel.app](https://beyond-auc.vercel.app). Mở `#research` để xem nguồn chính, `#evidence/tables` để đọc năm bảng, `#qa/critical` để luyện phản biện.
