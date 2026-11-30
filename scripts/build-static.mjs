@@ -13,11 +13,10 @@ export function buildStatic(){
  fs.writeFileSync(path.join(dist,'content.json'),serialized);
  fs.writeFileSync(path.join(dist,'content.js'),'window.BEYOND_DATA='+serialized.replaceAll('<','\\u003c')+';\n');
  fs.copyFileSync(path.join(project,'content/questions_vi.json'),path.join(dist,'documents/Hoi_dap_Beyond_AUC_vi.json'));
- const manifest=JSON.parse(fs.readFileSync(path.join(project,'content-manifest.json'),'utf8'));
- manifest.version=2;manifest.counts.questions=data.questions.length;manifest.counts.generalQuestions=data.questionMeta.general;manifest.counts.criticalQuestions=data.questionMeta.critical;
+ const manifest={version:4,canonicalFile:data.meta.canonicalFile,canonicalSha256:data.meta.canonicalSha256,contentVersion:data.meta.contentVersion,updated:data.meta.updated,scope:data.meta.evidenceScope,counts:{lessons:data.lessons.length,sections:data.lessons.reduce((n,l)=>n+l.sections.length,0),lessonExamples:data.lessons.reduce((n,l)=>n+l.sections.reduce((m,s)=>m+s.examples.length,0),0),terms:data.terms.length,formulaGroups:data.formulas.length,formulaImages:data.formulas.reduce((n,f)=>n+f.formulas.length,0),formulaExamples:data.formulas.reduce((n,f)=>n+f.examples.length,0),claims:data.claims.length,gaps:data.gaps.length,sources:data.sources.length,references:data.theory.length,questions:data.questions.length,generalQuestions:data.questionMeta.general,criticalQuestions:data.questionMeta.critical},inputs:data.sources.map(s=>({id:s.id,path:s.download,sha256:s.sha256}))};
  manifest.questionsSha256=crypto.createHash('sha256').update(fs.readFileSync(path.join(project,'content/questions_vi.json'))).digest('hex');
  fs.writeFileSync(path.join(project,'content-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
- console.log('Standalone build: '+data.questionMeta.general+' câu nền tảng + '+data.questionMeta.critical+' phản biện; không cần thư mục phase2.');
+ console.log('Revised build: '+data.questionMeta.general+' câu nền tảng + '+data.questionMeta.critical+' phản biện; nguồn chính '+data.meta.canonicalFile+'.');
  return {data,manifest,dist};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))buildStatic();

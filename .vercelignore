@@ -8,6 +8,8 @@ scripts/github-repository.mjs
 scripts/browser-qa.mjs
 scripts/browser-faq-qa.mjs
 scripts/author-questions.py
+scripts/browser-revised-qa.mjs
+content/revised/*-base.json
 *.log
 .env
 .env.*

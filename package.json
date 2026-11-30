@@ -1,6 +1,6 @@
 {
   "name": "beyond-auc-learning-library",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Thư viện học nghiên cứu Beyond AUC bằng tiếng Việt, chạy cục bộ và ngoại tuyến.",
   "scripts": {

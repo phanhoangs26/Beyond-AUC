@@ -1,0 +1,14 @@
+{
+  "source": "Beyond_AUC_Revised.pdf",
+  "sha256": "1a6c55ba7b8946cdf8ddce58631476167b1af296972d26d461275fd162657784",
+  "method": "Bảng 2–5 trích từ text PDF và giữ số đã in; Bảng 1 chép có kiểm đọc. Đã đối chiếu ảnh trang 2,4,5,6. Không phải tính lại từ train outputs.",
+  "rows": {
+    "REV-T1": 3,
+    "REV-T2": 12,
+    "REV-T3": 12,
+    "REV-T4": 18,
+    "REV-T5": 8
+  },
+  "geg_positive_CIs": 8,
+  "pairwise_CIs_excluding_zero": 4
+}

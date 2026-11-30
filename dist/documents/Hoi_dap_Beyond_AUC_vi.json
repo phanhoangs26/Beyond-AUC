@@ -1,1210 +1,493 @@
 {
-  "version": 1,
-  "title": "Hỏi đáp nghiên cứu Beyond AUC",
+  "version": 4,
+  "canonical_source": "Beyond_AUC_Revised.pdf",
+  "canonical_sha256": "1a6c55ba7b8946cdf8ddce58631476167b1af296972d26d461275fd162657784",
   "language": "vi",
-  "canonical_sha256": "b8e57193bd76a4fbd4a897ffcb49c643d1becd43eb3cd3a06c873d5b7cfda25f",
-  "general_count": 60,
-  "critical_count": 10,
-  "critical_priority_note": "Mười điểm phản biện được ưu tiên theo ảnh hưởng đến cách diễn giải nghiên cứu trong phần biên tập; đây không phải một bảng xếp hạng thực nghiệm.",
+  "critical_priority_note": "Thứ tự do biên tập để luyện bảo vệ; không phải xếp hạng điểm yếu bằng thí nghiệm. Phần khắc phục là đề xuất chưa thực hiện.",
   "questions": [
     {
       "id": "HD-001",
       "kind": "general",
-      "category": "Bài toán và phạm vi",
-      "question": "Beyond AUC đang trả lời câu hỏi chính nào?",
-      "short_answer": "Chất lượng dự đoán tốt hơn có chuyển thành việc chọn bài mang lại utility cao hơn trong mô phỏng hay không?",
+      "category": "Thiết kế và dữ liệu",
+      "question": "Beyond AUC nghiên cứu gì?",
+      "short_answer": "Nghiên cứu xem mô hình dự đoán đúng tốt hơn có giúp chọn chuỗi bài luyện tốt hơn trong BKT simulator hay không.",
       "answer": [
-        "Nghiên cứu đặt kết quả prediction cạnh kết quả sequencing của cùng các scorer. AUC, độ hiệu chỉnh và thứ hạng trên log đánh giá dự đoán; thay đổi mastery hoặc probe correctness đánh giá kết quả của chuỗi bài trong từng world. Muốn kết luận về chọn bài phải mở cả bằng chứng utility và bất định của nó."
+        "DKT, SAKT, AKT và simpleKT; ba bộ dữ liệu.",
+        "Không phải kiến trúc KT mới và chưa đo lợi ích học trên người thật."
       ],
       "claim_ids": [
-        "KL-01",
-        "KL-40"
+        "KL-01"
       ],
-      "formula_ids": [
-        "CT-01",
-        "CT-08"
-      ],
+      "formula_ids": [],
       "term_ids": [
         "TN-001",
         "TN-002"
       ],
+      "gap_ids": [
+        "TH-01"
+      ],
       "lesson_ids": [
         "P2-L01"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§1-§3.1",
+          "source_id": "REV",
           "claim_id": "KL-01",
+          "locator": "Abstract; §1",
           "paper_pages": [
-            1,
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §4.1; §5",
-          "claim_id": "KL-40",
-          "paper_pages": [
-            1,
-            4,
-            6
+            1
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
       "id": "HD-002",
       "kind": "general",
-      "category": "Bài toán và phạm vi",
-      "question": "Đóng góp của nghiên cứu có phải là một kiến trúc KT mới?",
-      "short_answer": "Đóng góp nằm ở thiết kế đánh giá quan hệ prediction–utility với bốn scorer sẵn có.",
+      "category": "Thiết kế và dữ liệu",
+      "question": "Vì sao dùng cả năm checkpoint của mỗi mô hình?",
+      "short_answer": "Để khảo sát đủ năm checkpoint theo protocol, thay vì chọn một fold thuận lợi cho sequencing.",
       "answer": [
-        "DKT, SAKT, AKT và simpleKT là những kiến trúc được đưa vào so sánh. Nhóm giữ các quy tắc chọn bài được chỉ rõ, thay scorer và kiểm tra kết quả trong các giả định môi trường khác nhau. Bài viết không trình bày một mạng neural mới hay chứng minh GEG tối ưu dài hạn."
-      ],
-      "claim_ids": [
-        "KL-01",
-        "KL-47"
-      ],
-      "formula_ids": [
-        "CT-06"
-      ],
-      "term_ids": [
-        "TN-016"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "gap_ids": [
-        "TH-09"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§1-§3.1",
-          "claim_id": "KL-01",
-          "paper_pages": [
-            1,
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.2; §5",
-          "claim_id": "KL-47",
-          "paper_pages": [
-            3,
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-003",
-      "kind": "general",
-      "category": "Bài toán và phạm vi",
-      "question": "Ba câu hỏi nghiên cứu RQ1, RQ2 và RQ3 là gì?",
-      "short_answer": "RQ1 hỏi về dự đoán; RQ2 hỏi về utility; RQ3 hỏi kết luận đổi thế nào theo thiết lập.",
-      "answer": [
-        "RQ1 so sánh discrimination, calibration và logged-item ranking. RQ2 xem các khác biệt đó có phân biệt được utility chọn bài so với Random và các đối chứng hay không. RQ3 khảo sát simulator, loại bỏ question ID và dừng theo mastery. Ba câu hỏi cần ba lớp bằng chứng tương ứng, không dùng riêng bảng AUC để trả lời tất cả."
-      ],
-      "claim_ids": [
-        "KL-01",
-        "KL-40"
-      ],
-      "formula_ids": [
-        "CT-01",
-        "CT-08",
-        "CT-10"
-      ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§1-§3.1",
-          "claim_id": "KL-01",
-          "paper_pages": [
-            1,
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §4.1; §5",
-          "claim_id": "KL-40",
-          "paper_pages": [
-            1,
-            4,
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-004",
-      "kind": "general",
-      "category": "Bài toán và phạm vi",
-      "question": "Vì sao đoán đúng câu tiếp theo chưa đủ để biết nên chọn câu nào?",
-      "short_answer": "Dự đoán xác suất trả lời và ước lượng lợi ích của việc luyện là hai mục tiêu khác nhau.",
-      "answer": [
-        "Một câu dễ có thể được dự đoán rất chính xác nhưng ít làm thay đổi kiến thức. Đây là tình huống minh họa để phân biệt mục tiêu, không phải quan sát can thiệp mới. Trong study, utility còn phụ thuộc policy, tốc độ học, ứng viên, world và lịch sử tổng hợp. Các kết quả phản ví dụ hỗ trợ việc đo trực tiếp utility trong phạm vi thiết lập khảo sát."
-      ],
-      "claim_ids": [
-        "KL-19",
-        "KL-40"
-      ],
-      "formula_ids": [
-        "CT-06",
-        "CT-08"
-      ],
-      "term_ids": [
-        "TN-018",
-        "TN-026"
-      ],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L03"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 1-2; §4.1",
-          "claim_id": "KL-19",
-          "paper_pages": [
-            4
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §4.1; §5",
-          "claim_id": "KL-40",
-          "paper_pages": [
-            1,
-            4,
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-005",
-      "kind": "general",
-      "category": "Bài toán và phạm vi",
-      "question": "Scorer, policy, world và utility khác nhau ở đâu?",
-      "short_answer": "Scorer cho xác suất; policy chọn bài; world sinh phản hồi và chuyển trạng thái; utility đo thay đổi cuối chuỗi.",
-      "answer": [
-        "Trong rollout, policy nhận điểm từ scorer để chọn một câu trong menu. World dùng trạng thái và kernel của nó để sinh đáp án, cập nhật trạng thái học. Scorer tiếp tục nhận lịch sử mới nhưng weights giữ cố định. Utility được tính từ endpoint của world, nên không thể đồng nhất xác suất neural với trạng thái thật mà môi trường đang giữ."
-      ],
-      "claim_ids": [
-        "KL-06",
-        "KL-08",
-        "KL-13"
-      ],
-      "formula_ids": [
-        "CT-03",
-        "CT-05",
-        "CT-08"
-      ],
-      "term_ids": [
-        "TN-015",
-        "TN-018",
-        "TN-019"
-      ],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L02"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.2",
-          "claim_id": "KL-06",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.2",
-          "claim_id": "KL-08",
-          "paper_pages": [
-            2,
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Eq. (1)",
-          "claim_id": "KL-13",
-          "paper_pages": [
-            3
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-006",
-      "kind": "general",
-      "category": "Bài toán và phạm vi",
-      "question": "Bốn kiến trúc DKT, SAKT, AKT và simpleKT được dùng thế nào?",
-      "short_answer": "Cả bốn làm scorer; AKT và simpleKT trong cấu hình gốc còn sử dụng question ID.",
-      "answer": [
-        "Bản chuẩn quy định lịch sử KC/response cho các scorer và nhánh QID bổ sung của AKT/simpleKT. Giới thiệu recurrence hoặc attention giúp hiểu cơ chế tổng quát; cấu hình, target và protocol thực chạy phải lấy từ §3.1. Thành tích của bài gốc kiến trúc không được xem là kết quả tái lập leaderboard của nghiên cứu này."
-      ],
-      "claim_ids": [
-        "KL-04",
-        "KL-05"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-015",
-        "TN-016"
-      ],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L02"
-      ],
-      "gap_ids": [
-        "TH-01"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-04",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3",
-          "claim_id": "KL-05",
-          "paper_pages": [
-            2,
-            3
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-007",
-      "kind": "general",
-      "category": "Bài toán và phạm vi",
-      "question": "ASSIST2009, ASSIST2017 và CSEDM có vai trò giống nhau không?",
-      "short_answer": "Hai bộ ASSIST là thực nghiệm toán chính; CSEDM là chẩn đoán lập trình bổ sung.",
-      "answer": [
-        "CSEDM có bank, đơn vị sự kiện và endpoint rời rạc khác hai bộ toán. Sự khác nhau giữa các kết quả không cô lập được tác động của miền toán hay lập trình. Trên web, các bảng và câu trả lời giữ nhãn “bổ sung” cho CSEDM và chỉ so sánh trong phạm vi protocol đã nêu."
-      ],
-      "claim_ids": [
-        "KL-01",
-        "KL-03",
-        "KL-37",
-        "KL-42"
-      ],
-      "formula_ids": [],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-11"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§1-§3.1",
-          "claim_id": "KL-01",
-          "paper_pages": [
-            1,
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-03",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 11; Phụ lục E",
-          "claim_id": "KL-37",
-          "paper_pages": [
-            10
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §5; Phụ lục C/E",
-          "claim_id": "KL-42",
-          "paper_pages": [
-            1,
-            6,
-            9,
-            10
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-008",
-      "kind": "general",
-      "category": "Bài toán và phạm vi",
-      "question": "Website này có phải hệ thống đã chứng minh giúp học viên học tốt hơn?",
-      "short_answer": "Website là thư viện giải thích nghiên cứu; study chưa chứng minh lợi ích can thiệp trên học viên thật.",
-      "answer": [
-        "Các chức năng đọc bài, tra cứu, tự đánh dấu tiến độ và thử ví dụ BKT hỗ trợ tìm hiểu tài liệu. Chúng không phải một thử nghiệm giáo dục được study đánh giá. Phần mô phỏng báo cáo những endpoint có điều kiện theo world; muốn tuyên bố hiệu quả học thực tế cần một thiết kế đánh giá trên người học phù hợp."
-      ],
-      "claim_ids": [
-        "KL-42"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-074"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "gap_ids": [
-        "TH-06"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §5; Phụ lục C/E",
-          "claim_id": "KL-42",
-          "paper_pages": [
-            1,
-            6,
-            9,
-            10
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-009",
-      "kind": "general",
-      "category": "Dữ liệu và protocol",
-      "question": "Matched cohort có bao nhiêu học viên và bao nhiêu sự kiện được chấm?",
-      "short_answer": "Theo thứ tự A2009/A2017/CSEDM: 368/332/100 học viên và 45.657/177.555/4.674 targets.",
-      "answer": [
-        "Đó là nhóm đối sánh và panel common_all_scored dùng cho so sánh chính, không phải toàn bộ học viên và sự kiện của tập test. Khi đổi sang panel sau warm-up hoặc full test, số lượng và metric có thể đổi. Trang bảng dự đoán ghi tên panel và số học viên/sự kiện ngay dưới bảng để tránh ghép nhầm."
+        "Tách learner development/test xấp xỉ 80/20.",
+        "Năm fold không phải năm training seed độc lập; train chồng lấn và test dùng chung."
       ],
       "claim_ids": [
         "KL-02"
       ],
       "formula_ids": [],
       "term_ids": [
-        "TN-008",
-        "TN-009"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-02",
-          "paper_pages": [
-            2
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-010",
-      "kind": "general",
-      "category": "Dữ liệu và protocol",
-      "question": "Số câu hỏi trong bank có phải số KC dùng làm mẫu số utility BKT?",
-      "short_answer": "Hai số này khác nhau: bank có 13.769/472/50 câu, còn target KC là 118/81/18.",
-      "answer": [
-        "Eq.(1) dùng ký hiệu K và câu dẫn gọi là bank size; implementation BKT lấy thay đổi mastery trung bình trên target KC. Vì thế ví dụ có ba KC không chia theo số câu hỏi. Web giữ bản công thức gốc cùng chú giải implementation, đồng thời ghi riêng số item, KC target và các khái niệm vocabulary liên quan."
-      ],
-      "claim_ids": [
-        "KL-02",
-        "KL-13"
-      ],
-      "formula_ids": [
-        "CT-08"
-      ],
-      "term_ids": [
-        "TN-003",
-        "TN-011"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-02"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-02",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Eq. (1)",
-          "claim_id": "KL-13",
-          "paper_pages": [
-            3
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-011",
-      "kind": "general",
-      "category": "Dữ liệu và protocol",
-      "question": "Vì sao tách development/test theo học viên?",
-      "short_answer": "Protocol dùng learner-disjoint splits để giữ học viên test tách khỏi development.",
-      "answer": [
-        "Development phục vụ fit, train và chọn checkpoint; test dùng để chấm dự đoán theo các panel quy định. Phân tách theo học viên giới hạn việc dùng lịch sử cùng người ở cả train và test. Nó vẫn không giải quyết mọi dạng leakage, vì target nhiều KC, thứ tự sự kiện và cách dùng đáp án cần được kiểm riêng."
-      ],
-      "claim_ids": [
-        "KL-02",
-        "KL-04",
-        "KL-05"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-007"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-02",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-04",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3",
-          "claim_id": "KL-05",
-          "paper_pages": [
-            2,
-            3
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-012",
-      "kind": "general",
-      "category": "Dữ liệu và protocol",
-      "question": "Năm checkpoint của mỗi kiến trúc được chọn như thế nào?",
-      "short_answer": "Mỗi checkpoint train trên bốn development folds và chọn theo fold development còn lại.",
-      "answer": [
-        "Bản chuẩn nêu seed huấn luyện 42, chọn bằng validation AUC và cấu hình dừng đã quy định. Test không phải nơi chọn checkpoint. Năm tập train chồng lấn, do đó năm checkpoints không tạo thành năm lần initialization độc lập và không thể dùng để khẳng định đã bao phủ bất định huấn luyện."
-      ],
-      "claim_ids": [
-        "KL-05",
-        "KL-43"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-007",
-        "TN-015",
-        "TN-017"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "gap_ids": [
-        "TH-07"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3",
-          "claim_id": "KL-05",
-          "paper_pages": [
-            2,
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§5",
-          "claim_id": "KL-43",
-          "paper_pages": [
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-013",
-      "kind": "general",
-      "category": "Dữ liệu và protocol",
-      "question": "Seed huấn luyện và seed mô phỏng khác nhau thế nào?",
-      "short_answer": "Seed huấn luyện tác động quá trình fit scorer; seed mô phỏng điều khiển ngẫu nhiên của rollout.",
-      "answer": [
-        "Study dùng một training initialization và mười simulation seeds 42–51 trong thiết lập base. Tăng số lần sinh phản hồi với scorer đã cố định không thay thế việc huấn luyện lại scorer từ initialization khác. Khi đọc bất định trên web cần xem cả đơn vị resampling và những thành phần đang được giữ cố định."
-      ],
-      "claim_ids": [
-        "KL-05",
-        "KL-06",
-        "KL-43"
-      ],
-      "formula_ids": [
-        "CT-09"
-      ],
-      "term_ids": [
-        "TN-017",
-        "TN-067"
-      ],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-07"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3",
-          "claim_id": "KL-05",
-          "paper_pages": [
-            2,
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.2",
-          "claim_id": "KL-06",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§5",
-          "claim_id": "KL-43",
-          "paper_pages": [
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-014",
-      "kind": "general",
-      "category": "Dữ liệu và protocol",
-      "question": "Thiết lập rollout base gồm những gì?",
-      "short_answer": "Warm-up 10 sự kiện, horizon 30 cơ hội, menu 8 ứng viên và seeds 42–51.",
-      "answer": [
-        "Các câu đã dùng và câu warm-up bị loại khỏi lựa chọn về sau theo protocol. Những giá trị này là thiết lập base, không đại diện cho mọi kịch bản sensitivity. Horizon 30 là giới hạn cơ hội luyện; nó không đồng nghĩa mọi học viên đã đạt mastery sau 30 câu."
-      ],
-      "claim_ids": [
-        "KL-06",
-        "KL-36"
-      ],
-      "formula_ids": [
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-011",
         "TN-012",
-        "TN-013",
-        "TN-014"
+        "TN-013"
       ],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L03"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.2",
-          "claim_id": "KL-06",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Phụ lục D-E",
-          "claim_id": "KL-36",
-          "paper_pages": [
-            10
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-015",
-      "kind": "general",
-      "category": "Dữ liệu và protocol",
-      "question": "Sự kiện của ASSIST2009 được hiểu như thế nào?",
-      "short_answer": "A2009 dùng corrected collapsed skill-builder data và giữ repeated events theo protocol.",
-      "answer": [
-        "Dữ liệu được sắp theo order_id, lọc các dòng thiếu skill và chuỗi quá ngắn theo mô tả chuẩn. Panel dự đoán có scaffolding, còn bank sử dụng main questions được development hỗ trợ. Vì vậy không được gọi mọi sự kiện chấm là lần thử đầu của một câu trong bank."
-      ],
-      "claim_ids": [
-        "KL-03",
-        "KL-04"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-005",
-        "TN-009",
-        "TN-011"
+      "gap_ids": [
+        "TH-05"
       ],
       "lesson_ids": [
         "P2-L01"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
+          "source_id": "REV",
+          "claim_id": "KL-02",
           "locator": "§3.1",
-          "claim_id": "KL-03",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-04",
           "paper_pages": [
             2
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-016",
+      "id": "HD-003",
       "kind": "general",
-      "category": "Dữ liệu và protocol",
-      "question": "Sự kiện ASSIST2017 có phải mọi dòng đều là first attempt?",
-      "short_answer": "Không. Protocol A2017 giữ hints/retries và sắp theo action_num.",
+      "category": "Thiết kế và dữ liệu",
+      "question": "Test cohort, primary cohort và sensitivity cohort có giống nhau?",
+      "short_answer": "Không. Bảng 1 tách rõ ba nhóm; phải dùng đúng mẫu khi đọc mean và CI.",
       "answer": [
-        "Bản chuẩn nêu xử lý mapping problem mơ hồ và thiếu skill; đơn vị phân tích vẫn mang tính action-level. Đổi tên các actions thành lần thử đầu sẽ thay cách hiểu xác suất, số sự kiện và khả năng chuyển kết quả sang một môi trường khác. Khi đối chiếu phải giữ nguyên đơn vị sự kiện của dataset."
+        "ASSIST2009, ASSIST2017, CSEDM.",
+        "Đơn vị event và điều kiện lọc khác nhau giữa các dataset."
       ],
       "claim_ids": [
         "KL-03"
       ],
       "formula_ids": [],
       "term_ids": [
-        "TN-005"
+        "TN-010",
+        "TN-016",
+        "TN-017"
+      ],
+      "gap_ids": [
+        "TH-07"
       ],
       "lesson_ids": [
         "P2-L01"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.1",
+          "source_id": "REV",
           "claim_id": "KL-03",
+          "locator": "Bảng 1",
           "paper_pages": [
             2
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-017",
+      "id": "HD-004",
       "kind": "general",
-      "category": "Dữ liệu và protocol",
-      "question": "CSEDM chọn lần chạy chương trình và nhãn đúng ra sao?",
-      "short_answer": "Giữ Run.Program đầu tiên trên mỗi learner–problem; nhãn đúng là Score=1.",
+      "category": "Thiết kế và dữ liệu",
+      "question": "ASSIST2009 có dùng scaffolding trong bank chọn bài không?",
+      "short_answer": "Không. Main/scaffolding vào prediction, nhưng bank chọn bài chỉ main problems.",
       "answer": [
-        "Thứ tự dùng trường Order dạng số theo protocol. Việc chọn first run giúp xác định một đơn vị phân tích cụ thể, đồng thời loại bỏ thông tin của các lần sửa và chạy sau. Vì vậy kết quả không mô tả toàn bộ quá trình debugging hay tiến triển của mọi lần thử lập trình."
-      ],
-      "claim_ids": [
-        "KL-03",
-        "KL-42"
-      ],
-      "formula_ids": [],
-      "term_ids": [
-        "TN-005"
-      ],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-11"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-03",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §5; Phụ lục C/E",
-          "claim_id": "KL-42",
-          "paper_pages": [
-            1,
-            6,
-            9,
-            10
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-018",
-      "kind": "general",
-      "category": "Dữ liệu và protocol",
-      "question": "First-KC target và cửa sổ 200 tokens có nghĩa gì?",
-      "short_answer": "Chấm target theo KC đầu tiên trước khi quan sát đáp án; mỗi window tối đa 200 tokens.",
-      "answer": [
-        "Lịch sử nhiều KC được mở rộng thành token nhưng target của study không dùng multi-KC fusion. Một sự kiện có thể gắn nhiều KC nên token không đồng nghĩa một câu hỏi. Những chi tiết này ảnh hưởng việc so metric với nghiên cứu khác, kể cả cùng tên dataset và cùng thư viện pyKT."
+        "Corrected collapsed skill-builder; bỏ thiếu KC và chuỗi dưới ba event.",
+        "Lọc thiếu KC có tính chọn lọc; không mô tả mọi học viên gốc."
       ],
       "claim_ids": [
         "KL-04"
       ],
       "formula_ids": [],
       "term_ids": [
-        "TN-006",
-        "TN-010"
-      ],
-      "lesson_ids": [
-        "P2-L01"
+        "TN-008",
+        "TN-014"
       ],
       "gap_ids": [
-        "TH-01"
+        "TH-07"
+      ],
+      "lesson_ids": [
+        "P2-L01"
       ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.1",
+          "source_id": "REV",
           "claim_id": "KL-04",
-          "paper_pages": [
-            2
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-019",
-      "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "AUC diễn giải như thế nào trong nghiên cứu?",
-      "short_answer": "AUC đo khả năng xếp dự đoán của nhãn đúng cao hơn nhãn sai trên panel log được chấm.",
-      "answer": [
-        "CT-01 giải thích bằng các cặp positive–negative: được 1 điểm khi xác suất positive cao hơn, 0,5 khi hòa và 0 khi thấp hơn. Chia tổng điểm cho số cặp. Nếu panel chỉ có một loại nhãn thì AUC không xác định. Cách đo này không trực tiếp đo tác động của việc chọn câu hỏi."
-      ],
-      "claim_ids": [
-        "KL-07"
-      ],
-      "formula_ids": [
-        "CT-01"
-      ],
-      "term_ids": [
-        "TN-040"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1; Bảng 1",
-          "claim_id": "KL-07",
-          "paper_pages": [
-            2,
-            4
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-020",
-      "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Rank có phải trung bình đều AUC của từng học viên?",
-      "short_answer": "Rank là AUC trong học viên gộp theo số cặp positive–negative, không lấy trung bình đều.",
-      "answer": [
-        "Ví dụ minh họa: học viên A có 1 cặp và AUC=1; học viên B có 4 cặp và AUC=0. Rank=(1×1+4×0)/5=0,2, còn trung bình đều là 0,5. Học viên chỉ có một loại nhãn không đóng góp cặp cho Rank. Ví dụ đầy đủ được trình bày trong CT-01."
-      ],
-      "claim_ids": [
-        "KL-07"
-      ],
-      "formula_ids": [
-        "CT-01"
-      ],
-      "term_ids": [
-        "TN-041"
-      ],
-      "lesson_ids": [
-        "P2-L01"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1; Bảng 1",
-          "claim_id": "KL-07",
-          "paper_pages": [
-            2,
-            4
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-021",
-      "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Rank cao trên log có chứng minh xếp hạng tốt các câu chưa chọn không?",
-      "short_answer": "Không. Logged-item ranking và xếp hạng các ứng viên phản thực là hai đối tượng khác nhau.",
-      "answer": [
-        "Log chỉ chứa những câu đã được chọn và đáp án đã quan sát theo một cơ chế thu thập. Từ đó chưa biết đáp án và tác động học của tất cả câu có thể đã chọn ở cùng thời điểm. Study đo sequencing bằng rollout có world và policy cụ thể; không chuyển Rank thành bằng chứng counterfactual ranking."
-      ],
-      "claim_ids": [
-        "KL-02",
-        "KL-07",
-        "KL-40"
-      ],
-      "formula_ids": [
-        "CT-01"
-      ],
-      "term_ids": [
-        "TN-009",
-        "TN-041"
-      ],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L03"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
           "locator": "§3.1",
-          "claim_id": "KL-02",
           "paper_pages": [
             2
           ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.1; Bảng 1",
-          "claim_id": "KL-07",
-          "paper_pages": [
-            2,
-            4
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §4.1; §5",
-          "claim_id": "KL-40",
-          "paper_pages": [
-            1,
-            4,
-            6
-          ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-022",
+      "id": "HD-005",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Brier có luôn bằng bình phương RMSE được hiển thị trong bảng?",
-      "short_answer": "Brier=RMSE² trong từng checkpoint trên cùng tập chấm; bình quân qua fold không bảo toàn phép bình phương.",
+      "category": "Thiết kế và dữ liệu",
+      "question": "Một event ASSIST2017 là một bài hoàn chỉnh?",
+      "short_answer": "Không nhất thiết. Paper giữ từng action, gồm hints và retries.",
       "answer": [
-        "Ví dụ minh họa: hai RMSE là 0,2 và 0,4 thì mean RMSE=0,3, bình phương bằng 0,09. Mean Brier=(0,04+0,16)/2=0,10. Hai giá trị khác nhau do phép biến đổi phi tuyến. Bảng web giữ mean từng metric, không sửa Brier để ép bằng bình phương mean RMSE."
+        "Sắp theo action_num; giải quyết xung đột khóa problem.",
+        "Action không tương đương một lần giải bài hoàn chỉnh."
+      ],
+      "claim_ids": [
+        "KL-05"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-008"
+      ],
+      "gap_ids": [
+        "TH-07"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-05",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-006",
+      "kind": "general",
+      "category": "Thiết kế và dữ liệu",
+      "question": "CSEDM có dùng source code của bài nộp làm input?",
+      "short_answer": "Không. Paper dùng tương tác Run.Program đầu tiên và nhãn Score=1; source code không là input.",
+      "answer": [
+        "Sắp theo ProgSnap2Order.",
+        "Còn 20 đảo thứ tự timestamp và chưa rõ thời điểm công bố score."
+      ],
+      "claim_ids": [
+        "KL-06"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-008",
+        "TN-071"
+      ],
+      "gap_ids": [
+        "TH-08"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-06",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-007",
+      "kind": "general",
+      "category": "Thiết kế và dữ liệu",
+      "question": "Một câu nhiều KC được chấm thế nào?",
+      "short_answer": "Event được mở rộng thành token và chấm ở KC đầu tiên trước đáp án; đây là proxy có phụ thuộc thứ tự.",
+      "answer": [
+        "Mọi scorer nhận KC/response; AKT và simpleKT còn nhận QID; context tối đa 200 token.",
+        "Đây là proxy phụ thuộc thứ tự, không phải hợp nhất mọi KC."
       ],
       "claim_ids": [
         "KL-07"
       ],
       "formula_ids": [
-        "CT-02"
+        "CT-04"
       ],
       "term_ids": [
-        "TN-042",
-        "TN-043",
-        "TN-045"
+        "TN-006",
+        "TN-022"
+      ],
+      "gap_ids": [
+        "TH-09"
       ],
       "lesson_ids": [
         "P2-L01"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.1; Bảng 1",
+          "source_id": "REV",
           "claim_id": "KL-07",
+          "locator": "§3.1",
           "paper_pages": [
-            2,
-            4
+            2
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-023",
+      "id": "HD-008",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "ECE10 đo điều gì và cần thận trọng ở đâu?",
-      "short_answer": "ECE10 tóm tắt độ lệch giữa xác suất dự đoán và tỷ lệ đúng trong 10 bin có độ rộng bằng nhau.",
+      "category": "Thiết kế và dữ liệu",
+      "question": "Khác biệt model có thể quy hoàn toàn cho kiến trúc không?",
+      "short_answer": "Chưa thể. Ngân sách huấn luyện và cấu hình của các model không bằng nhau.",
       "answer": [
-        "ECE thấp cho biết sự phù hợp tổng hợp theo cách chia bin và panel đang dùng. Nó không thay thế AUC hoặc utility, và có thể che khác biệt trong các nhóm nhỏ. Khi so ECE cần cùng panel, binning và cách gộp. Study cũng cho thấy QID tăng AUC không kéo theo ECE cải thiện trong mọi nhánh."
+        "pyKT eec087e, Adam, training seed 42; ASSIST tối đa 30 epoch, CSEDM tối đa 100.",
+        "Cần supplement để so khớp đủ heads/blocks/dropout và cấu hình."
       ],
       "claim_ids": [
-        "KL-07",
-        "KL-31"
+        "KL-08"
       ],
-      "formula_ids": [
-        "CT-02"
-      ],
+      "formula_ids": [],
       "term_ids": [
-        "TN-039",
-        "TN-044"
+        "TN-067"
       ],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L03"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1; Bảng 1",
-          "claim_id": "KL-07",
-          "paper_pages": [
-            2,
-            4
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§4.2; Bảng 6",
-          "claim_id": "KL-31",
-          "paper_pages": [
-            6,
-            8
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-024",
-      "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Hai scorer có cùng thứ hạng dự đoán thì có thể chọn bài khác nhau không?",
-      "short_answer": "Có. Policy có thể sử dụng giá trị xác suất cụ thể, không chỉ thứ hạng.",
-      "answer": [
-        "Phép biến đổi tăng nghiêm ngặt giữ thứ hạng và AUC nhưng có thể đổi khoảng cách tới mục tiêu 0,70 của TC. Với GEG, mức xác suất còn tương tác với hệ số học của từng câu. Đây là lập luận phương pháp; để kết luận hai scorer thực tế chọn khác và hiệu quả khác cần bằng chứng trên chính các rollout liên quan."
-      ],
-      "claim_ids": [
-        "KL-07",
-        "KL-09",
-        "KL-10"
-      ],
-      "formula_ids": [
-        "CT-01",
-        "CT-06"
-      ],
-      "term_ids": [
-        "TN-026",
-        "TN-054"
-      ],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L02"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.1; Bảng 1",
-          "claim_id": "KL-07",
-          "paper_pages": [
-            2,
-            4
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Eq. (2), §3.2",
-          "claim_id": "KL-09",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.2; Phụ lục D",
-          "claim_id": "KL-10",
-          "paper_pages": [
-            3,
-            10
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-025",
-      "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Vì sao không gộp xác suất của năm checkpoint rồi mới tính metric?",
-      "short_answer": "Protocol báo cáo trung bình metric qua checkpoint, không đánh giá một ensemble xác suất.",
-      "answer": [
-        "Tính metric của xác suất trung bình tạo một đối tượng dự đoán khác với trung bình metric của năm scorer. Với AUC và các metric phi tuyến, kết quả nói chung không giống nhau. Web đọc trực tiếp các cột mean tương ứng trong nguồn và giữ ghi chú về phép gộp này."
-      ],
-      "claim_ids": [
-        "KL-07"
-      ],
-      "formula_ids": [
-        "CT-02"
-      ],
-      "term_ids": [
-        "TN-045"
+      "gap_ids": [
+        "TH-10"
       ],
       "lesson_ids": [
         "P2-L01"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.1; Bảng 1",
-          "claim_id": "KL-07",
+          "source_id": "REV",
+          "claim_id": "KL-08",
+          "locator": "§3.2",
           "paper_pages": [
-            2,
-            4
+            2
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-026",
+      "id": "HD-009",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "p_hat của neural scorer có phải xác suất đã thành thạo KC?",
-      "short_answer": "p_hat là xác suất trả lời đúng; nó không tự đồng nhất với true mastery hoặc belief BKT.",
+      "category": "Môi trường và policy",
+      "question": "BKT world được fit trên tập nào?",
+      "short_answer": "Development, với sáu vòng pooled EM, prior count shrinkage 150 và không quên.",
       "answer": [
-        "Trong BKT, trạng thái ẩn z là nhị phân còn belief b là ước lượng của observer. Guess và slip làm correctness khác mastery. Neural scorer lại ánh xạ lịch sử thành xác suất dự đoán theo mục tiêu train. Phải giữ ba đối tượng riêng khi thế p_hat vào policy hay diễn giải utility."
+        "Bốn tham số mỗi KC: initial mastery, guess, slip, learning.",
+        "PDF không cung cấp đủ công thức EM/shrinkage và tham số để tái lập độc lập."
       ],
       "claim_ids": [
-        "KL-04",
-        "KL-08",
-        "KL-13"
+        "KL-09"
       ],
       "formula_ids": [
         "CT-03",
-        "CT-06"
+        "CT-04"
       ],
       "term_ids": [
         "TN-023",
-        "TN-024",
-        "TN-026"
+        "TN-033",
+        "TN-034"
+      ],
+      "gap_ids": [
+        "TH-02",
+        "TH-10"
       ],
       "lesson_ids": [
         "P2-L02"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-04",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
+          "source_id": "REV",
+          "claim_id": "KL-09",
           "locator": "§3.2",
-          "claim_id": "KL-08",
-          "paper_pages": [
-            2,
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Eq. (1)",
-          "claim_id": "KL-13",
           "paper_pages": [
             3
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-027",
+      "id": "HD-010",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Đổi chênh lệch utility sang điểm phần trăm như thế nào?",
-      "short_answer": "DeltaU trên thang tỷ lệ nhân 100 để ra điểm phần trăm (pp).",
+      "category": "Môi trường và policy",
+      "question": "Belief b, mastery z và p̂ neural khác nhau thế nào?",
+      "short_answer": "b là niềm tin mastery, z là trạng thái nhị phân của world, p̂ là xác suất đáp án do neural scorer dự đoán.",
       "answer": [
-        "Ví dụ minh họa DeltaU=0,001 thì bằng 0,1 pp. Đây không phải mặc nhiên là tăng 0,1% tương đối so với baseline. Phần trăm tương đối cần thêm một mẫu số rõ ràng và có thể không phù hợp khi baseline gần 0 hoặc âm. Trên web, các số effect_pp giữ đúng đơn vị được nguồn nêu."
+        "Warm-up cập nhật belief, rồi lấy mẫu trạng thái mastery khởi đầu.",
+        "Không gọi xác suất dự đoán neural là mastery thật."
+      ],
+      "claim_ids": [
+        "KL-10"
+      ],
+      "formula_ids": [
+        "CT-03",
+        "CT-04"
+      ],
+      "term_ids": [
+        "TN-024",
+        "TN-025",
+        "TN-036"
+      ],
+      "gap_ids": [
+        "TH-02"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-10",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-011",
+      "kind": "general",
+      "category": "Môi trường và policy",
+      "question": "World multi-KC có giống observer không?",
+      "short_answer": "Không. World kiểm mọi z cần thiết; observer dùng tích belief và cập nhật factorized xấp xỉ.",
+      "answer": [
+        "Đúng với xác suất 1−slip trung bình nếu mọi KC đã biết, ngược lại guess trung bình.",
+        "Không phải posterior joint chính xác cho mọi KC."
+      ],
+      "claim_ids": [
+        "KL-11"
+      ],
+      "formula_ids": [
+        "CT-04"
+      ],
+      "term_ids": [
+        "TN-031",
+        "TN-032",
+        "TN-035"
+      ],
+      "gap_ids": [
+        "TH-02",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-11",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-012",
+      "kind": "general",
+      "category": "Môi trường và policy",
+      "question": "Rollout chính dùng cấu hình nào?",
+      "short_answer": "Warm-up 10 event, horizon 30, menu 8 và simulation seed 42.",
+      "answer": [
+        "Bank development phải biết ở mọi fold; ASSIST không bỏ qua event unknown để đủ warm-up.",
+        "Lịch sử sau warm-up là đáp án tổng hợp; menu giữa các policy có thể phân kỳ."
+      ],
+      "claim_ids": [
+        "KL-12"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-018",
+        "TN-019",
+        "TN-066"
+      ],
+      "gap_ids": [
+        "TH-01",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-12",
+          "locator": "§3.3",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-013",
+      "kind": "general",
+      "category": "Môi trường và policy",
+      "question": "TC và GEG khác nhau ở đâu?",
+      "short_answer": "TC tìm p̂ gần 0,70; GEG tối đa (1−p̂) nhân mean learning probability T của KC câu.",
+      "answer": [
+        "Predictor đóng băng làm scorer trong menu.",
+        "GEG là heuristic, không phải expected gain chính xác hay tối ưu dài hạn."
+      ],
+      "claim_ids": [
+        "KL-13"
+      ],
+      "formula_ids": [
+        "CT-05",
+        "CT-06"
+      ],
+      "term_ids": [
+        "TN-037",
+        "TN-038"
+      ],
+      "gap_ids": [
+        "TH-02"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-014",
+      "kind": "general",
+      "category": "Môi trường và policy",
+      "question": "Mastery learning có dừng khi đạt ngưỡng 0,95 không?",
+      "short_answer": "Không. Ngưỡng dùng để chấm câu; khi mọi score bằng 0 vẫn chọn tiếp đến horizon cố định.",
+      "answer": [
+        "Chọn trong menu hiện tại.",
+        "Không có thực nghiệm stopping/tiết kiệm số câu trong bản Revised."
       ],
       "claim_ids": [
         "KL-14"
@@ -1213,2260 +496,2447 @@
         "CT-08"
       ],
       "term_ids": [
-        "TN-049",
-        "TN-050"
-      ],
-      "lesson_ids": [
-        "P2-L03"
+        "TN-040"
       ],
       "gap_ids": [],
+      "lesson_ids": [
+        "P2-L02"
+      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.2; Bảng 3",
+          "source_id": "REV",
           "claim_id": "KL-14",
+          "locator": "§3.3",
           "paper_pages": [
-            3,
-            5
+            3
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-028",
+      "id": "HD-015",
       "kind": "general",
-      "category": "Chỉ số và cách tính",
-      "question": "Tỷ phần oracle gap N được tính và giới hạn ra sao?",
-      "short_answer": "N=DeltaU/(U_oracle−U_Random), chỉ báo khi point oracle gap dương.",
+      "category": "Môi trường và policy",
+      "question": "Vì sao oracle không bảo đảm thắng Random?",
+      "short_answer": "Oracle là myopic: tối đa score tức thời trong menu, không tối ưu realized gain của cả horizon.",
       "answer": [
-        "Ví dụ minh họa gain của policy là 0,1 pp và oracle gap là 1 pp thì N=10%. Study không clip tỷ số vào [0,1] và không báo ratio CI; đây là đại lượng mô tả của point estimates. Oracle một bước cũng không là cận tối ưu dài hạn, nên N không phải phần trăm của mọi lợi ích học tối đa có thể đạt."
+        "Oracle nhìn z, có lợi thế thông tin.",
+        "Không bảo đảm lớn nhất về utility hiện thực sau toàn bộ horizon."
       ],
       "claim_ids": [
-        "KL-14",
-        "KL-24",
-        "KL-47"
+        "KL-15"
       ],
       "formula_ids": [
         "CT-08"
       ],
       "term_ids": [
-        "TN-051",
-        "TN-052"
+        "TN-041"
+      ],
+      "gap_ids": [
+        "TH-02"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-15",
+          "locator": "§3.3",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-016",
+      "kind": "general",
+      "category": "Môi trường và policy",
+      "question": "Utility và N được định nghĩa thế nào?",
+      "short_answer": "U là phần tăng KC mastery trong bank. N là gain so Random chia oracle gap, chỉ khi gap dương.",
+      "answer": [
+        "ΔU là mean utility policy trừ mean Random; N không clipping.",
+        "KC chỉ xuất hiện trong warm-up nằm ngoài mẫu số; không đổi sang số câu hoặc probe correctness."
+      ],
+      "claim_ids": [
+        "KL-16"
+      ],
+      "formula_ids": [
+        "CT-07"
+      ],
+      "term_ids": [
+        "TN-044",
+        "TN-045",
+        "TN-046"
+      ],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-16",
+          "locator": "§3.3; Eq. (1)",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-017",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "Vì sao cần cả AUC, Brier, ECE và Rank?",
+      "short_answer": "Chúng mô tả phân biệt, sai số xác suất, calibration và ranking trong learner; không cái nào tự là utility.",
+      "answer": [
+        "Rank là AUC trong learner gộp theo số cặp; ECE dùng 10 bin độ rộng bằng nhau.",
+        "Rank không đo xếp hạng menu phản thực; RMSE=√Brier nên tương quan thứ hạng của chúng dư thừa."
+      ],
+      "claim_ids": [
+        "KL-17"
+      ],
+      "formula_ids": [
+        "CT-01",
+        "CT-02"
+      ],
+      "term_ids": [
+        "TN-049",
+        "TN-050",
+        "TN-052",
+        "TN-054"
+      ],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-018",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "Model nào có mean AUC cao nhất?",
+      "short_answer": "AKT trên cả ba dataset của Bảng 2; đó là thứ hạng mean, chưa là kiểm định ưu thế cặp.",
+      "answer": [
+        "Mean và sample SD qua năm checkpoint; ASSIST full-test, CSEDM matched learners.",
+        "Thứ hạng số học không phải kiểm định ưu thế cặp."
+      ],
+      "claim_ids": [
+        "KL-18"
+      ],
+      "formula_ids": [
+        "CT-01"
+      ],
+      "term_ids": [
+        "TN-049",
+        "TN-056"
+      ],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-18",
+          "locator": "Bảng 2; §4.1",
+          "paper_pages": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-019",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "Model AUC tốt nhất có ECE tốt nhất luôn không?",
+      "short_answer": "Không. Mean ECE tốt nhất là DKT trên ASSIST2009/CSEDM và simpleKT trên ASSIST2017.",
+      "answer": [
+        "Chỉ so sánh mean ECE được in.",
+        "Không suy calibration tốt sẽ tạo utility cao hơn."
+      ],
+      "claim_ids": [
+        "KL-19"
+      ],
+      "formula_ids": [
+        "CT-02"
+      ],
+      "term_ids": [
+        "TN-052",
+        "TN-053"
+      ],
+      "gap_ids": [
+        "TH-06"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-19",
+          "locator": "Bảng 2",
+          "paper_pages": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-020",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "Rank tốt nhất thuộc model nào?",
+      "short_answer": "simpleKT trên ASSIST2009; AKT trên ASSIST2017 và CSEDM, theo mean Bảng 2.",
+      "answer": [
+        "Pair-weighted within-learner AUC trên câu đã ghi nhận.",
+        "Không thay cho đánh giá menu chọn bài."
+      ],
+      "claim_ids": [
+        "KL-20"
+      ],
+      "formula_ids": [
+        "CT-01"
+      ],
+      "term_ids": [
+        "TN-054"
+      ],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-20",
+          "locator": "Bảng 2",
+          "paper_pages": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-021",
+      "kind": "general",
+      "category": "Kết quả và diễn giải",
+      "question": "Kết quả 8/12 GEG có nghĩa gì?",
+      "short_answer": "Tám tổ hợp model–dataset có CI learner-paired ΔU hoàn toàn dương; cả tám đều thuộc ASSIST.",
+      "answer": [
+        "Primary seed 42; ΔU=0,00089–0,00202 ở tám cell ASSIST.",
+        "CI chưa điều chỉnh nhiều so sánh; chưa phải lợi ích trên người thật."
+      ],
+      "claim_ids": [
+        "KL-21"
+      ],
+      "formula_ids": [
+        "CT-07",
+        "CT-10"
+      ],
+      "term_ids": [
+        "TN-045",
+        "TN-058"
+      ],
+      "gap_ids": [
+        "TH-01",
+        "TH-04"
       ],
       "lesson_ids": [
         "P2-L03"
       ],
-      "gap_ids": [
-        "TH-09"
-      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.2; Bảng 3",
-          "claim_id": "KL-14",
-          "paper_pages": [
-            3,
-            5
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§4.1; Bảng 2-3",
-          "claim_id": "KL-24",
+          "source_id": "REV",
+          "claim_id": "KL-21",
+          "locator": "§4.1; Bảng 3",
           "paper_pages": [
             4,
             5
           ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.2; §5",
-          "claim_id": "KL-47",
-          "paper_pages": [
-            3,
-            6
-          ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-029",
+      "id": "HD-022",
       "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "Trạng thái z và niềm tin b trong BKT khác nhau như thế nào?",
-      "short_answer": "z là trạng thái nhị phân world giữ; b là xác suất observer gán cho trạng thái đã biết.",
+      "category": "Kết quả và diễn giải",
+      "question": "GEG trên ASSIST2009 tăng bao nhiêu so Random?",
+      "short_answer": "Mean ΔU: AKT 0,00176; DKT 0,00089; SAKT 0,00182; simpleKT 0,00093.",
       "answer": [
-        "World có thể biết z để sinh phản hồi, còn policy khả thi chỉ dùng thông tin quan sát và belief hoặc scorer. Hai giá trị không nhất thiết trùng nhau. Giữ phân biệt này giải thích được vì sao oracle được lợi từ thông tin đặc quyền và vì sao đổi belief sau một đáp án chưa phải quan sát trực tiếp kiến thức thật của học viên."
+        "Cohort chính 531 learner; seed 42.",
+        "Các CI này so với Random, không trực tiếp kiểm định hai kiến trúc."
       ],
       "claim_ids": [
-        "KL-08"
+        "KL-22"
       ],
       "formula_ids": [
-        "CT-03"
+        "CT-07"
       ],
       "term_ids": [
-        "TN-023",
-        "TN-024"
-      ],
-      "lesson_ids": [
-        "P2-L02"
+        "TN-045"
       ],
       "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.2",
-          "claim_id": "KL-08",
-          "paper_pages": [
-            2,
-            3
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-030",
-      "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "BKT dự đoán đúng câu có nhiều KC bằng cách nào?",
-      "short_answer": "Observer dùng tích các belief KC trong công thức emission của study.",
-      "answer": [
-        "Dạng đã ghi là p_obs=ḡ+(1−s̄−ḡ)×tích b_k của các KC thuộc câu. Tham số guess/slip của câu lấy trung bình theo KC. World dùng điều kiện tất cả KC đã mastered rồi mới dùng xác suất 1−s̄, nếu chưa đủ thì dùng ḡ. Việc factorize belief là một giả định triển khai cần được giữ rõ."
-      ],
-      "claim_ids": [
-        "KL-08"
-      ],
-      "formula_ids": [
-        "CT-03"
-      ],
-      "term_ids": [
-        "TN-031",
-        "TN-033"
-      ],
       "lesson_ids": [
-        "P2-L02"
-      ],
-      "gap_ids": [
-        "TH-04"
+        "P2-L03"
       ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.2",
-          "claim_id": "KL-08",
+          "source_id": "REV",
+          "claim_id": "KL-22",
+          "locator": "Bảng 3",
           "paper_pages": [
-            2,
-            3
+            5
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-031",
+      "id": "HD-023",
       "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "Một bước Bayes BKT với b=0,8; g=s=0,1; T=0,2 cho kết quả gì?",
-      "short_answer": "p(đúng)=0,74; sau nhánh đúng và bước học, b≈0,978378; sau nhánh sai, b≈0,446154.",
+      "category": "Kết quả và diễn giải",
+      "question": "GEG trên ASSIST2017 tăng bao nhiêu so Random?",
+      "short_answer": "Mean ΔU: AKT 0,00202; DKT 0,00201; SAKT 0,00171; simpleKT 0,00178.",
       "answer": [
-        "Ví dụ tự tạo này bắt đầu hai nhánh từ cùng prior b=0,8. Nhánh đúng có posterior=0,72/0,74≈0,972973; sau học cộng (1−posterior)×0,2. Nhánh sai có posterior=0,08/0,26≈0,307692 rồi áp dụng cùng chuyển học. Hai nhánh là hai khả năng riêng, không cập nhật nối tiếp. Mở CT-03 để thay tham số và xem từng kết quả."
+        "Cohort chính 337 learner; seed 42.",
+        "Gần nhau về mean không chứng minh tương đương."
       ],
       "claim_ids": [
-        "KL-08"
+        "KL-23"
       ],
       "formula_ids": [
-        "CT-03"
+        "CT-07"
       ],
       "term_ids": [
-        "TN-032"
-      ],
-      "lesson_ids": [
-        "P2-L02"
+        "TN-045"
       ],
       "gap_ids": [],
+      "lesson_ids": [
+        "P2-L03"
+      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.2",
-          "claim_id": "KL-08",
+          "source_id": "REV",
+          "claim_id": "KL-23",
+          "locator": "Bảng 3",
           "paper_pages": [
-            2,
-            3
+            5
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-032",
+      "id": "HD-024",
       "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "Sáu vòng EM và shrinkage prior-count 150 có vai trò gì?",
-      "short_answer": "Đó là các lựa chọn fit BKT của implementation, cần phân biệt với mô tả BKT cơ bản.",
+      "category": "Kết quả và diễn giải",
+      "question": "CSEDM đã chứng minh GEG hoặc TC tốt hơn Random chưa?",
+      "short_answer": "Chưa. Không CI của bốn neural scorer loại trừ 0 trong Bảng 3.",
       "answer": [
-        "EM ước lượng các tham số từ histories development. Shrinkage đưa ước lượng KC về pooled theo trọng số đã quy định; prior-count 150 không phải số học viên thật. Study còn chặn guess/slip và learning trong miền cho trước. CT-04 mô tả công thức, ví dụ và nguồn code; các lựa chọn này chưa được xác nhận là duy nhất hoặc tối ưu."
+        "Cohort chính 101 learner; seed 42.",
+        "Chưa đủ bằng chứng cải thiện hoặc tác hại; không chứng minh mọi policy bằng nhau."
       ],
       "claim_ids": [
-        "KL-08"
+        "KL-24"
       ],
       "formula_ids": [
-        "CT-04"
+        "CT-10"
       ],
       "term_ids": [
-        "TN-034",
-        "TN-035",
-        "TN-036"
-      ],
-      "lesson_ids": [
-        "P2-L02"
+        "TN-058",
+        "TN-062",
+        "TN-071"
       ],
       "gap_ids": [
-        "TH-04"
+        "TH-08"
+      ],
+      "lesson_ids": [
+        "P2-L03"
       ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.2",
-          "claim_id": "KL-08",
+          "source_id": "REV",
+          "claim_id": "KL-24",
+          "locator": "Bảng 3",
           "paper_pages": [
-            2,
-            3
+            5
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-033",
+      "id": "HD-025",
       "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "World IRT của A2017 có giống A2009/CSEDM không?",
-      "short_answer": "Không hoàn toàn; hàm đáp ứng và tốc độ học/quên của các kernel được chỉ rõ riêng.",
+      "category": "Kết quả và diễn giải",
+      "question": "Có thể nói TC luôn tệ hơn Random không?",
+      "short_answer": "Không. TC ASSIST2009 chưa phân định; SAKT–TC ASSIST2017 còn có CI dương.",
       "answer": [
-        "A2009/CSEDM dùng sigmoid(logit(mean proficiency KC)−difficulty), alpha=0,002 và forgetting=0,0001. A2017 dùng sigmoid(6(x−0,5)−d_k−r_q), alpha=0,005 và forgetting=0,001. Difficulty được fit còn learning/forgetting là giả định. Vì thế không gộp các world như thể cùng một cơ chế người học đã được đo."
+        "SAKT–TC ASSIST2017: 0,00084 [0,00011; 0,00157].",
+        "Không kết luận TC luôn kém Random."
       ],
       "claim_ids": [
-        "KL-11"
+        "KL-25"
       ],
       "formula_ids": [
         "CT-05"
       ],
       "term_ids": [
-        "TN-025",
-        "TN-030",
-        "TN-037"
+        "TN-037",
+        "TN-060"
       ],
+      "gap_ids": [],
       "lesson_ids": [
-        "P2-L02"
-      ],
-      "gap_ids": [
-        "TH-04"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Phụ lục C",
-          "claim_id": "KL-11",
-          "paper_pages": [
-            7,
-            8
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-034",
-      "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "Probe IRT có tạo thêm việc luyện tập cho học viên mô phỏng không?",
-      "short_answer": "Không. Probe là bộ câu cố định để chấm endpoint, không sinh practice.",
-      "answer": [
-        "Số probe theo A2009/A2017/CSEDM là 443/472/39. Các trọng số nhằm cân bằng KC; ở A2017 tổng weight bằng 1 và mỗi target KC nhận tổng 1/81. Utility IRT đo thay đổi correctness dự đoán trên probe giữa hai thời điểm. Không được gọi đây là một bài posttest thật đã tổ chức trên học viên."
-      ],
-      "claim_ids": [
-        "KL-12",
-        "KL-13"
-      ],
-      "formula_ids": [
-        "CT-05",
-        "CT-11"
-      ],
-      "term_ids": [
-        "TN-046"
-      ],
-      "lesson_ids": [
-        "P2-L02",
         "P2-L03"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "Eq. (1), §3.2",
-          "claim_id": "KL-12",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Eq. (1)",
-          "claim_id": "KL-13",
-          "paper_pages": [
-            3
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-035",
-      "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "GEG chọn câu hỏi theo công thức nào?",
-      "short_answer": "GEG chuẩn tối đa hóa S(q)=(1−p_hat(q))×mean(T_k của các KC thuộc câu).",
-      "answer": [
-        "Ví dụ minh họa: câu A có p=0,8 và T̄=0,2 nên score=0,04; câu B có p=0,6 và T̄=0,15 nên score=0,06. GEG chọn B trong menu này. Các con số chỉ minh họa phép chấm; score heuristic không phải tác động học thật đã được ước lượng cho hai câu ngoài thực tế."
-      ],
-      "claim_ids": [
-        "KL-09"
-      ],
-      "formula_ids": [
-        "CT-06"
-      ],
-      "term_ids": [
-        "TN-053"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "gap_ids": [
-        "TH-09"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Eq. (2), §3.2",
-          "claim_id": "KL-09",
-          "paper_pages": [
-            3
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-036",
-      "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "Nếu mọi câu có cùng hệ số học T̄ thì GEG trở thành gì?",
-      "short_answer": "Với cùng T̄ dương, tối đa score tương đương chọn xác suất đúng thấp nhất.",
-      "answer": [
-        "Do nhân cùng một hằng số dương không đổi thứ tự, S(q) lớn nhất khi 1−p_hat lớn nhất. Nếu hệ số khác nhau thì không thể chỉ nhìn p_hat. Khi score hòa, study dùng bank order để xử lý tie. Đây là một thuộc tính của score đã định nghĩa, không chứng minh quy tắc “câu khó nhất luôn tốt nhất” cho mọi người học."
-      ],
-      "claim_ids": [
-        "KL-09"
-      ],
-      "formula_ids": [
-        "CT-06"
-      ],
-      "term_ids": [
-        "TN-053"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "gap_ids": [
-        "TH-09"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Eq. (2), §3.2",
-          "claim_id": "KL-09",
-          "paper_pages": [
-            3
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-037",
-      "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "Target correctness TC nhắm giá trị nào?",
-      "short_answer": "TC chọn câu làm |p_hat−0,70| nhỏ nhất.",
-      "answer": [
-        "TC nhắm một mức xác suất đúng, không trực tiếp tối đa thay đổi mastery hay probe. Nó cũng không tự đặt điều kiện dừng khi học viên đã biết. Việc TC tốt hơn hoặc kém Random phải đọc trong world, menu, endpoint và họ kiểm định cụ thể, không suy ra chỉ từ con số mục tiêu 0,70."
-      ],
-      "claim_ids": [
-        "KL-10",
-        "KL-18"
-      ],
-      "formula_ids": [
-        "CT-06"
-      ],
-      "term_ids": [
-        "TN-054"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.2; Phụ lục D",
-          "claim_id": "KL-10",
-          "paper_pages": [
-            3,
-            10
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 2; §4.1",
-          "claim_id": "KL-18",
-          "paper_pages": [
-            4
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-038",
-      "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "Threshold priority 0,95 có phải mastery stopping?",
-      "short_answer": "Threshold priority ưu tiên deficit dưới belief 0,95 trong horizon cố định; mastery stopping là thí nghiệm dừng riêng.",
-      "answer": [
-        "Một quy tắc xếp ưu tiên câu chưa đồng nghĩa chấm dứt episode khi đạt một criterion. Với stopping cần đọc first-hit time, trạng thái khi kết thúc và budget censoring. Gộp hai khái niệm sẽ làm sai cách hiểu số câu tiết kiệm và utility cuối chuỗi. CT-06 và CT-10 trình bày riêng hai thiết kế."
-      ],
-      "claim_ids": [
-        "KL-10",
-        "KL-34",
-        "KL-36"
-      ],
-      "formula_ids": [
-        "CT-06",
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-056",
-        "TN-069"
-      ],
-      "lesson_ids": [
-        "P2-L02",
-        "P2-L03"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.2; Phụ lục D",
-          "claim_id": "KL-10",
-          "paper_pages": [
-            3,
-            10
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 10; Phụ lục D",
-          "claim_id": "KL-34",
-          "paper_pages": [
-            10
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Phụ lục D-E",
-          "claim_id": "KL-36",
-          "paper_pages": [
-            10
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-039",
-      "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "Belief gain khác neural GEG và oracle BKT ở đâu?",
-      "short_answer": "Belief gain chấm từ belief KC; neural GEG dùng p_hat; oracle thay belief bằng trạng thái chưa mastered thật.",
-      "answer": [
-        "Belief gain có dạng tổng (1−b_k)T_k trên các KC liên quan. Myopic oracle dùng true unmastered states mà policy khả thi không quan sát được. Neural GEG có score Eq.(2), không phải cùng công thức đổi tên. Khi so cần giữ nhãn arm và nguồn xác suất đúng; ưu thế oracle phản ánh cả quyền truy cập thông tin đặc biệt."
-      ],
-      "claim_ids": [
-        "KL-09",
-        "KL-23",
-        "KL-47"
-      ],
-      "formula_ids": [
-        "CT-06"
-      ],
-      "term_ids": [
-        "TN-051",
-        "TN-055"
-      ],
-      "lesson_ids": [
-        "P2-L02"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Eq. (2), §3.2",
-          "claim_id": "KL-09",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
+          "source_id": "REV",
+          "claim_id": "KL-25",
           "locator": "§4.1; Bảng 3",
-          "claim_id": "KL-23",
           "paper_pages": [
             4,
             5
           ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.2; §5",
-          "claim_id": "KL-47",
-          "paper_pages": [
-            3,
-            6
-          ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-040",
+      "id": "HD-026",
       "kind": "general",
-      "category": "Mô hình và chính sách",
-      "question": "Oracle của study có cho biết chuỗi bài tốt nhất trong 30 bước không?",
-      "short_answer": "Không. Đây là các oracle một bước, không phải cận tối ưu horizon dài.",
+      "category": "Kết quả và diễn giải",
+      "question": "Tại sao N của CSEDM là NA?",
+      "short_answer": "Oracle gap=0,14191−0,14356=−0,00165, không dương nên N không xác định theo Eq. (1).",
       "answer": [
-        "Thông tin trạng thái thật hoặc native probe gain giúp oracle quyết định tại bước hiện tại trong thiết kế đã nêu. Chưa có chứng minh rằng chuỗi lựa chọn như vậy tối ưu tổng utility sau nhiều bước. Vì thế khoảng cách tới oracle chỉ là mốc tham chiếu mô tả cho đối chứng này; không gọi GEG gần oracle là gần tối ưu giáo dục toàn cục."
+        "N chỉ dùng oracle gap dương.",
+        "Không ghi N=0, không lấy trị tuyệt đối mẫu số và không gọi oracle là trần."
       ],
       "claim_ids": [
-        "KL-14",
-        "KL-47"
+        "KL-26"
       ],
       "formula_ids": [
-        "CT-06",
+        "CT-07"
+      ],
+      "term_ids": [
+        "TN-046",
+        "TN-047"
+      ],
+      "gap_ids": [
+        "TH-08"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-26",
+          "locator": "§4.1; Bảng 3",
+          "paper_pages": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-027",
+      "kind": "general",
+      "category": "Kết quả và diễn giải",
+      "question": "Các baseline trên ASSIST2009 có mean utility thế nào?",
+      "short_answer": "Random 0,00723; myopic oracle 0,02238; mastery learning 0,01251.",
+      "answer": [
+        "Cohort và rollout chính; các mean in trong PDF.",
+        "Thứ hạng mean chưa cung cấp CI riêng cho mọi so sánh baseline."
+      ],
+      "claim_ids": [
+        "KL-27"
+      ],
+      "formula_ids": [
+        "CT-07",
         "CT-08"
       ],
       "term_ids": [
-        "TN-051"
-      ],
-      "lesson_ids": [
-        "P2-L02",
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-09"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.2; Bảng 3",
-          "claim_id": "KL-14",
-          "paper_pages": [
-            3,
-            5
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.2; §5",
-          "claim_id": "KL-47",
-          "paper_pages": [
-            3,
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-041",
-      "kind": "general",
-      "category": "Suy luận và bất định",
-      "question": "Vì sao so các policy bằng hiệu ghép cặp?",
-      "short_answer": "Ghép cặp giữ các điều kiện ngẫu nhiên chung để so hiệu giữa arms trên cùng learner–seed.",
-      "answer": [
-        "Study dùng keyed initialization, response và transition randomness; pairing được giữ khi resampling. Dù dùng khóa chung, arms có thể chọn câu khác nên history và availability phân kỳ. Ghép cặp không có nghĩa mọi arm luôn nhận cùng câu và cùng chuỗi đáp án, và không biến mô phỏng thành thí nghiệm nhân quả trên người."
-      ],
-      "claim_ids": [
-        "KL-06",
-        "KL-15"
-      ],
-      "formula_ids": [
-        "CT-09"
-      ],
-      "term_ids": [
-        "TN-020"
-      ],
-      "lesson_ids": [
-        "P2-L03"
+        "TN-039",
+        "TN-040",
+        "TN-041"
       ],
       "gap_ids": [],
+      "lesson_ids": [
+        "P2-L03"
+      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.2",
-          "claim_id": "KL-06",
+          "source_id": "REV",
+          "claim_id": "KL-27",
+          "locator": "§4.1",
           "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.3",
-          "claim_id": "KL-15",
-          "paper_pages": [
-            3
+            4
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-042",
+      "id": "HD-028",
       "kind": "general",
-      "category": "Suy luận và bất định",
-      "question": "Tại sao average fold trong learner–seed và không nhân bản controls?",
-      "short_answer": "Năm checkpoint tạo nhiều kết quả scorer, còn control không có năm lần fit tương ứng để xem như năm bản độc lập.",
+      "category": "Kết quả và diễn giải",
+      "question": "Mastery learning thấp hơn Random ở ASSIST2017 đã là bằng chứng kém hơn?",
+      "short_answer": "Chưa. Mean 0,00225 thấp hơn 0,00265, nhưng paper chưa cho CI riêng của contrast đó.",
       "answer": [
-        "Utility neural được gộp fold trước khi suy luận theo learner–seed. Nếu lặp control năm lần và tính như các quan sát độc lập, cỡ mẫu biểu kiến sẽ không phản ánh thiết kế. Cách gộp này vẫn giữ điều kiện trên các checkpoint đã huấn luyện; nó không bổ sung bất định của những lần retraining chưa chạy."
+        "Cohort và rollout chính; các mean in trong PDF.",
+        "Mastery learning thấp hơn Random về mean chưa đủ chứng minh kém hơn có ý nghĩa."
       ],
       "claim_ids": [
-        "KL-05",
-        "KL-15",
-        "KL-43"
+        "KL-28"
       ],
       "formula_ids": [
-        "CT-09"
+        "CT-08",
+        "CT-10"
       ],
       "term_ids": [
-        "TN-045",
-        "TN-067"
+        "TN-040",
+        "TN-058"
+      ],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-28",
+          "locator": "§4.1",
+          "paper_pages": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-029",
+      "kind": "general",
+      "category": "Kết quả và diễn giải",
+      "question": "Đã có BKT-scored TC/GEG cho cả ba dataset chưa?",
+      "short_answer": "Chưa. Chỉ CSEDM được báo; cả hai CI CSEDM so Random chứa 0.",
+      "answer": [
+        "GEG 0,00550 [−0,01597; 0,02640]; TC −0,02035 [−0,03960; 0,00055]; 1.000 draws.",
+        "Chưa có BKT-scored ASSIST2009/2017; không suy scorer neural thắng BKT."
+      ],
+      "claim_ids": [
+        "KL-29"
+      ],
+      "formula_ids": [
+        "CT-05",
+        "CT-06"
+      ],
+      "term_ids": [
+        "TN-035"
+      ],
+      "gap_ids": [
+        "TH-03"
       ],
       "lesson_ids": [
         "P2-L03"
       ],
-      "gap_ids": [
-        "TH-07"
-      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3",
-          "claim_id": "KL-05",
+          "source_id": "REV",
+          "claim_id": "KL-29",
+          "locator": "§3.3; §4.1",
           "paper_pages": [
-            2,
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.3",
-          "claim_id": "KL-15",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§5",
-          "claim_id": "KL-43",
-          "paper_pages": [
-            6
+            3,
+            4
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-043",
+      "id": "HD-030",
       "kind": "general",
-      "category": "Suy luận và bất định",
-      "question": "5.000 bootstrap draws có phải 5.000 lần huấn luyện hay rollout mới?",
-      "short_answer": "Không. Bootstrap resample các kết quả theo đơn vị cụm của phân tích.",
+      "category": "Kết quả và diễn giải",
+      "question": "Muốn so AKT và SAKT phải mở bảng nào?",
+      "short_answer": "Bảng 4: contrast GEG A−B ghép cặp theo learner; không dùng hai CI so Random thay contrast.",
       "answer": [
-        "Primary BKT lấy mẫu chéo học viên và simulation seed, giữ pairing giữa arms/settings. Những draws mô tả bất định có điều kiện từ kết quả đã có; không là 5.000 training seeds hay 5.000 world fit độc lập. Đợt xây web cũng không tạo lại các draws; web dẫn kết quả lưu trữ và biên nhận kiểm tra tương ứng."
+        "Effect A−B; âm ủng hộ B; gộp năm fold trong learner trước bootstrap.",
+        "Không điều chỉnh multiplicity; CI chứa 0 không phải kiểm định equivalence."
       ],
       "claim_ids": [
-        "KL-15",
-        "KL-43"
+        "KL-30"
       ],
       "formula_ids": [
-        "CT-09"
+        "CT-10"
       ],
       "term_ids": [
-        "TN-059",
-        "TN-060"
+        "TN-061"
+      ],
+      "gap_ids": [
+        "TH-04"
       ],
       "lesson_ids": [
         "P2-L03"
       ],
-      "gap_ids": [
-        "TH-05",
-        "TH-07"
-      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.3",
-          "claim_id": "KL-15",
+          "source_id": "REV",
+          "claim_id": "KL-30",
+          "locator": "Bảng 4",
           "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§5",
-          "claim_id": "KL-43",
-          "paper_pages": [
-            6
+            5
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-044",
+      "id": "HD-031",
       "kind": "general",
-      "category": "Suy luận và bất định",
-      "question": "Vì sao primary BKT có 1.001 contrasts mỗi dataset?",
-      "short_answer": "14 arms tạo 91 cặp; 11 settings tạo 91×11=1.001 contrasts trong family.",
+      "category": "Kết quả và diễn giải",
+      "question": "ASSIST2009 có thể xếp hạng nghiêm ngặt cả bốn model không?",
+      "short_answer": "Chưa. AKT/SAKT cao hơn DKT/simpleKT theo bốn CI, nhưng hai cặp còn lại chứa 0.",
       "answer": [
-        "14 arms gồm tám neural model–policy arms và sáu controls. Primary simultaneous adjustment được định nghĩa cho family này. Khi đọc một band cần giữ cùng scheme và family; không chọn dải base-only hoặc student-only hẹp hơn rồi trình bày như primary. Tên family là phần của kết quả, không phải một ghi chú có thể bỏ."
+        "SAKT−DKT 0,00092 [0,00047; 0,00140]; SAKT−simpleKT 0,00089 [0,00043; 0,00133].",
+        "AKT−SAKT và DKT−simpleKT chứa 0; không xếp được thứ tự nghiêm ngặt cả bốn."
       ],
       "claim_ids": [
-        "KL-15"
+        "KL-31"
       ],
       "formula_ids": [
-        "CT-09"
+        "CT-10"
       ],
       "term_ids": [
         "TN-061",
         "TN-062"
       ],
+      "gap_ids": [
+        "TH-04"
+      ],
       "lesson_ids": [
         "P2-L03"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.3",
-          "claim_id": "KL-15",
+          "source_id": "REV",
+          "claim_id": "KL-31",
+          "locator": "Bảng 4; §4.1",
           "paper_pages": [
-            3
+            5
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-045",
+      "id": "HD-032",
       "kind": "general",
-      "category": "Suy luận và bất định",
-      "question": "Dải fixed-SE trong nghiên cứu khác fully studentized bootstrap-t thế nào?",
-      "short_answer": "Study chuẩn hóa centered errors bằng bootstrap SE cố định cho mỗi contrast, không tính SE mới cho từng draw như fully studentized bootstrap-t.",
+      "category": "Kết quả và diễn giải",
+      "question": "ASSIST2017 có model thắng mọi model khác về GEG chưa?",
+      "short_answer": "Chưa. Không contrast model nào có CI loại trừ 0, dù mean có khác nhau.",
       "answer": [
-        "Từ maximum absolute centered standardized errors, study lấy ngưỡng chung để tạo approximate simultaneous bands. Tên phương pháp phải giữ đúng mức “approximate” và cách chuẩn hóa thực dùng. Việc đã kiểm các bảng lưu không tự xác nhận coverage bằng một thí nghiệm thống kê độc lập; CT-09 chỉ rõ giới hạn này."
+        "Mười hai contrast; âm/dương theo A−B.",
+        "Không thiết lập mô hình thắng phổ quát và không chứng minh tương đương."
       ],
       "claim_ids": [
-        "KL-15",
-        "KL-16"
+        "KL-32"
       ],
       "formula_ids": [
-        "CT-09"
+        "CT-10"
       ],
       "term_ids": [
         "TN-062"
       ],
+      "gap_ids": [
+        "TH-04"
+      ],
       "lesson_ids": [
         "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-32",
+          "locator": "Bảng 4",
+          "paper_pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-033",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "AUC–utility primary tương quan thế nào?",
+      "short_answer": "Spearman ρ=0,021 trên ASSIST2009 và 0,464 trên ASSIST2017; cần đọc cả bất định.",
+      "answer": [
+        "20 checkpoint phụ thuộc trên mỗi dataset; seed 42.",
+        "ρ dương của ASSIST2017 chưa bền theo cách resample kiến trúc và seed."
+      ],
+      "claim_ids": [
+        "KL-33"
+      ],
+      "formula_ids": [
+        "CT-11"
+      ],
+      "term_ids": [
+        "TN-063"
+      ],
+      "gap_ids": [
+        "TH-05",
+        "TH-06"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-33",
+          "locator": "§4.2; Bảng 5",
+          "paper_pages": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-034",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "Vì sao kết luận tương quan dương trên ASSIST2017 chưa vững?",
+      "short_answer": "Fold-block CI dương, nhưng architecture-block CI [−0,500;0,764] chứa 0; ba seed còn làm đổi dấu.",
+      "answer": [
+        "Năm block fold so với bốn block kiến trúc.",
+        "Chỉ bốn kiến trúc; cả hai cách vẫn không loại bỏ phụ thuộc do test chung/train chồng lấn."
+      ],
+      "claim_ids": [
+        "KL-34"
+      ],
+      "formula_ids": [
+        "CT-11"
+      ],
+      "term_ids": [
+        "TN-064",
+        "TN-065"
       ],
       "gap_ids": [
         "TH-05"
       ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.3",
-          "claim_id": "KL-15",
+          "source_id": "REV",
+          "claim_id": "KL-34",
+          "locator": "Bảng 5",
           "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.3; Bảng 8-10",
-          "claim_id": "KL-16",
-          "paper_pages": [
-            3,
-            9,
-            10
+            6
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-046",
+      "id": "HD-035",
       "kind": "general",
-      "category": "Suy luận và bất định",
-      "question": "Vì sao không dùng chung một family và scheme cho mọi kết quả IRT?",
-      "short_answer": "IRT A2009/CSEDM dùng student clusters và family91; A2017 dùng crossed learner×seed với family153 ở base.",
+      "category": "Bất định và giới hạn",
+      "question": "ECE–GEG dương có nghĩa calibration tốt tạo gain cao?",
+      "short_answer": "Không. ECE càng thấp càng tốt; tương quan dương với ECE là cùng chiều với lỗi calibration.",
       "answer": [
-        "Sensitivity năm world của A2017 tạo family765. QID có các family8 riêng và focused stopping của hai bộ toán dùng family6. Đây là những phân tích khác estimand/phạm vi, không có một paper-wide adjustment duy nhất. So các band bằng nhau về mức danh nghĩa cần vẫn ghi rõ chúng thuộc family nào."
+        "Brier/ECE thấp tốt hơn; AUC/Rank cao tốt hơn.",
+        "ASSIST2017 ECE–GEG ρ=0,295 là cùng chiều với lỗi calibration, không gọi đó là chất lượng tốt hơn."
       ],
       "claim_ids": [
-        "KL-16"
+        "KL-35"
+      ],
+      "formula_ids": [
+        "CT-02",
+        "CT-11"
+      ],
+      "term_ids": [
+        "TN-052",
+        "TN-063"
+      ],
+      "gap_ids": [
+        "TH-06"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-35",
+          "locator": "§4.2; Bảng 5",
+          "paper_pages": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-036",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "Vì sao không có tương quan CSEDM trong Bảng 5?",
+      "short_answer": "Paper loại CSEDM vì utility resolution thấp và oracle gap không ổn định.",
+      "answer": [
+        "Chỉ ASSIST2009/2017 có Bảng 5 và Figure 1.",
+        "Không tạo ρ CSEDM từ các mean của Bảng 2/3."
+      ],
+      "claim_ids": [
+        "KL-36"
+      ],
+      "formula_ids": [
+        "CT-11"
+      ],
+      "term_ids": [
+        "TN-071"
+      ],
+      "gap_ids": [
+        "TH-08"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-36",
+          "locator": "§3.4; chú thích Bảng 5",
+          "paper_pages": [
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-037",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "11 scenario sensitivity gồm những gì?",
+      "short_answer": "Base; guess/slip/T riêng ±50%; hai warm-up; hai horizon, với ba simulation seed 42–44.",
+      "answer": [
+        "Base; guess/slip/learning riêng ±50%; hai warm-up; hai horizon.",
+        "Đổi tham số trong một BKT world không phải độc lập nhiều simulator."
+      ],
+      "claim_ids": [
+        "KL-37"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-066",
+        "TN-068",
+        "TN-069"
+      ],
+      "gap_ids": [
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-37",
+          "locator": "Bảng 1; §3.4",
+          "paper_pages": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-038",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "Trung bình ba seed có giữ tương quan AUC–GEG dương không?",
+      "short_answer": "Không. ρ trở thành −0,099 và −0,295 ở hai ASSIST, nhưng cả CI vẫn chứa 0.",
+      "answer": [
+        "Fold-block CI tương ứng [−0,351; 0,140] và [−0,519; 0,093].",
+        "Cả hai CI chứa 0; không kết luận AUC cao gây utility thấp."
+      ],
+      "claim_ids": [
+        "KL-38"
+      ],
+      "formula_ids": [
+        "CT-11"
+      ],
+      "term_ids": [
+        "TN-063",
+        "TN-066"
+      ],
+      "gap_ids": [
+        "TH-05",
+        "TH-06"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-38",
+          "locator": "§4.2",
+          "paper_pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-039",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "Bridge 330 learner ASSIST2017 giúp kiểm gì?",
+      "short_answer": "Giữ cùng cohort vẫn thấy dấu dương seed42 thành âm khi gộp ba seed; đổi cohort không giải thích toàn bộ.",
+      "answer": [
+        "Giữ cohort để kiểm ảnh hưởng đổi mẫu.",
+        "Loại trừ đổi cohort là lời giải thích duy nhất; chưa xác định cơ chế nhân quả."
+      ],
+      "claim_ids": [
+        "KL-39"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-070"
+      ],
+      "gap_ids": [
+        "TH-06"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-39",
+          "locator": "§4.2",
+          "paper_pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-040",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "43/44 và 44/44 cell dương có là nhiều lần tái lập độc lập?",
+      "short_answer": "Không. Đó là các cell model×scenario có dữ liệu và cấu hình chồng lấn trong một họ world.",
+      "answer": [
+        "Bốn kiến trúc × 11 scenario; gộp ba seed theo mô tả.",
+        "Các cell chồng lấn, không phải 87 lần tái lập độc lập; PDF chưa in bảng chi tiết từng cell."
+      ],
+      "claim_ids": [
+        "KL-40"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-068",
+        "TN-069"
+      ],
+      "gap_ids": [
+        "TH-05",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-40",
+          "locator": "§4.2",
+          "paper_pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-041",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "Sample SD và CI95% có cùng nghĩa không?",
+      "short_answer": "Không. SD tóm tắt phân tán checkpoint; learner CI đánh giá bất định theo resample learner.",
+      "answer": [
+        "CI sau khi gộp fold/seed trong learner; điều kiện trên checkpoint, simulator và seed.",
+        "Không lấy SD làm CI; không cộng số checkpoint vào số learner."
+      ],
+      "claim_ids": [
+        "KL-41"
       ],
       "formula_ids": [
         "CT-09",
         "CT-10"
       ],
       "term_ids": [
-        "TN-059",
-        "TN-060",
-        "TN-061"
+        "TN-057",
+        "TN-058"
+      ],
+      "gap_ids": [
+        "TH-05"
       ],
       "lesson_ids": [
         "P2-L03"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.3; Bảng 8-10",
-          "claim_id": "KL-16",
+          "source_id": "REV",
+          "claim_id": "KL-41",
+          "locator": "§3.4; chú thích Bảng 3",
           "paper_pages": [
             3,
-            9,
-            10
+            5
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-047",
+      "id": "HD-042",
       "kind": "general",
-      "category": "Suy luận và bất định",
-      "question": "Một dải chứa 0 có chứng minh hai kiến trúc tương đương?",
-      "short_answer": "Không. Nó cho biết contrast chưa được phân giải ở mức và family đang dùng.",
+      "category": "Bất định và giới hạn",
+      "question": "Các CI đã được điều chỉnh nhiều so sánh chưa?",
+      "short_answer": "Chưa. Paper nêu unadjusted; CI chứa 0 cũng không thiết lập equivalence.",
       "answer": [
-        "Để kết luận equivalence hoặc non-inferiority cần thiết kế phù hợp và ngưỡng chênh lệch chấp nhận được được xác định có căn cứ. Study không trình bày equivalence margin/test. Cách trả lời đúng là mô tả estimate, band và phạm vi; tránh biến thiếu bằng chứng về khác biệt thành bằng chứng bằng nhau."
+        "Primary utility 1.000 draws ASSIST2009, 2.000 các dataset khác; contrast 2.000.",
+        "Không gắn kết luận Holm/p-value từ phiên bản cũ lên bản Revised."
       ],
       "claim_ids": [
-        "KL-20",
-        "KL-41"
-      ],
-      "formula_ids": [
-        "CT-09"
-      ],
-      "term_ids": [
-        "TN-068"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-08"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§4.1; Bảng 5",
-          "claim_id": "KL-20",
-          "paper_pages": [
-            4,
-            7
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§5",
-          "claim_id": "KL-41",
-          "paper_pages": [
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-048",
-      "kind": "general",
-      "category": "Suy luận và bất định",
-      "question": "Holm-12 có thay kết quả primary architecture-pair không?",
-      "short_answer": "Holm-12 là phân tích phụ sau khi có dữ liệu; các dải primary trong Bảng 5 vẫn giữ nguyên.",
-      "answer": [
-        "Phân tích này điều chỉnh 12 centered crossed-bootstrap p-values của các cặp base neural GEG trên hai bộ toán. Hai cặp A2009 được phân giải ở phân tích phụ, trong khi primary chỉ phân giải một cặp. Vì cả family scope và cách adjustment thay đổi, không trình bày kết quả Holm-12 như một xác nhận độc lập hay một thay thế âm thầm cho primary."
-      ],
-      "claim_ids": [
-        "KL-20",
-        "KL-21"
-      ],
-      "formula_ids": [
-        "CT-09"
-      ],
-      "term_ids": [
-        "TN-065",
-        "TN-073"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§4.1; Bảng 5",
-          "claim_id": "KL-20",
-          "paper_pages": [
-            4,
-            7
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§4.1; Bảng 5 và chú thích",
-          "claim_id": "KL-21",
-          "paper_pages": [
-            4,
-            7
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-049",
-      "kind": "general",
-      "category": "Suy luận và bất định",
-      "question": "p đã hiệu chỉnh nhỏ có đồng nghĩa effect quan trọng về giáo dục?",
-      "short_answer": "Không. Khả năng phát hiện thống kê và ý nghĩa thực tiễn cần được đánh giá riêng.",
-      "answer": [
-        "Một số gain IRT có thể được phân giải nhưng rất nhỏ trên thang pp probe correctness. Cần báo effect, đơn vị, band, baseline và ngưỡng thực tiễn có lý do. Study chưa có dữ liệu can thiệp hoặc phân tích chi phí–lợi ích trên học viên để chuyển các pp nhỏ này thành lợi ích giáo dục thực."
-      ],
-      "claim_ids": [
-        "KL-25",
-        "KL-41",
         "KL-42"
       ],
       "formula_ids": [
-        "CT-08",
-        "CT-09"
+        "CT-10"
       ],
       "term_ids": [
-        "TN-050",
-        "TN-064"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-06"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 8; Phụ lục C",
-          "claim_id": "KL-25",
-          "paper_pages": [
-            9
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§5",
-          "claim_id": "KL-41",
-          "paper_pages": [
-            6
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §5; Phụ lục C/E",
-          "claim_id": "KL-42",
-          "paper_pages": [
-            1,
-            6,
-            9,
-            10
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-050",
-      "kind": "general",
-      "category": "Suy luận và bất định",
-      "question": "Common probe A2017 giải quyết được điều gì?",
-      "short_answer": "Nó đưa hai world về cùng endpoint correctness probe để đối chiếu effect; không đồng nhất trạng thái và cơ chế world.",
-      "answer": [
-        "Native BKT đo mastery KC còn native IRT đo probe correctness, nên không trực tiếp lấy hiệu hai native endpoints. Common probe 472 item cùng trọng số cho phép một so sánh bổ sung trên thang chung. Đây là phân tích sau khi đã xem outcomes cũ; kết quả common-probe không thay primary native BKT hoặc xác nhận world đúng với người học thật."
-      ],
-      "claim_ids": [
-        "KL-28",
-        "KL-29",
-        "KL-42"
-      ],
-      "formula_ids": [
-        "CT-11"
-      ],
-      "term_ids": [
-        "TN-046",
-        "TN-047",
-        "TN-073"
-      ],
-      "lesson_ids": [
-        "P2-L03"
+        "TN-060",
+        "TN-062"
       ],
       "gap_ids": [
         "TH-04"
       ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "Phụ lục C, đoạn common-probe",
-          "claim_id": "KL-28",
-          "paper_pages": [
-            9
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Phụ lục C; protocol bổ sung",
-          "claim_id": "KL-29",
-          "paper_pages": [
-            9
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §5; Phụ lục C/E",
+          "source_id": "REV",
           "claim_id": "KL-42",
+          "locator": "§3.4; Bảng 4",
           "paper_pages": [
-            1,
-            6,
-            9,
-            10
+            3,
+            5
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-051",
+      "id": "HD-043",
       "kind": "general",
-      "category": "Kết quả và cách dùng web",
-      "question": "Mô hình nào có mean neural AUC cao nhất và thấp nhất trên hai bộ toán?",
-      "short_answer": "AKT cao nhất và SAKT thấp nhất trong bốn neural models trên các panel chính được báo cáo.",
+      "category": "Bất định và giới hạn",
+      "question": "Đã chứng minh QID hoặc synthetic history gây mismatch chưa?",
+      "short_answer": "Chưa. Đây là giả thuyết cơ chế; QID/KC ablation và simulator độc lập còn thiếu.",
       "answer": [
-        "A2009 có mean AUC AKT/SAKT là 0,7916/0,7410; A2017 là 0,7688/0,6538. Đây là thứ hạng prediction của các point estimates theo protocol. Để đánh giá chọn bài phải xem thêm GEG/TC utility cùng bands; kết luận này không cho phép tự chọn AKT như policy tốt nhất."
+        "Chưa có QID/KC representation ablation hoặc simulator độc lập.",
+        "Không mô tả ablation là thí nghiệm đã làm."
       ],
       "claim_ids": [
-        "KL-17",
-        "KL-19"
+        "KL-43"
       ],
-      "formula_ids": [
-        "CT-01",
-        "CT-08"
-      ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L01",
-        "P2-L03"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 1; §4.1",
-          "claim_id": "KL-17",
-          "paper_pages": [
-            4
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 1-2; §4.1",
-          "claim_id": "KL-19",
-          "paper_pages": [
-            4
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-052",
-      "kind": "general",
-      "category": "Kết quả và cách dùng web",
-      "question": "Kết quả “7/8 BKT GEG–Random dương” phải phát biểu đầy đủ ra sao?",
-      "short_answer": "Primary bands dương cho 4/4 trường hợp A2009 và 3/4 A2017 trong tám neural GEG base comparisons.",
-      "answer": [
-        "Nhánh simpleKT A2017 có point gain khoảng +0,098 pp với band [−0,002; +0,198] nên chưa phân giải. Không được đổi 7/8 thành “mọi mô hình đều cải thiện có ý nghĩa”. Kết quả cũng chỉ so với Random trong world và family đã nêu, chưa chứng minh hiệu quả học thật."
-      ],
-      "claim_ids": [
-        "KL-18"
-      ],
-      "formula_ids": [
-        "CT-08",
-        "CT-09"
-      ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-06"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 2; §4.1",
-          "claim_id": "KL-18",
-          "paper_pages": [
-            4
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-053",
-      "kind": "general",
-      "category": "Kết quả và cách dùng web",
-      "question": "SAKT có mean BKT GEG gain cao nhất có nghĩa là thắng mọi kiến trúc?",
-      "short_answer": "Chưa. SAKT đứng đầu point mean trong hai bộ toán, còn phần lớn cặp kiến trúc chưa được phân giải.",
-      "answer": [
-        "Gain so Random của SAKT khoảng +0,204 pp A2009 và +0,126 pp A2017 dù neural AUC thấp nhất. Đây là quan sát hỗ trợ việc đọc cả prediction và utility. Muốn nói SAKT hơn một kiến trúc cụ thể cần contrast trực tiếp cùng family, không suy từ hai kiểm định riêng so với Random."
-      ],
-      "claim_ids": [
-        "KL-19",
-        "KL-20",
-        "KL-40"
-      ],
-      "formula_ids": [
-        "CT-08",
-        "CT-09"
-      ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-08"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 1-2; §4.1",
-          "claim_id": "KL-19",
-          "paper_pages": [
-            4
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§4.1; Bảng 5",
-          "claim_id": "KL-20",
-          "paper_pages": [
-            4,
-            7
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §4.1; §5",
-          "claim_id": "KL-40",
-          "paper_pages": [
-            1,
-            4,
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-054",
-      "kind": "general",
-      "category": "Kết quả và cách dùng web",
-      "question": "Ngoại lệ nào được phân giải trong 12 primary base GEG architecture pairs?",
-      "short_answer": "A2009 DKT−SAKT: −0,0634 pp, band [−0,1221; −0,0047], adjusted p=0,0206.",
-      "answer": [
-        "Chiều contrast là DKT trừ SAKT; effect âm nghiêng về SAKT trong thiết lập này. 11/12 bands còn lại chứa 0. Phải giữ cả ngoại lệ và các kết quả chưa phân giải trong thông điệp chính; không tóm tắt thành “AUC hoàn toàn không liên quan” hay “mọi scorer cho utility như nhau”."
-      ],
-      "claim_ids": [
-        "KL-20",
-        "KL-41"
-      ],
-      "formula_ids": [
-        "CT-09"
-      ],
+      "formula_ids": [],
       "term_ids": [
-        "TN-058",
-        "TN-068"
+        "TN-007",
+        "TN-020",
+        "TN-072"
+      ],
+      "gap_ids": [
+        "TH-02",
+        "TH-06",
+        "TH-09"
       ],
       "lesson_ids": [
         "P2-L03"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§4.1; Bảng 5",
-          "claim_id": "KL-20",
-          "paper_pages": [
-            4,
-            7
-          ]
-        },
-        {
-          "source_id": "P2B",
+          "source_id": "REV",
+          "claim_id": "KL-43",
           "locator": "§5",
-          "claim_id": "KL-41",
           "paper_pages": [
             6
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-055",
+      "id": "HD-044",
       "kind": "general",
-      "category": "Kết quả và cách dùng web",
-      "question": "GEG tốt hơn Random trong IRT có đồng nghĩa utility tuyệt đối dương?",
-      "short_answer": "Không. Trên hai bộ toán IRT base, mọi arm đều giảm tuyệt đối; tốt hơn Random có thể là giảm ít hơn.",
+      "category": "Bất định và giới hạn",
+      "question": "Kết quả khác nhau có chứng minh toán dễ cải thiện hơn lập trình?",
+      "short_answer": "Không. Event, bank, eligibility, cấu hình và timing khác nhau; không có thiết kế nhân quả giữa miền.",
       "answer": [
-        "Random giảm khoảng 0,098765 pp ở A2009 và 1,172613 pp ở A2017. Các DeltaU dương của GEG là hiệu so Random, không phải dấu của U_policy. Mở CT-08 để phân biệt U, DeltaU và pp trước khi đọc bảng; đây là điểm đặc biệt quan trọng khi world có forgetting."
+        "CSEDM là chẩn đoán hạn chế; không đối sánh can thiệp giữa miền.",
+        "Không so raw ΔU thành effect size chung giữa dataset."
       ],
       "claim_ids": [
-        "KL-25",
-        "KL-26"
-      ],
-      "formula_ids": [
-        "CT-05",
-        "CT-08"
-      ],
-      "term_ids": [
-        "TN-048",
-        "TN-049"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 8; Phụ lục C",
-          "claim_id": "KL-25",
-          "paper_pages": [
-            9
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 9 và đoạn sau bảng; Phụ lục C",
-          "claim_id": "KL-26",
-          "paper_pages": [
-            9
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-056",
-      "kind": "general",
-      "category": "Kết quả và cách dùng web",
-      "question": "Thêm QID làm AUC thay đổi bao nhiêu trong paired ablation?",
-      "short_answer": "AUC tăng cho AKT/simpleKT trên cả hai bộ toán trong các contrasts được báo cáo.",
-      "answer": [
-        "Theo thứ tự AKT/simpleKT, chênh AUC A2009 là +0,0241/+0,0254 và A2017 là +0,0482/+0,0640. Đây là with-QID so với without-QID qua paired retraining, không phải lấy một checkpoint rồi xóa một cột khi dự đoán. Nhánh ablation còn thay đổi capacity và regularization liên quan."
-      ],
-      "claim_ids": [
-        "KL-30",
         "KL-44"
       ],
       "formula_ids": [
-        "CT-10"
+        "CT-07"
       ],
       "term_ids": [
-        "TN-021"
-      ],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-10"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.3, §4.2; Bảng 4",
-          "claim_id": "KL-30",
-          "paper_pages": [
-            3,
-            5,
-            6
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3; §4.1; §5",
-          "claim_id": "KL-44",
-          "paper_pages": [
-            2,
-            3,
-            4,
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-057",
-      "kind": "general",
-      "category": "Kết quả và cách dùng web",
-      "question": "QID tăng AUC thì utility có tăng nhất quán không?",
-      "short_answer": "Không nhất quán trong study; các hiệu ứng utility khác dấu hoặc chưa phân giải tùy world và policy.",
-      "answer": [
-        "Năm trong tám bands utility A2009 và cả bốn BKT bands A2017 chứa 0. Trong IRT A2017, QID làm GEG giảm còn TC tăng ở cả hai mô hình; độ lớn tối đa khoảng 0,00513 pp. Kết quả này không cô lập cơ chế độ khó câu hỏi và không chứng minh QID luôn gây hại."
-      ],
-      "claim_ids": [
-        "KL-32",
-        "KL-33",
-        "KL-44"
-      ],
-      "formula_ids": [
-        "CT-10"
-      ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-10"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 4; §4.2",
-          "claim_id": "KL-32",
-          "paper_pages": [
-            5,
-            6
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 4; §4.2",
-          "claim_id": "KL-33",
-          "paper_pages": [
-            5,
-            6
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3; §4.1; §5",
-          "claim_id": "KL-44",
-          "paper_pages": [
-            2,
-            3,
-            4,
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-058",
-      "kind": "general",
-      "category": "Kết quả và cách dùng web",
-      "question": "Tiết kiệm số câu luyện có luôn là kết quả tốt hơn?",
-      "short_answer": "Cần đọc cùng utility ở global endpoint và focused skills; ít câu hơn có thể đi kèm bất lợi ở kỹ năng mục tiêu.",
-      "answer": [
-        "Focused stopping A2009 tiết kiệm khoảng 16,999 câu trong BKT và 13,395 câu trong IRT, nhưng các focused effects báo cáo lần lượt −2,1739 pp và −0,6536 pp. Những con số này thuộc thiết kế dừng riêng. Không chuyển một mức tiết kiệm practice thành thành công giáo dục nếu chưa xem chất lượng cuối cùng và censoring."
-      ],
-      "claim_ids": [
-        "KL-34",
-        "KL-35",
-        "KL-36"
-      ],
-      "formula_ids": [
-        "CT-10"
-      ],
-      "term_ids": [
-        "TN-069",
-        "TN-070",
         "TN-071"
       ],
+      "gap_ids": [
+        "TH-07",
+        "TH-08"
+      ],
       "lesson_ids": [
         "P2-L03"
       ],
-      "gap_ids": [],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "Bảng 10; Phụ lục D",
-          "claim_id": "KL-34",
+          "source_id": "REV",
+          "claim_id": "KL-44",
+          "locator": "§5",
           "paper_pages": [
-            10
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 10; Phụ lục D",
-          "claim_id": "KL-35",
-          "paper_pages": [
-            10
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Phụ lục D-E",
-          "claim_id": "KL-36",
-          "paper_pages": [
-            10
+            6
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "HD-059",
+      "id": "HD-045",
       "kind": "general",
-      "category": "Kết quả và cách dùng web",
-      "question": "Vì sao CSEDM IRT kém Random vẫn có thể tăng tuyệt đối?",
-      "short_answer": "Effect so Random và thay đổi so trạng thái ban đầu có các mốc so sánh khác nhau.",
+      "category": "Bất định và giới hạn",
+      "question": "Repo website có phải repo tái lập nghiên cứu đầy đủ không?",
+      "short_answer": "Không. Website đóng gói nội dung; paper chưa thiết lập public experiment repo hay clean-machine end-to-end rerun.",
       "answer": [
-        "Ở CSEDM IRT base, các arm đều tăng tuyệt đối; GEG thấp hơn Random cho cả bốn neural models. Một policy có thể cải thiện ít hơn Random trong khi U_policy vẫn dương. CSEDM cũng có bank 18 KC và 100 matched learners, nên giữ vai trò chẩn đoán bổ sung, không quy khác biệt đó cho miền lập trình một cách nhân quả."
+        "Hash hỗ trợ dựng lại báo cáo từ aggregate.",
+        "Chưa thiết lập repo thí nghiệm công khai hay clean-machine end-to-end rerun. Repo website chỉ đóng gói nội dung."
       ],
       "claim_ids": [
-        "KL-37",
-        "KL-38",
-        "KL-42"
+        "KL-45"
       ],
-      "formula_ids": [
-        "CT-08"
+      "formula_ids": [],
+      "term_ids": [
+        "TN-073"
       ],
-      "term_ids": [],
+      "gap_ids": [
+        "TH-10"
+      ],
       "lesson_ids": [
         "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-45",
+          "locator": "Availability and reproducibility",
+          "paper_pages": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-046",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "15 phiếu tham khảo đã là đọc toàn văn 15 paper chưa?",
+      "short_answer": "Chưa. Đợt Revised mới đối chiếu danh mục và vai trò trích dẫn trong PDF; phần chưa đọc được ghi rõ.",
+      "answer": [
+        "Không kế thừa số thứ tự hoặc trạng thái đọc toàn văn từ bản cũ.",
+        "Cần thẩm định nguồn gốc riêng trước khi giảng chi tiết kiến trúc hay claim novelty."
+      ],
+      "claim_ids": [
+        "KL-46"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-074"
       ],
       "gap_ids": [
         "TH-11"
       ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 11; Phụ lục E",
-          "claim_id": "KL-37",
-          "paper_pages": [
-            10
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 11; Phụ lục E",
-          "claim_id": "KL-38",
-          "paper_pages": [
-            10
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §5; Phụ lục C/E",
-          "claim_id": "KL-42",
-          "paper_pages": [
-            1,
-            6,
-            9,
-            10
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "HD-060",
-      "kind": "general",
-      "category": "Kết quả và cách dùng web",
-      "question": "Khi dùng web để trả lời hội đồng, nên mở gì trước một kết luận số?",
-      "short_answer": "Mở mã KL của kết luận, kiểm scope/đơn vị/family, rồi xem nguồn và công thức liên quan.",
-      "answer": [
-        "Trang bằng chứng cung cấp vị trí trong PDF, bộ lọc hàng, cột được đối chiếu và các giới hạn. Bảng chỉ số dự đoán giữ panel common_all_scored; các mã CT/TN giải thích cách tính. Các bản kiểm đóng gói và kiểm metric lưu trữ không đồng nghĩa tái lập end-to-end training, rollout hoặc bootstrap."
-      ],
-      "claim_ids": [
-        "KL-07",
-        "KL-15",
-        "KL-46"
-      ],
-      "formula_ids": [
-        "CT-08",
-        "CT-09"
-      ],
-      "term_ids": [
-        "TN-022"
-      ],
       "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-03",
-        "TH-05"
+        "P2-L01"
       ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.1; Bảng 1",
-          "claim_id": "KL-07",
-          "paper_pages": [
-            2,
-            4
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.3",
-          "claim_id": "KL-15",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Availability and ethics; ghi chú lưu trữ nội bộ",
+          "source_id": "REV",
           "claim_id": "KL-46",
-          "paper_pages": [
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "PB-01",
-      "kind": "critical",
-      "category": "Phản biện trọng yếu",
-      "priority": 1,
-      "question": "Nếu chưa có thử nghiệm trên học viên thật, cơ sở nào để nói cách chọn bài giúp học tốt hơn?",
-      "short_answer": "Study chưa đủ cơ sở để tuyên bố lợi ích học thật; kết luận hợp lệ hiện giới hạn trong mô phỏng.",
-      "answer": [
-        "Các utility phản ánh world và endpoint đã định nghĩa. Kết quả hỗ trợ việc đánh giá sequencing trực tiếp bên cạnh prediction, trong các thiết lập được khảo sát. Chúng không ước lượng một treatment effect trên học viên thật.",
-        "Cách trả lời thẳng là thừa nhận giới hạn external validity và giữ nguyên phạm vi kết luận. Việc web giải thích được nghiên cứu cũng chưa chứng minh người dùng web cải thiện kết quả học."
-      ],
-      "why_it_matters": "Đây là ranh giới lớn nhất giữa kết quả kỹ thuật và khẳng định ứng dụng giáo dục.",
-      "current_evidence": "Có so sánh Random, controls, nhiều giả định world và các endpoint mô phỏng được báo cáo.",
-      "missing_evidence": "Chưa có can thiệp thực tế, randomization trên người học, outcome học độc lập hoặc delayed retention.",
-      "proposed_next_step": "Đề xuất một thử nghiệm người học có đối chứng, outcome học và thời điểm đo xác định trước; kiểm cả chi phí luyện và retention. Đây là kế hoạch bổ sung, chưa được thực hiện.",
-      "claim_ids": [
-        "KL-40",
-        "KL-42"
-      ],
-      "formula_ids": [
-        "CT-08"
-      ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-06"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §4.1; §5",
-          "claim_id": "KL-40",
-          "paper_pages": [
-            1,
-            4,
-            6
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §5; Phụ lục C/E",
-          "claim_id": "KL-42",
-          "paper_pages": [
-            1,
-            6,
-            9,
-            10
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "PB-02",
-      "kind": "critical",
-      "category": "Phản biện trọng yếu",
-      "priority": 2,
-      "question": "Kết quả có thể chỉ phản ánh các tốc độ học/quên do nhóm tự đặt trong simulator không?",
-      "short_answer": "Có khả năng kết luận phụ thuộc giả định world; sensitivity chưa xác nhận những giả định đó đúng ngoài thực tế.",
-      "answer": [
-        "BKT không forgetting; các kernel IRT có learning/forgetting hand-specified và khác nhau giữa datasets, dù difficulty được fit từ development. Do đó dynamics chưa được ước lượng như tác động nhân quả của practice.",
-        "Common probe giúp cùng thang endpoint, không làm cho latent states và cơ chế học giống nhau. GEG trong IRT vẫn mang multiplier BKT, nên cũng phải được mô tả là transported heuristic."
-      ],
-      "why_it_matters": "Simulator misspecification có thể thay dấu, độ lớn hoặc thứ hạng utility và tạo lợi thế cho policy phù hợp world.",
-      "current_evidence": "Có các world IRT, sensitivity BKT/IRT và common-probe comparison với phạm vi riêng.",
-      "missing_evidence": "Chưa có causal validation cho transitions, kiểm định độ phù hợp phản thực hoặc xác nhận coverage trên world thật.",
-      "proposed_next_step": "Ước lượng và kiểm tra dynamics trên dữ liệu phù hợp, đánh giá ngoài mẫu theo nhiều họ simulator và đối chiếu các dự đoán can thiệp với outcomes quan sát. Chưa thể đánh dấu đã giải quyết.",
-      "claim_ids": [
-        "KL-08",
-        "KL-09",
-        "KL-11",
-        "KL-27",
-        "KL-42"
-      ],
-      "formula_ids": [
-        "CT-03",
-        "CT-05",
-        "CT-11"
-      ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-04",
-        "TH-09"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§3.2",
-          "claim_id": "KL-08",
-          "paper_pages": [
-            2,
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Eq. (2), §3.2",
-          "claim_id": "KL-09",
-          "paper_pages": [
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Phụ lục C",
-          "claim_id": "KL-11",
+          "locator": "References [1]–[15]",
           "paper_pages": [
             7,
             8
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "HD-047",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "Kết luận nghiên cứu nên nói ngắn gọn thế nào?",
+      "short_answer": "Đánh giá prediction và sequencing riêng: AUC chưa xếp utility ổn định trong các BKT setting đã khảo sát.",
+      "answer": [
+        "ASSIST có gain nhỏ dương; CSEDM chưa rõ; liên hệ AUC–utility phụ thuộc thiết lập.",
+        "Không diễn đạt thành AUC vô ích hoặc mô hình kém chính xác giúp học tốt hơn."
+      ],
+      "claim_ids": [
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-001",
+        "TN-002",
+        "TN-044"
+      ],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "Bảng 9; Phụ lục C",
-          "claim_id": "KL-27",
-          "paper_pages": [
-            9
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §5; Phụ lục C/E",
-          "claim_id": "KL-42",
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
           "paper_pages": [
             1,
             6,
-            9,
-            10
+            7
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "PB-03",
-      "kind": "critical",
-      "category": "Phản biện trọng yếu",
-      "priority": 3,
-      "question": "Một training seed và năm folds chồng lấn có đủ để nói kết quả ổn định không?",
-      "short_answer": "Chưa đủ để bao phủ biến thiên retraining; bands hiện có điều kiện trên checkpoints và world fits đã dùng.",
+      "id": "HD-048",
+      "kind": "general",
+      "category": "Thiết kế và dữ liệu",
+      "question": "DKT, SAKT, AKT và simpleKT dùng để làm gì?",
+      "short_answer": "Cả bốn là scorer KT: đọc lịch sử để dự đoán p̂ cho câu. Policy dùng p̂ để chọn bài; BKT world sinh đáp án.",
       "answer": [
-        "Năm folds thay đổi tập development train/validation nhưng không phải năm initialization độc lập. Mười simulation seeds chỉ làm biến thiên ngẫu nhiên của rollout với mô hình đã cố định.",
-        "Crossed learner×seed bootstrap có mục đích cụ thể, không tự đưa uncertainty của training hay world fitting vào. Vì vậy cần phát biểu độ ổn định theo đúng trục đã được thay đổi."
+        "DKT dùng recurrence; SAKT dùng attention; AKT/simpleKT dùng attention cùng biến thiên theo câu hỏi, theo mô tả khái quát ở §2.",
+        "Đây là bốn mô hình sẵn có làm đối tượng so sánh. Muốn giảng chi tiết từng layer cần kiểm nguồn gốc và code đúng revision."
       ],
-      "why_it_matters": "Thứ hạng hoặc chênh utility có thể đổi khi huấn luyện lại hay fit lại môi trường.",
-      "current_evidence": "Có nhiều fold checkpoints, simulation seeds và phân tích resampling theo thiết kế.",
-      "missing_evidence": "Chưa có nhiều training initializations độc lập hoặc đánh giá lặp đầy đủ qua world fits.",
-      "proposed_next_step": "Chạy nhiều training seeds và world fits theo kế hoạch trước, rồi thiết kế tổng hợp bất định bao phủ các tầng tương ứng. Không nhân bản controls hoặc xem folds như IID để tăng cỡ mẫu biểu kiến.",
       "claim_ids": [
-        "KL-05",
-        "KL-15",
+        "KL-01",
+        "KL-07",
+        "KL-08"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-001",
+        "TN-003",
+        "TN-007"
+      ],
+      "gap_ids": [
+        "TH-01",
+        "TH-09",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-08",
+          "locator": "§3.2",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-049",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "Tính một AUC nhỏ từng bước thế nào?",
+      "short_answer": "So mọi cặp đúng–sai, cho 1 điểm khi score đúng cao hơn và 0,5 khi hòa, rồi chia số cặp.",
+      "answer": [
+        "Ví dụ giả: nhãn đúng có score 0,9/0,6; nhãn sai 0,6/0,2. Có bốn cặp.",
+        "Tổng điểm=2+1,5=3,5; AUC=3,5/4=0,875. CT-01 có từng bước và giới hạn."
+      ],
+      "claim_ids": [
+        "KL-17"
+      ],
+      "formula_ids": [
+        "CT-01"
+      ],
+      "term_ids": [
+        "TN-049"
+      ],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-050",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "Tại sao Rank không là trung bình đều AUC learner?",
+      "short_answer": "Paper gộp theo số cặp đúng–sai, nên learner có nhiều cặp có trọng số lớn hơn.",
+      "answer": [
+        "Ví dụ giả: A có một cặp AUC=1, B có bốn cặp AUC=0.",
+        "Rank=(1×1+4×0)/5=0,2; trung bình đều là 0,5. Không suy ranking menu từ metric trên log."
+      ],
+      "claim_ids": [
+        "KL-17"
+      ],
+      "formula_ids": [
+        "CT-01"
+      ],
+      "term_ids": [
+        "TN-054"
+      ],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-051",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "Brier 0,225 tương ứng RMSE bao nhiêu?",
+      "short_answer": "Trên cùng mẫu, RMSE=√0,225≈0,474342. Đây là số minh họa, không là kết quả nghiên cứu.",
+      "answer": [
+        "Ví dụ p=[0,8;0,6;0,3;0,1], y=[1;0;1;0] có tổng lỗi bình phương 0,90.",
+        "Brier=0,90/4=0,225. Không lấy căn mean Brier qua fold rồi coi là mean RMSE chính xác."
+      ],
+      "claim_ids": [
+        "KL-17"
+      ],
+      "formula_ids": [
+        "CT-02"
+      ],
+      "term_ids": [
+        "TN-050",
+        "TN-051"
+      ],
+      "gap_ids": [],
+      "lesson_ids": [
+        "P2-L01"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-17",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-052",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "Tính một bước BKT khi b=0,8 thì làm sao?",
+      "short_answer": "Với g=s=0,1, T=0,2: p(đúng)=0,74; sau đáp án đúng và học, belief≈0,978378.",
+      "answer": [
+        "Đây là ví dụ một KC tự tạo. Posterior đúng=0,8×0,9/0,74≈0,972973.",
+        "Sau học: 0,972973+(1−0,972973)×0,2≈0,978378. Nhánh sai phải bắt đầu lại từ cùng prior."
+      ],
+      "claim_ids": [
+        "KL-10",
+        "KL-11"
+      ],
+      "formula_ids": [
+        "CT-03"
+      ],
+      "term_ids": [
+        "TN-025",
+        "TN-027",
+        "TN-028",
+        "TN-029"
+      ],
+      "gap_ids": [
+        "TH-02",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-10",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-11",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-053",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "TC chọn câu nào giữa p̂=0,68 và 0,85?",
+      "short_answer": "Chọn 0,68 vì cách 0,70 là 0,02, nhỏ hơn 0,15. Đây là menu giả để học cách tính.",
+      "answer": [
+        "TC tối thiểu độ lệch tuyệt đối tới 0,70.",
+        "Lựa chọn này chỉ tối ưu score TC trong menu; chưa chứng minh gain cao hơn câu còn lại."
+      ],
+      "claim_ids": [
+        "KL-13"
+      ],
+      "formula_ids": [
+        "CT-05"
+      ],
+      "term_ids": [
+        "TN-037"
+      ],
+      "gap_ids": [
+        "TH-02"
+      ],
+      "lesson_ids": [
+        "P2-L02"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
+          "paper_pages": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-054",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "GEG luôn chọn câu khó nhất theo p̂ phải không?",
+      "short_answer": "Chỉ khi mean T của các câu bằng nhau. Khi T khác nhau, câu p̂ cao hơn vẫn có thể thắng score.",
+      "answer": [
+        "Ví dụ giả: A có p̂=0,4,T̄=0,2 → score 0,12. B có p̂=0,7,T̄=0,5 → score 0,15.",
+        "GEG chọn B. Score heuristic chưa là realized utility."
+      ],
+      "claim_ids": [
+        "KL-13",
         "KL-43"
       ],
       "formula_ids": [
-        "CT-09"
+        "CT-06"
       ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L03"
+      "term_ids": [
+        "TN-038"
       ],
       "gap_ids": [
-        "TH-07"
+        "TH-02",
+        "TH-06",
+        "TH-09"
+      ],
+      "lesson_ids": [
+        "P2-L02"
       ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3",
-          "claim_id": "KL-05",
-          "paper_pages": [
-            2,
-            3
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.3",
-          "claim_id": "KL-15",
+          "source_id": "REV",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
           "paper_pages": [
             3
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "§5",
+          "source_id": "REV",
           "claim_id": "KL-43",
+          "locator": "§5",
           "paper_pages": [
             6
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "PB-04",
-      "kind": "critical",
-      "category": "Phản biện trọng yếu",
-      "priority": 4,
-      "question": "Các effect IRT rất nhỏ: có ý nghĩa giáo dục gì ngoài p-value?",
-      "short_answer": "Ý nghĩa thực tiễn chưa được thiết lập; effect được phát hiện thống kê có thể không đáng kể khi sử dụng thật.",
+      "id": "HD-055",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "ΔU=0,00202 là tăng bao nhiêu phần trăm?",
+      "short_answer": "Đó là 0,202 điểm phần trăm trên thang tỷ phần KC bank; chưa phải phần trăm tăng tương đối.",
       "answer": [
-        "Base GEG gains so Random của hai bộ toán đạt tối đa khoảng 0,00520 pp probe correctness. Đó là đơn vị pp trên endpoint của simulator, chưa phải điểm thi hay tỷ lệ học viên tiến bộ.",
-        "Cần báo cả hiệu tuyệt đối và tương đối: trên IRT base của hai bộ toán, GEG có thể chỉ giảm ít hơn Random. Tỷ phần oracle gap cũng chỉ là mô tả point estimates với oracle một bước."
+        "Đổi fraction sang điểm phần trăm: 0,00202×100=0,202.",
+        "Muốn phần trăm tăng tương đối còn cần baseline và câu hỏi so sánh tương ứng. Không diễn giải thành tăng điểm số học viên."
       ],
-      "why_it_matters": "Một hệ thống triển khai có chi phí và rủi ro; statistical detectability đơn lẻ chưa tạo ra một lý do sư phạm đủ mạnh.",
-      "current_evidence": "Có effect, bands, endpoints, phân biệt U với DeltaU và một số phân tích practice cost.",
-      "missing_evidence": "Chưa có minimal educationally meaningful effect được xác lập từ ứng dụng, cost–benefit trên người học hoặc evidence retention.",
-      "proposed_next_step": "Xác định ngưỡng thực tiễn có căn cứ trước thử nghiệm, báo outcome có ý nghĩa với người học và so lợi ích với số câu/chi phí. Chưa thể quy đổi tùy ý các pp này thành tiến bộ giáo dục thật.",
       "claim_ids": [
-        "KL-14",
-        "KL-25",
-        "KL-26",
-        "KL-41"
+        "KL-16",
+        "KL-21"
       ],
       "formula_ids": [
-        "CT-08",
-        "CT-10"
+        "CT-07"
       ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L03"
+      "term_ids": [
+        "TN-045",
+        "TN-048"
       ],
       "gap_ids": [
-        "TH-06"
+        "TH-01",
+        "TH-04"
+      ],
+      "lesson_ids": [
+        "P2-L02"
       ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.2; Bảng 3",
-          "claim_id": "KL-14",
+          "source_id": "REV",
+          "claim_id": "KL-16",
+          "locator": "§3.3; Eq. (1)",
           "paper_pages": [
-            3,
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-21",
+          "locator": "§4.1; Bảng 3",
+          "paper_pages": [
+            4,
             5
           ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 8; Phụ lục C",
-          "claim_id": "KL-25",
-          "paper_pages": [
-            9
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 9 và đoạn sau bảng; Phụ lục C",
-          "claim_id": "KL-26",
-          "paper_pages": [
-            9
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§5",
-          "claim_id": "KL-41",
-          "paper_pages": [
-            6
-          ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
-      "id": "PB-05",
-      "kind": "critical",
-      "category": "Phản biện trọng yếu",
-      "priority": 5,
-      "question": "11/12 cặp kiến trúc chưa phân giải: nghiên cứu có đang thiếu lực để chứng minh điều mình muốn?",
-      "short_answer": "Kết quả cho thấy độ phân giải hiện tại hạn chế; chưa có cơ sở kết luận tương đương giữa các kiến trúc.",
+      "id": "HD-056",
+      "kind": "general",
+      "category": "Chỉ số và cách tính",
+      "question": "N có bị giới hạn vào khoảng 0 đến 1 không?",
+      "short_answer": "Không clipping. N có thể nằm ngoài [0,1] khi oracle gap dương; khi gap không dương thì không xác định.",
       "answer": [
-        "Primary base GEG pairs có 11 bands chứa 0 và một ngoại lệ DKT−SAKT ở A2009. Điểm ước lượng vẫn có chênh lệch, nhưng bất định không cho phép xếp hạng chắc chắn phần lớn cặp.",
-        "Study không trình bày power hoặc equivalence design đủ để biến nonsignificance thành “không có khác biệt”. Thông điệp nên là AUC đơn lẻ chưa đủ để chọn scorer nhất quán trong phạm vi khảo sát, cùng việc báo rõ các cặp còn chưa phân giải."
+        "N dùng myopic oracle làm mốc, không phải trần tối ưu horizon.",
+        "Ví dụ giả ΔU=0,02 và gap=0,01 cho N=2. Đây không là số đo được báo trong paper."
       ],
-      "why_it_matters": "Nếu diễn đạt quá mạnh, kết quả không rõ khác biệt có thể bị dùng như chứng minh các scorer hữu ích như nhau.",
-      "current_evidence": "Có simultaneous bands, direct pairwise contrasts và phân tích Holm-12 phụ được tách riêng.",
-      "missing_evidence": "Chưa có equivalence/non-inferiority margin, kiểm định tương ứng hoặc power design cho một effect có ý nghĩa thực tiễn.",
-      "proposed_next_step": "Xác định estimand và margin có căn cứ, lập kế hoạch sample size/precision phù hợp và mở rộng lặp độc lập. Giữ thông báo chưa phân giải cho tới khi có bằng chứng mới.",
       "claim_ids": [
-        "KL-20",
-        "KL-21",
-        "KL-41"
+        "KL-16",
+        "KL-26"
       ],
       "formula_ids": [
-        "CT-09"
+        "CT-07"
       ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L03"
+      "term_ids": [
+        "TN-046",
+        "TN-047"
       ],
       "gap_ids": [
         "TH-08"
       ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "§4.1; Bảng 5",
-          "claim_id": "KL-20",
-          "paper_pages": [
-            4,
-            7
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§4.1; Bảng 5 và chú thích",
-          "claim_id": "KL-21",
-          "paper_pages": [
-            4,
-            7
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§5",
-          "claim_id": "KL-41",
-          "paper_pages": [
-            6
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "PB-06",
-      "kind": "critical",
-      "category": "Phản biện trọng yếu",
-      "priority": 6,
-      "question": "So neural với BKT control có công bằng khi BKT fit trên toàn development và hợp với world?",
-      "short_answer": "Không phải một so sánh đã cô lập riêng năng lực kiến trúc; fitting access và native-family alignment khác nhau.",
-      "answer": [
-        "Mỗi neural checkpoint train trên bốn development folds; BKT control fit toàn bộ development và có các lợi thế family/history được Discussion nêu. Vì thế chênh utility trước BKT có thể phản ánh nhiều thành phần.",
-        "Có thể dùng BKT control làm mốc tham chiếu trong thiết kế này, với disclosure đầy đủ. Chưa nên biến ưu thế của nó thành tuyên bố BKT luôn tốt hơn neural hoặc là lựa chọn tốt nhất ngoài thực tế."
-      ],
-      "why_it_matters": "Một đối chứng được lợi từ dữ liệu fit và cấu trúc world có thể khiến người đọc quy nhầm hiệu ứng cho model class.",
-      "current_evidence": "Bản chuẩn nêu fitting access khác nhau và các đối chứng BKT/native/myopic.",
-      "missing_evidence": "Chưa có thí nghiệm cân bằng mọi fitting access, history và alignment để định lượng riêng từng lợi thế.",
-      "proposed_next_step": "Thêm các đối chứng matched-data/matched-history và đánh giá qua world families có mức alignment khác nhau; báo thành ablations riêng thay vì gộp mọi nguyên nhân vào nhãn “BKT”.",
-      "claim_ids": [
-        "KL-05",
-        "KL-23",
-        "KL-44"
-      ],
-      "formula_ids": [
-        "CT-04",
-        "CT-06"
-      ],
-      "term_ids": [],
       "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-04",
-        "TH-07"
+        "P2-L02"
       ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3",
-          "claim_id": "KL-05",
+          "source_id": "REV",
+          "claim_id": "KL-16",
+          "locator": "§3.3; Eq. (1)",
           "paper_pages": [
-            2,
             3
           ]
         },
         {
-          "source_id": "P2B",
+          "source_id": "REV",
+          "claim_id": "KL-26",
           "locator": "§4.1; Bảng 3",
-          "claim_id": "KL-23",
+          "paper_pages": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-057",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "Training seed 42 và simulation seed 42 có cùng vai trò?",
+      "short_answer": "Không. Một điều khiển huấn luyện neural, một điều khiển rollout; cùng giá trị số vẫn là hai nguồn ngẫu nhiên khác nhau.",
+      "answer": [
+        "Paper dùng training seed 42; primary simulation seed 42; sensitivity simulation seeds 42–44.",
+        "Không gọi năm fold là năm seed hoặc ba simulation seeds là ba lần train độc lập."
+      ],
+      "claim_ids": [
+        "KL-08",
+        "KL-12",
+        "KL-37"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-066",
+        "TN-067"
+      ],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-08",
+          "locator": "§3.2",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-12",
+          "locator": "§3.3",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-37",
+          "locator": "Bảng 1; §3.4",
+          "paper_pages": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-058",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "Thanh CI trong Figure 1 có là CI của Spearman không?",
+      "short_answer": "Không. Nó là learner-paired CI cho utility từng checkpoint, với 1.000 draws; CI tương quan nằm ở Bảng 5.",
+      "answer": [
+        "Figure 1 chỉ hai bộ ASSIST, 20 điểm phụ thuộc mỗi dataset.",
+        "Không suy CI tương quan bằng độ dài thanh sai số trên các điểm và không so raw gain như effect size giữa dataset."
+      ],
+      "claim_ids": [
+        "KL-33",
+        "KL-34"
+      ],
+      "formula_ids": [
+        "CT-11"
+      ],
+      "term_ids": [
+        "TN-058",
+        "TN-063"
+      ],
+      "gap_ids": [
+        "TH-05",
+        "TH-06"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-33",
+          "locator": "§4.2; Bảng 5",
+          "paper_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-34",
+          "locator": "Bảng 5",
+          "paper_pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-059",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "Dùng hash PDF chứng minh được điều gì?",
+      "short_answer": "Nhận diện đúng bản file đang làm chuẩn. Nó chưa chứng minh số liệu đúng hoặc nghiên cứu tái lập đầu cuối.",
+      "answer": [
+        "Build/check website xác minh liên kết, tài liệu và số đã chép.",
+        "Tái lập nghiên cứu còn cần dữ liệu, adapter, train, fit world, rollout và uncertainty pipeline đúng phiên bản."
+      ],
+      "claim_ids": [
+        "KL-45"
+      ],
+      "formula_ids": [],
+      "term_ids": [
+        "TN-073",
+        "TN-074"
+      ],
+      "gap_ids": [
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-45",
+          "locator": "Availability and reproducibility",
+          "paper_pages": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HD-060",
+      "kind": "general",
+      "category": "Bất định và giới hạn",
+      "question": "Phần nào trên web là ví dụ và phần nào là kết quả thật?",
+      "short_answer": "Bảng 1–5 và claim có trang PDF là số đã in. Hộp “Ví dụ tự tạo” chỉ dạy cách tính; mục đề xuất chưa là thí nghiệm.",
+      "answer": [
+        "Các bảng CSV được chép từ Revised, chưa tính lại từ train outputs của phiên bản này.",
+        "Đọc nhãn nguồn, scope và giới hạn trước khi dùng số. Tài liệu cũ không tự là bằng chứng cho protocol Revised."
+      ],
+      "claim_ids": [
+        "KL-16",
+        "KL-45",
+        "KL-47"
+      ],
+      "formula_ids": [
+        "CT-07"
+      ],
+      "term_ids": [
+        "TN-073",
+        "TN-074"
+      ],
+      "gap_ids": [
+        "TH-01",
+        "TH-02",
+        "TH-05",
+        "TH-10"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-16",
+          "locator": "§3.3; Eq. (1)",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-45",
+          "locator": "Availability and reproducibility",
+          "paper_pages": [
+            7
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
+          "paper_pages": [
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-01",
+      "kind": "critical",
+      "category": "Điểm yếu trọng yếu",
+      "question": "Điểm yếu lớn nhất có phải chưa đo học thật?",
+      "short_answer": "Có. Utility chỉ được đo trong BKT world, nên chưa biết lựa chọn này giúp learner thật đến mức nào.",
+      "answer": [
+        "Beyond AUC kiểm tra chất lượng dự đoán có đi cùng hiệu quả chọn chuỗi bài tập trong môi trường BKT hay không.",
+        "Không diễn đạt thành AUC vô ích hoặc mô hình kém chính xác giúp học tốt hơn."
+      ],
+      "why_it_matters": "Một can thiệp học thật có thể khác world về quên, động lực, phản hồi và hành vi.",
+      "current_evidence": "Beyond AUC kiểm tra chất lượng dự đoán có đi cùng hiệu quả chọn chuỗi bài tập trong môi trường BKT hay không. GEG có CI learner-paired hoàn toàn dương ở 8/12 tổ hợp model–dataset, tất cả thuộc ASSIST.",
+      "missing_evidence": "Chỉ có gain mastery mô phỏng; không có điểm thi hay outcome học thật.",
+      "proposed_next_step": "Thử nghiệm learner thật với endpoint, đối chứng và thời gian theo dõi xác định trước.",
+      "claim_ids": [
+        "KL-01",
+        "KL-21",
+        "KL-47"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-01"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-01",
+          "locator": "Abstract; §1",
+          "paper_pages": [
+            1
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-21",
+          "locator": "§4.1; Bảng 3",
           "paper_pages": [
             4,
             5
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3; §4.1; §5",
-          "claim_id": "KL-44",
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
           "paper_pages": [
-            2,
-            3,
-            4,
+            1,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-02",
+      "kind": "critical",
+      "category": "Điểm yếu trọng yếu",
+      "question": "GEG có được lợi vì phù hợp công thức world không?",
+      "short_answer": "Có nguy cơ đó: GEG dùng T, phù hợp world BKT không quên; chưa tách được lợi thế này.",
+      "answer": [
+        "BKT được fit trên development với sáu vòng pooled EM, prior count shrinkage 150 và không quên.",
+        "Không mô tả ablation là thí nghiệm đã làm."
+      ],
+      "why_it_matters": "Kết quả có thể phụ thuộc cách world gán learning probability và no forgetting.",
+      "current_evidence": "BKT được fit trên development với sáu vòng pooled EM, prior count shrinkage 150 và không quên. TC chọn xác suất gần 0,70 nhất; GEG tối đa hóa (1−p̂) nhân learning rate trung bình của KC.",
+      "missing_evidence": "Chỉ perturb tham số một world; chưa có simulator độc lập có quên/tương tác.",
+      "proposed_next_step": "Thử simulator khác và ablation policy dùng/không dùng T trên cùng protocol.",
+      "claim_ids": [
+        "KL-09",
+        "KL-13",
+        "KL-43"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-02"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-09",
+          "locator": "§3.2",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-13",
+          "locator": "§3.3; Eq. (2)",
+          "paper_pages": [
+            3
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-43",
+          "locator": "§5",
+          "paper_pages": [
             6
           ]
         }
+      ]
+    },
+    {
+      "id": "PB-03",
+      "kind": "critical",
+      "category": "Điểm yếu trọng yếu",
+      "question": "Thiếu BKT-scored ASSIST làm kết luận yếu ở đâu?",
+      "short_answer": "Chưa biết neural scorer có thêm giá trị so với chính belief scorer của world trên ASSIST.",
+      "answer": [
+        "BKT-scored GEG và TC chỉ được báo cáo trên CSEDM; cả hai CI so với Random đều chứa 0.",
+        "Không mô tả ablation là thí nghiệm đã làm."
       ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      "why_it_matters": "Hai bộ ASSIST là nơi GEG có CI dương; thiếu scorer baseline làm khó quy công cho neural.",
+      "current_evidence": "BKT-scored GEG và TC chỉ được báo cáo trên CSEDM; cả hai CI so với Random đều chứa 0. GEG dùng learning rate phù hợp với BKT không quên; cơ chế mismatch do độ khó hoặc synthetic history mới là giả thuyết.",
+      "missing_evidence": "BKT-scored TC/GEG mới có CSEDM và CI đều chứa 0.",
+      "proposed_next_step": "Chạy p_BKT-scored TC/GEG cùng bank/menu/cohort/seed và learner-paired contrast.",
+      "claim_ids": [
+        "KL-29",
+        "KL-43"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-03"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-29",
+          "locator": "§3.3; §4.1",
+          "paper_pages": [
+            3,
+            4
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-43",
+          "locator": "§5",
+          "paper_pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-04",
+      "kind": "critical",
+      "category": "Điểm yếu trọng yếu",
+      "question": "CI unadjusted có khiến “8/12” dễ bị nói quá?",
+      "short_answer": "Có. Đó là các CI riêng chưa điều chỉnh; chưa là bảo đảm toàn family ở mức 95%.",
+      "answer": [
+        "GEG có CI learner-paired hoàn toàn dương ở 8/12 tổ hợp model–dataset, tất cả thuộc ASSIST.",
+        "Không gắn kết luận Holm/p-value từ phiên bản cũ lên bản Revised."
+      ],
+      "why_it_matters": "Nhiều contrast tăng cơ hội có kết quả dương ngẫu nhiên nếu không quản lý family.",
+      "current_evidence": "GEG có CI learner-paired hoàn toàn dương ở 8/12 tổ hợp model–dataset, tất cả thuộc ASSIST. Bảng 4 báo đủ 18 contrast GEG giữa kiến trúc: sáu cặp trên mỗi dataset.",
+      "missing_evidence": "Paper công khai unadjusted; chưa có family-wise analysis của Revised.",
+      "proposed_next_step": "Xác định family và phương pháp điều chỉnh từ kế hoạch phân tích, rồi báo effect cùng uncertainty.",
+      "claim_ids": [
+        "KL-21",
+        "KL-30",
+        "KL-42"
+      ],
+      "formula_ids": [
+        "CT-10",
+        "CT-11"
+      ],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-04"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-21",
+          "locator": "§4.1; Bảng 3",
+          "paper_pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-30",
+          "locator": "Bảng 4",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-42",
+          "locator": "§3.4; Bảng 4",
+          "paper_pages": [
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-05",
+      "kind": "critical",
+      "category": "Điểm yếu trọng yếu",
+      "question": "20 checkpoint và ba seed đã đủ chứng minh ổn định chưa?",
+      "short_answer": "Chưa. Checkpoint phụ thuộc, chỉ bốn kiến trúc và ba simulation seed; CI/dấu ρ còn thay đổi.",
+      "answer": [
+        "Mỗi kiến trúc có năm checkpoint từ năm fold development, chọn theo validation AUC; cả năm được đánh giá trên cùng test.",
+        "Không lấy SD làm CI; không cộng số checkpoint vào số learner."
+      ],
+      "why_it_matters": "Test dùng chung, train overlap và nguồn ngẫu nhiên hạn chế ảnh hưởng độ khái quát.",
+      "current_evidence": "Mỗi kiến trúc có năm checkpoint từ năm fold development, chọn theo validation AUC; cả năm được đánh giá trên cùng test. CI AUC–GEG của ASSIST2017 là [0,260; 0,690] khi fold-block, nhưng [−0,500; 0,764] khi architecture-block.",
+      "missing_evidence": "Chưa có nhiều training initialization, learner samples hay simulator độc lập.",
+      "proposed_next_step": "Mở rộng seed/kiến trúc và đánh giá bất định phân cấp; giữ cả fold-block và architecture-block.",
+      "claim_ids": [
+        "KL-02",
+        "KL-34",
+        "KL-38",
+        "KL-41"
+      ],
+      "formula_ids": [
+        "CT-10",
+        "CT-11"
+      ],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-02",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-34",
+          "locator": "Bảng 5",
+          "paper_pages": [
+            6
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-38",
+          "locator": "§4.2",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-41",
+          "locator": "§3.4; chú thích Bảng 3",
+          "paper_pages": [
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-06",
+      "kind": "critical",
+      "category": "Điểm yếu trọng yếu",
+      "question": "Vì sao chưa thể giải thích mismatch bằng QID hay calibration?",
+      "short_answer": "Vì tương quan và khác biệt kiến trúc chưa cô lập được cơ chế; representation ablation còn thiếu.",
+      "answer": [
+        "Multi-KC được mở rộng thành token trên ASSIST2009/CSEDM; chấm trước đáp án ở vị trí KC đầu tiên.",
+        "Không mô tả ablation là thí nghiệm đã làm."
+      ],
+      "why_it_matters": "Một giải thích nghe hợp lý có thể đồng biến với cohort, seed hoặc world.",
+      "current_evidence": "Multi-KC được mở rộng thành token trên ASSIST2009/CSEDM; chấm trước đáp án ở vị trí KC đầu tiên. Brier, ECE và Rank không cho một cách giải thích thay thế nhất quán về utility.",
+      "missing_evidence": "Chưa có QID/KC ablation; cơ chế độ khó/synthetic history mới là giả thuyết.",
+      "proposed_next_step": "Thiết kế ablation có kiểm soát, bridge cùng cohort/seed và giữ nguyên các yếu tố còn lại.",
+      "claim_ids": [
+        "KL-07",
+        "KL-35",
+        "KL-39",
+        "KL-43"
+      ],
+      "formula_ids": [],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-06"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-07",
+          "locator": "§3.1",
+          "paper_pages": [
+            2
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-35",
+          "locator": "§4.2; Bảng 5",
+          "paper_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-39",
+          "locator": "§4.2",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-43",
+          "locator": "§5",
+          "paper_pages": [
+            6
+          ]
+        }
+      ]
     },
     {
       "id": "PB-07",
       "kind": "critical",
-      "category": "Phản biện trọng yếu",
-      "priority": 7,
-      "question": "Ablation QID có thật sự chứng minh cơ chế độ khó câu hỏi gây thay đổi utility?",
-      "short_answer": "Chưa. Loại nhánh QID còn thay đổi capacity và regularization, nên cơ chế chưa được cô lập.",
+      "category": "Điểm yếu trọng yếu",
+      "question": "Lọc dữ liệu và đổi cohort ảnh hưởng khả năng khái quát thế nào?",
+      "short_answer": "Chỉ đánh giá learner/event được giữ lại; primary và sensitivity còn dùng mẫu khác nhau.",
       "answer": [
-        "Paired retraining chia sẻ initial tensors và random streams giúp kiểm soát một số biến thiên. Các contrasts vẫn là tác động của toàn bộ can thiệp kiến trúc đó trong thiết kế đã dùng.",
-        "AUC tăng cùng utility mixed là bằng chứng về việc transfer không được bảo đảm trong những nhánh này. Nó không là bằng chứng QID chỉ mang độ khó, luôn có lợi hoặc luôn gây hại. Các ghi chú replay A2017 cũng phải giữ đúng mức xác minh kỹ thuật."
+        "Bảng 1 phân biệt số learner test, cohort rollout chính và cohort sensitivity; các mẫu này không được hoán đổi.",
+        "Không so raw ΔU thành effect size chung giữa dataset."
       ],
-      "why_it_matters": "Quy kết một cơ chế nhân quả quá hẹp sẽ làm sai cả lý giải kết quả và khuyến nghị thiết kế mô hình.",
-      "current_evidence": "Có paired QID contrasts cho prediction/utility và ghi chú kiểm tra nguồn checkpoint.",
-      "missing_evidence": "Chưa có parameter-matched controls hoặc thí nghiệm tách riêng difficulty information, capacity và regularization.",
-      "proposed_next_step": "Thiết kế ablation tách các yếu tố và giữ số tham số/regularization tương ứng khi khả thi; đánh giá lại trên nhiều training seeds. Giữ các ngoại lệ CPU/GPU và semantic correction của receipt khi nói về replay.",
+      "why_it_matters": "Learner có KC/warm-up hợp lệ có thể khác learner bị loại; event giữa dataset không cùng đơn vị.",
+      "current_evidence": "Bảng 1 phân biệt số learner test, cohort rollout chính và cohort sensitivity; các mẫu này không được hoán đổi. ASSIST2009 dùng main và scaffolding để dự đoán, nhưng bank chọn bài chỉ chứa main problems.",
+      "missing_evidence": "Chưa có attrition audit và đối sánh đầy đủ giữa các miền trong PDF.",
+      "proposed_next_step": "Báo luồng lọc, đặc điểm bị loại/giữ và bridge cùng cohort cho từng phép so quan trọng.",
       "claim_ids": [
-        "KL-30",
-        "KL-32",
-        "KL-33",
-        "KL-44",
-        "KL-45"
+        "KL-03",
+        "KL-04",
+        "KL-05",
+        "KL-37",
+        "KL-44"
       ],
-      "formula_ids": [
-        "CT-10"
-      ],
+      "formula_ids": [],
       "term_ids": [],
+      "gap_ids": [
+        "TH-07"
+      ],
       "lesson_ids": [
         "P2-L03"
       ],
-      "gap_ids": [
-        "TH-10"
-      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.3, §4.2; Bảng 4",
-          "claim_id": "KL-30",
+          "source_id": "REV",
+          "claim_id": "KL-03",
+          "locator": "Bảng 1",
           "paper_pages": [
-            3,
-            5,
-            6
+            2
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "Bảng 4; §4.2",
-          "claim_id": "KL-32",
+          "source_id": "REV",
+          "claim_id": "KL-04",
+          "locator": "§3.1",
           "paper_pages": [
-            5,
-            6
+            2
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "Bảng 4; §4.2",
-          "claim_id": "KL-33",
+          "source_id": "REV",
+          "claim_id": "KL-05",
+          "locator": "§3.1",
           "paper_pages": [
-            5,
-            6
+            2
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "§3.1-§3.3; §4.1; §5",
-          "claim_id": "KL-44",
+          "source_id": "REV",
+          "claim_id": "KL-37",
+          "locator": "Bảng 1; §3.4",
           "paper_pages": [
             2,
-            3,
-            4,
-            6
+            3
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "Ngoài paper: audit kỹ thuật; liên quan §5 nhưng không phải kết quả mới trong P2b",
-          "claim_id": "KL-45",
+          "source_id": "REV",
+          "claim_id": "KL-44",
+          "locator": "§5",
           "paper_pages": [
             6
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
       "id": "PB-08",
       "kind": "critical",
-      "category": "Phản biện trọng yếu",
-      "priority": 8,
-      "question": "Phân tích sau khi xem outcomes và nhiều families có làm tăng nguy cơ chọn kết quả đẹp?",
-      "short_answer": "Đó là một rủi ro diễn giải cần công khai; study không được preregister và không có paper-wide adjustment.",
+      "category": "Điểm yếu trọng yếu",
+      "question": "CSEDM là bằng chứng chắc về thất bại trên lập trình không?",
+      "short_answer": "Không. Timing chưa rõ, bank nhỏ, CI rộng và oracle gap âm khiến kết quả chỉ có vai trò diagnostic.",
       "answer": [
-        "Primary và các phân tích phụ có family scope riêng. Holm-12 thay cả phạm vi family và adjustment; common probe được công khai là phân tích bổ sung sau khi đã xem outcomes cũ.",
-        "Các phân tích này có thể hỗ trợ khám phá độ nhạy, nhưng chưa thành xác nhận độc lập. Cần báo các nhánh chưa phân giải và giữ nguyên primary thay vì lựa chọn family thuận lợi để kể một kết luận mạnh hơn."
+        "CSEDM lấy Run.Program đầu tiên mỗi learner–question, Score=1 là đúng; source code không phải input.",
+        "Không tạo ρ CSEDM từ các mean của Bảng 2/3."
       ],
-      "why_it_matters": "Người đọc có thể đánh giá quá cao bằng chứng nếu không thấy thứ tự hình thành giả thuyết và phạm vi điều chỉnh.",
-      "current_evidence": "Bản chuẩn công khai secondary/post-hoc scope và không thay các dải primary bằng kết quả phụ.",
-      "missing_evidence": "Chưa có preregistration hoặc một tập xác nhận độc lập cho những câu hỏi phát sinh sau khi xem kết quả.",
-      "proposed_next_step": "Đăng ký trước estimands, families và tiêu chí diễn giải của một đợt xác nhận mới; công bố đủ các nhánh đã định. Không sửa lịch sử của study hiện tại thành một thiết kế đã đăng ký trước.",
+      "why_it_matters": "Chronology và feedback có thể ảnh hưởng lịch sử input; độ phân giải utility làm khó phân định.",
+      "current_evidence": "CSEDM lấy Run.Program đầu tiên mỗi learner–question, Score=1 là đúng; source code không phải input. Không CI GEG hoặc TC nào của bốn neural scorer trên CSEDM loại trừ 0.",
+      "missing_evidence": "Còn 20 timestamp inversions, score-publication timing chưa rõ; không có N hợp lệ.",
+      "proposed_next_step": "Làm rõ chronology/feedback, kiểm state/bank, mở rộng đánh giá phù hợp trước khi so miền.",
       "claim_ids": [
-        "KL-15",
-        "KL-16",
-        "KL-21",
-        "KL-29",
-        "KL-43"
+        "KL-06",
+        "KL-24",
+        "KL-26",
+        "KL-36"
       ],
-      "formula_ids": [
-        "CT-09",
-        "CT-11"
-      ],
+      "formula_ids": [],
       "term_ids": [],
+      "gap_ids": [
+        "TH-08"
+      ],
       "lesson_ids": [
         "P2-L03"
       ],
-      "gap_ids": [
-        "TH-07"
-      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.3",
-          "claim_id": "KL-15",
+          "source_id": "REV",
+          "claim_id": "KL-06",
+          "locator": "§3.1",
           "paper_pages": [
-            3
+            2
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "§3.3; Bảng 8-10",
-          "claim_id": "KL-16",
+          "source_id": "REV",
+          "claim_id": "KL-24",
+          "locator": "Bảng 3",
           "paper_pages": [
-            3,
-            9,
-            10
+            5
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "§4.1; Bảng 5 và chú thích",
-          "claim_id": "KL-21",
+          "source_id": "REV",
+          "claim_id": "KL-26",
+          "locator": "§4.1; Bảng 3",
           "paper_pages": [
             4,
-            7
+            5
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "Phụ lục C; protocol bổ sung",
-          "claim_id": "KL-29",
+          "source_id": "REV",
+          "claim_id": "KL-36",
+          "locator": "§3.4; chú thích Bảng 5",
           "paper_pages": [
-            9
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§5",
-          "claim_id": "KL-43",
-          "paper_pages": [
+            3,
             6
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     },
     {
       "id": "PB-09",
       "kind": "critical",
-      "category": "Phản biện trọng yếu",
-      "priority": 9,
-      "question": "Lọc matched cohort, hints/retries và lịch sử tổng hợp giới hạn khái quát đến đâu?",
-      "short_answer": "Kết quả áp dụng trực tiếp cho các panel và giả định được khảo sát; chưa đại diện cho mọi learner, domain hoặc hành vi luyện thật.",
+      "category": "Điểm yếu trọng yếu",
+      "question": "Chưa tái lập đầu cuối có phải điểm yếu về kiểm chứng?",
+      "short_answer": "Có. Đợt web này chỉ đối chiếu số trong PDF; paper cũng chưa thiết lập public experiment repo/clean-machine rerun.",
       "answer": [
-        "A2009/A2017/CSEDM dùng các quy tắc sự kiện khác nhau; first-KC scoring, missing-KC filtering và bank vocabulary ảnh hưởng nhóm được giữ. Sau warm-up, các scorer còn phải xử lý lịch sử do simulator sinh.",
-        "CSEDM chỉ có 100 matched learners và 18 target KC, cùng first-run selection. Các khác biệt quan sát không cô lập một causal mathematics–programming effect."
+        "Các kiến trúc có ngân sách cấu hình khác nhau; không thể quy mọi khác biệt chỉ cho kiến trúc.",
+        "Chưa thiết lập repo thí nghiệm công khai hay clean-machine end-to-end rerun. Repo website chỉ đóng gói nội dung."
       ],
-      "why_it_matters": "Selection và distribution shift có thể đổi chất lượng dự đoán cũng như kết quả quyết định khi chuyển sang người học hoặc hệ thống khác.",
-      "current_evidence": "Có protocol công khai theo dataset, matched panels và CSEDM diagnostic với các giới hạn riêng.",
-      "missing_evidence": "Chưa có đánh giá đầy đủ trên các nhóm bị loại, các domain độc lập và outcomes practice thật ngoài những thiết lập này.",
-      "proposed_next_step": "Báo luồng lọc và độ phủ theo nhóm, kiểm sensitivity với event/target definitions, rồi đánh giá ngoài mẫu và trên môi trường practice phù hợp. Không quy domain causality từ ba dataset hiện có.",
+      "why_it_matters": "Không thể kiểm độc lập mọi bước từ raw data tới CI chỉ từ bảng aggregate và hash.",
+      "current_evidence": "Các kiến trúc có ngân sách cấu hình khác nhau; không thể quy mọi khác biệt chỉ cho kiến trúc. BKT được fit trên development với sáu vòng pooled EM, prior count shrinkage 150 và không quên.",
+      "missing_evidence": "Thiếu mapping supplement đúng Revised, artifact/parameter/config và quy trình end-to-end được kiểm.",
+      "proposed_next_step": "Lập manifest phiên bản, lấy đủ artifact được phép và thực hiện clean-machine reproduction có log.",
       "claim_ids": [
-        "KL-02",
-        "KL-03",
-        "KL-04",
-        "KL-37",
-        "KL-42"
+        "KL-08",
+        "KL-09",
+        "KL-40",
+        "KL-45"
       ],
-      "formula_ids": [
-        "CT-01",
-        "CT-10"
-      ],
+      "formula_ids": [],
       "term_ids": [],
+      "gap_ids": [
+        "TH-10"
+      ],
       "lesson_ids": [
         "P2-L03"
       ],
-      "gap_ids": [
-        "TH-11"
-      ],
       "source_refs": [
         {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-02",
+          "source_id": "REV",
+          "claim_id": "KL-08",
+          "locator": "§3.2",
           "paper_pages": [
             2
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-03",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "§3.1",
-          "claim_id": "KL-04",
-          "paper_pages": [
-            2
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Bảng 11; Phụ lục E",
-          "claim_id": "KL-37",
-          "paper_pages": [
-            10
-          ]
-        },
-        {
-          "source_id": "P2B",
-          "locator": "Abstract; §5; Phụ lục C/E",
-          "claim_id": "KL-42",
-          "paper_pages": [
-            1,
-            6,
-            9,
-            10
-          ]
-        }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
-    },
-    {
-      "id": "PB-10",
-      "kind": "critical",
-      "category": "Phản biện trọng yếu",
-      "priority": 10,
-      "question": "Người khác có tái lập toàn pipeline từ gói hiện có và website này không?",
-      "short_answer": "Chưa. Có truy nguồn và đối chiếu artifacts chọn lọc; chưa có end-to-end reproduction độc lập đầy đủ.",
-      "answer": [
-        "Gói công bố theo bản chuẩn có tài liệu, bảng/hình, aggregate CSV và source hashes, đồng thời loại raw learner data, weights và end-to-end experimental implementation. Kho chọn lọc cũng chưa sao lưu toàn bộ train artifacts.",
-        "Các kiểm tra web, metric từ predictions và bảng đối chiếu không tương đương tái chạy cleaning, training, neural forward, rollout và bootstrap. Chú giải K/target KC hoặc receipt QID cho thấy cần giữ traceability chi tiết thay vì nhãn “đã tái lập tất cả”."
-      ],
-      "why_it_matters": "Thiếu pipeline hoàn chỉnh làm hạn chế khả năng kiểm độc lập lựa chọn triển khai, nguồn sai khác và uncertainty.",
-      "current_evidence": "Có registry/hash, aggregate tables, một số code/notes và biên nhận audit theo phạm vi; website liên kết tới các phần này.",
-      "missing_evidence": "Chưa có môi trường tái lập, mọi weights/raw input được cấp quyền và một lượt replay end-to-end độc lập; không thể coi bộ mã website là mã huấn luyện đầy đủ.",
-      "proposed_next_step": "Lập replication manifest theo điều kiện truy cập dữ liệu, lưu code/cấu hình/runtime/seeds và artifacts được phép, rồi chạy kiểm độc lập từng tầng. Repo web cần nói rõ phạm vi, không giả lập các thành phần còn thiếu.",
-      "claim_ids": [
-        "KL-13",
-        "KL-45",
-        "KL-46"
-      ],
-      "formula_ids": [
-        "CT-08",
-        "CT-09"
-      ],
-      "term_ids": [],
-      "lesson_ids": [
-        "P2-L03"
-      ],
-      "gap_ids": [
-        "TH-02",
-        "TH-03",
-        "TH-05"
-      ],
-      "source_refs": [
-        {
-          "source_id": "P2B",
-          "locator": "Eq. (1)",
-          "claim_id": "KL-13",
+          "source_id": "REV",
+          "claim_id": "KL-09",
+          "locator": "§3.2",
           "paper_pages": [
             3
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "Ngoài paper: audit kỹ thuật; liên quan §5 nhưng không phải kết quả mới trong P2b",
+          "source_id": "REV",
+          "claim_id": "KL-40",
+          "locator": "§4.2",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
           "claim_id": "KL-45",
+          "locator": "Availability and reproducibility",
+          "paper_pages": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PB-10",
+      "kind": "critical",
+      "category": "Điểm yếu trọng yếu",
+      "question": "Có model thắng phổ quát hoặc AUC vô ích không?",
+      "short_answer": "Chưa có cả hai kết luận. Kết quả chỉ ủng hộ đo prediction và sequencing riêng trong các setting đã khảo sát.",
+      "answer": [
+        "AKT có mean test AUC cao nhất trên cả ba bộ dữ liệu trong Bảng 2.",
+        "Không diễn đạt thành AUC vô ích hoặc mô hình kém chính xác giúp học tốt hơn."
+      ],
+      "why_it_matters": "Chọn một model chung cho mọi policy/world/dataset vượt dữ liệu và contrast đang có.",
+      "current_evidence": "AKT có mean test AUC cao nhất trên cả ba bộ dữ liệu trong Bảng 2. Trên ASSIST2009, AKT và SAKT cao hơn DKT/simpleKT theo bốn CI contrast loại trừ 0.",
+      "missing_evidence": "Chỉ bốn kiến trúc, các contrast/CI phụ thuộc setting; chưa có outcome thật.",
+      "proposed_next_step": "Báo theo policy/world/endpoint, mở rộng evaluation và tránh gộp thứ hạng mean thành tuyên bố phổ quát.",
+      "claim_ids": [
+        "KL-18",
+        "KL-31",
+        "KL-32",
+        "KL-34",
+        "KL-47"
+      ],
+      "formula_ids": [
+        "CT-10",
+        "CT-11"
+      ],
+      "term_ids": [],
+      "gap_ids": [
+        "TH-05"
+      ],
+      "lesson_ids": [
+        "P2-L03"
+      ],
+      "source_refs": [
+        {
+          "source_id": "REV",
+          "claim_id": "KL-18",
+          "locator": "Bảng 2; §4.1",
+          "paper_pages": [
+            4
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-31",
+          "locator": "Bảng 4; §4.1",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-32",
+          "locator": "Bảng 4",
+          "paper_pages": [
+            5
+          ]
+        },
+        {
+          "source_id": "REV",
+          "claim_id": "KL-34",
+          "locator": "Bảng 5",
           "paper_pages": [
             6
           ]
         },
         {
-          "source_id": "P2B",
-          "locator": "Availability and ethics; ghi chú lưu trữ nội bộ",
-          "claim_id": "KL-46",
+          "source_id": "REV",
+          "claim_id": "KL-47",
+          "locator": "Abstract; §5; §6",
           "paper_pages": [
-            6
+            1,
+            6,
+            7
           ]
         }
-      ],
-      "answer_scope": "Gợi ý giải thích theo bản chuẩn và nguồn đã kiểm; không phải bằng chứng thực nghiệm mới."
+      ]
     }
   ]
 }

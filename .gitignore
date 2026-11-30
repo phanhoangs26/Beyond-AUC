@@ -11,3 +11,6 @@ scripts/github-repository.mjs
 
 .vercel
 .env*
+content/revised/*-base.json
+__pycache__/
+*.pyc

@@ -1,20 +1,16 @@
 # Beyond AUC
 
-Thư viện học nghiên cứu bằng tiếng Việt, bám **ICIIT2027_BeyondAUC.pdf** và bộ bằng chứng ASSIST2009/ASSIST2017/CSEDM đã tổng hợp.
+Thư viện nghiên cứu tiếng Việt. **Beyond_AUC_Revised.pdf (8 trang)** là nguồn nghiên cứu chính duy nhất của phiên bản hiện hành.
 
-## Nội dung
+- 3 bài học, 24 phần, 21 ví dụ tính/đọc kết quả.
+- 74 thuật ngữ, 11 hồ sơ công thức, 24 biểu thức và 18 ví dụ trong hồ sơ.
+- 47 kết luận gắn nguồn, 12 mục giới hạn và 5 bảng được chép từ PDF.
+- 60 câu hỏi nền tảng và 10 câu phản biện riêng.
+- 15 phiếu theo danh mục tham khảo; chưa nhận đã thẩm định toàn văn 15 nguồn trong đợt Revised.
 
-- 3 bài mẫu, 26 phần và 19 ví dụ trong bài.
-- 74 thuật ngữ, 11 hồ sơ công thức, 46 biểu thức và 24 ví dụ của hồ sơ.
-- 47 kết luận có truy nguồn, 73 bảng trích bằng chứng và 12 mục giới hạn.
-- **60 câu hỏi–trả lời nền tảng và 10 câu phản biện riêng**, mỗi câu có liên kết tới bài học, CT/KL/TH và vị trí trong bản chuẩn.
-- 14 phiếu lý thuyết, 68 bản ghi nguồn và đề cương 14 bài chuyên sâu (ghi rõ trạng thái đề cương).
+Website: [beyond-auc.vercel.app](https://beyond-auc.vercel.app). Mở `#research` để xem nguồn chính, `#evidence/tables` để đọc năm bảng, `#qa/critical` để luyện phản biện.
 
-Trang hỏi đáp: `#qa`; phản biện: `#qa/critical`; ví dụ liên kết riêng: `#question/PB-01`.
-
-## Chạy trên máy
-
-Mở `dist/index.html` hoặc nhấp đúp `MO_WEB.cmd`. Nội dung tĩnh chạy ngoại tuyến; các bài báo bên ngoài cần Internet. Tiến độ đọc lưu tại trình duyệt, không đồng bộ giữa thiết bị.
+## Chạy và build
 
 ```sh
 npm ci --ignore-scripts
@@ -22,25 +18,25 @@ npm run build
 npm run dev
 ```
 
-## Build độc lập và triển khai
+Hoặc mở `dist/index.html` trực tiếp; nội dung chạy ngoại tuyến, nguồn bên ngoài cần Internet. Tiến độ lưu ở trình duyệt và tách theo hash bản PDF. Mã trong `src`, nội dung trong `content/research-snapshot.json` và `content/questions_vi.json`; `dist` là bản xuất bản.
 
-Repo chứa mã giao diện, snapshot nội dung, ảnh công thức và tài liệu cần cho web. Clone mới hoặc Vercel có thể build bằng `node scripts/build-static.mjs`, không cần thư mục nghiên cứu `phase2` ngoài repo. `vercel.json` chọn output `dist`. Hash routing phục vụ các liên kết bài/câu hỏi ngay trên website tĩnh.
+Build dùng snapshot Revised trong repo, không đọc kho `phase2` cũ hoặc cần file PDF ở ngoài repo. Vercel dùng `node scripts/build-static.mjs` và output `dist`. GitHub Actions kiểm build, tests và nội dung.
 
-Khi chạy cạnh kho nghiên cứu gốc, `npm run build` có thể tái đóng gói từ nguồn sau khi kiểm các hash đã khóa. `content/research-snapshot.json` giữ nội dung nền; `content/questions_vi.json` là bản biên tập 70 câu. Sửa giao diện trong `src`, không sửa trực tiếp file sinh tự động trong `dist`.
-
-## Kiểm tra
+## Kiểm chứng
 
 ```sh
 npm test
 npm run check
 ```
 
-GitHub Actions kiểm build độc lập, ví dụ tính, tìm kiếm/lọc và liên kết/hashes nội dung. Kiểm tra trình duyệt được lưu cục bộ ở `qa/`; các tệp QA và credentials không được đưa lên repo. Khi không có kho nguồn gốc, checker chỉ xác minh snapshot và assets trong repo, không nhận vừa audit lại các tệp nghiên cứu ngoài repo.
+Checker xác minh hash PDF/CSV/ảnh, toàn bộ số trong CSV khớp snapshot, mã nguồn/liên kết/citation, phạm vi 60+10 câu và các ràng buộc kết quả như 8/12 GEG CI dương. Browser QA dùng Playwright (`scripts/browser-revised-qa.mjs` và `scripts/browser-faq-qa.mjs`, truyền đường dẫn thư mục Node modules có Playwright).
 
-## Phạm vi bằng chứng
+**Mức bằng chứng:** số được chép và đối chiếu ảnh trang của Revised. Chưa tính lại metric, train, rollout hoặc bootstrap tương ứng bản này. Repo website không là repo tái lập thí nghiệm đầy đủ; không chứa learner logs, submissions, weights hay credentials.
 
-Kết quả là mô phỏng có điều kiện theo world, policy, endpoint và family. Chưa thiết lập learning benefit trên học viên thật, equivalence giữa kiến trúc hoặc GEG tối ưu dài hạn. Câu phản biện phân biệt bằng chứng hiện có, phần còn thiếu và đề xuất chưa thực hiện.
+Phạm vi nghiên cứu là BKT world không quên; không có kết quả IRT, QID ablation hoặc stopping trong bản hiện hành. Không kế thừa audit/bảng/p-value của bản cũ. Tài liệu cũ có trong lịch sử Git, đã rút khỏi `dist/documents` để tránh đọc nhầm.
 
-Repo này chứa **mã website**, không phải toàn bộ pipeline huấn luyện/tái lập study. Không chứa archive train, raw learner data, weights hoặc secrets. Các tệp PDF giữ snapshot biên soạn; TH-01 trên web dùng cập nhật nguồn mới nhất.
+## Biên tập lại từ PDF
 
-Tài liệu cấu hình triển khai: [Vercel static configuration](https://vercel.com/docs/project-configuration/vercel-json).
+Các script `author-revised*.py` giữ nội dung tiếng Việt có cấu trúc. Thứ tự: `extract-revised-tables.py` → `author-revised-learning.py` → `author-revised-lessons.py` → `author-revised-questions.py` → `prepare-revised-assets.py` → build → `seal-assets.mjs` → check/browser QA. Python cần pypdf, pypdfium2, matplotlib và Pillow. Đây là quy trình biên tập, không phải pipeline thí nghiệm.
+
+Hướng dẫn đối chiếu project gốc: [OVERLEAF_REVISED_ALIGNMENT.md](docs/OVERLEAF_REVISED_ALIGNMENT.md).

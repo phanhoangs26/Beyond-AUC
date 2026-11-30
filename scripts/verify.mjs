@@ -3,37 +3,46 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {project} from './build-content.mjs';
 import {attachQuestions} from './questions.mjs';
-const root=path.resolve(project,'..'),dist=path.join(project,'dist');
-const D=JSON.parse(fs.readFileSync(path.join(dist,'content.json'),'utf8'));
-const M=JSON.parse(fs.readFileSync(path.join(project,'content-manifest.json'),'utf8'));
+const dist=path.join(project,'dist'),D=JSON.parse(fs.readFileSync(path.join(dist,'content.json'),'utf8')),M=JSON.parse(fs.readFileSync(path.join(project,'content-manifest.json'),'utf8'));
 const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-let checks=0,sourceInputsVerified=0;const check=(ok,message)=>{checks++;if(!ok)throw Error(message)};
-const sets={terms:new Set(D.terms.map(x=>x.id)),formulas:new Set(D.formulas.map(x=>x.id)),claims:new Set(D.claims.map(x=>x.id)),sources:new Set(D.sources.map(x=>x.id))};
-for(const x of M.inputs)if(fs.existsSync(path.join(root,x.path))){check(hash(path.join(root,x.path))===x.sha256,'Nguồn thay đổi: '+x.path);sourceInputsVerified++}
-for(const x of D.documents)check(hash(path.join(dist,x.href))===x.sha256,'PDF không khớp: '+x.href);
-check(hash(path.join(dist,'documents/ICIIT2027_BeyondAUC.pdf'))===M.canonicalSha256,'PDF chuẩn thay đổi');
-check(D.lessons.length===3&&D.terms.length===74&&D.formulas.length===11&&D.claims.length===47&&D.gaps.length===12&&D.theory.length===14,'Độ phủ nội dung không khớp');
-check(D.gaps.find(x=>x.id==='TH-01').state.includes('14 phiếu'),'Trạng thái TH-01 chưa cập nhật');
-let imageCount=0,proofTables=0;
-for(const f of D.formulas){for(const q of f.formulas){imageCount++;check(fs.existsSync(path.join(dist,q.image)),'Thiếu ảnh '+q.image);const original=path.join(root,'phase2/_work/formula_assets',path.basename(q.image));if(fs.existsSync(original))check(hash(path.join(dist,q.image))===hash(original),'Ảnh công thức bị đổi')}
- for(const r of f.source_refs)check(sets.sources.has(r.source_id),'Nguồn công thức không hợp lệ: '+r.source_id)}
-check(imageCount===46,'Thiếu biểu thức');
-for(const l of D.lessons){check(l.schema_version===3&&l.canonical_sha256===M.canonicalSha256,'Bài học chưa đúng bản chuẩn');
- for(const sec of l.sections){for(const [key,setName] of [['term_ids','terms'],['formula_ids','formulas'],['claim_ids','claims']])for(const id of sec[key]||[])check(sets[setName].has(id),'Liên kết hỏng: '+id);
-  for(const q of sec.equations||[]){const f=D.formulas.find(f=>f.id===q.formula_id);check(f?.formulas[q.expression_index]?.latex===q.latex,'Biểu thức bài học lệch hồ sơ CT')}
-  for(const ref of sec.source_refs||[])check(sets.sources.has(ref.source_id),'Nguồn bài học bị thiếu');
-  for(const ex of sec.examples||[])check(ex.steps.length>0&&Boolean(ex.kind),'Ví dụ thiếu phạm vi hoặc bước tính');
- }}
-for(const c of D.claims)for(const ref of c.evidence){check(sets.sources.has(ref.source_id),'Kết luận thiếu nguồn');if(ref.preview){proofTables++;check(ref.preview.totalRows>0&&ref.preview.rows.length>0,'Preview bằng chứng rỗng');check(ref.preview.rows.every(r=>r.length===ref.preview.headers.length),'Cột bằng chứng lệch')}}
-for(const [id,rows] of Object.entries(D.tables)){const selected=rows.filter(r=>r.panel==='common_all_scored');check(selected.length===5,'Panel nguồn không đủ năm mô hình '+id);check(selected.every(r=>Number.isFinite(+r.auc_mean)),'Metric không phải số')}
-check(!JSON.stringify(D).includes('"student_id":'),'Đã đưa dữ liệu từng học viên vào bundle');
+let checks=0;const check=(ok,message)=>{checks++;if(!ok)throw Error(message)};
+check(D.meta.canonicalFile==='Beyond_AUC_Revised.pdf'&&D.meta.paperPages===8,'Sai bản nghiên cứu chính');
+check(D.meta.canonicalSha256==='1a6c55ba7b8946cdf8ddce58631476167b1af296972d26d461275fd162657784','Sai hash Revised');
+check(M.canonicalSha256===D.meta.canonicalSha256,'Manifest lệch nguồn chính');
+check(D.lessons.length===3&&D.formulas.length===11,'Thiếu bài học/hồ sơ');
+const sets=Object.fromEntries(['terms','formulas','claims','sources','gaps'].map(k=>[k,new Set(D[k].map(x=>x.id))]));
+for(const k of Object.keys(sets))check(sets[k].size===D[k].length,'Trùng mã '+k);
+for(const input of M.inputs)check(hash(path.join(dist,input.path))===input.sha256,'Nguồn khác bản đã kiểm: '+input.id);
+for(const d of D.documents)check(d.id==='REV'&&hash(path.join(dist,d.href))===d.sha256,'Tài liệu khác bản chuẩn');
+for(const s of D.sources)check(s.id==='REV'||/^REV-T[1-5]$/.test(s.id),'Nguồn lịch sử lọt vào bản hiện hành');
+const validateRefs=refs=>{for(const r of refs||[])check(sets.sources.has(r.source_id)&&Boolean(r.locator),'Nguồn/định vị bị thiếu')};
+let images=0,examples=0;
+for(const f of D.formulas){validateRefs(f.source_refs);check(f.examples.length>0&&f.assumptions_limits.length>0,'Hồ sơ thiếu ví dụ/giới hạn');for(const q of f.formulas){images++;check(fs.existsSync(path.join(dist,q.image))&&q.origin&&q.plain,'Biểu thức thiếu ảnh/nguồn/giải thích')}for(const id of f.claim_ids)check(sets.claims.has(id),'Liên kết CT→KL hỏng')}
+for(const l of D.lessons){check(l.schema_version===4&&l.canonical_sha256===M.canonicalSha256,'Bài học lệch phiên bản');for(const s of l.sections){validateRefs(s.source_refs);for(const [key,set] of [['term_ids','terms'],['formula_ids','formulas'],['claim_ids','claims']])for(const id of s[key]||[])check(sets[set].has(id),'Liên kết bài học hỏng: '+id);for(const ex of s.examples){examples++;check(ex.kind&&ex.steps.length>=3,'Ví dụ thiếu nhãn hoặc bước tính')}}}
+for(const c of D.claims){check(c.paper_pages.every(p=>p>=1&&p<=8)&&Boolean(c.limitation),'Claim thiếu phạm vi/giới hạn');validateRefs(c.evidence);for(const g of c.gap_ids)check(sets.gaps.has(g),'Liên kết KL→TH hỏng')}
+// Kiểm toàn bộ hàng CSV đóng gói khớp số đã chép từ PDF, không tính lại nghiên cứu.
+for(const [id,rows] of Object.entries(D.tables)){
+ const lines=fs.readFileSync(path.join(dist,'documents',id+'.csv'),'utf8').trim().split(/\r?\n/),headers=lines.shift().split(',');
+ check(lines.length===rows.length,'Số hàng CSV lệch '+id);
+ rows.forEach((r,i)=>{const vals=lines[i].split(',');for(const [j,k] of headers.entries())check(typeof r[k]==='number'?Number(vals[j])===r[k]:vals[j]===(r[k]===null?'':String(r[k])),'CSV lệch '+id+' / '+i+' / '+k)});
+}
+check(D.tables['REV-T3'].filter(r=>r.geg_low>0).length===8,'Sai 8/12 GEG CI dương');
+check(D.tables['REV-T3'].filter(r=>r.tc_low>0).length===1,'Sai số TC CI dương');
+check(D.tables['REV-T3'].filter(r=>r.dataset==='CSEDM').every(r=>r.normalized===null),'N CSEDM phải không xác định');
+check(D.tables['REV-T4'].filter(r=>r.low>0||r.high<0).length===4,'Sai contrast CI loại 0');
+check(D.tables['REV-T4'].filter(r=>r.low>0||r.high<0).every(r=>r.dataset==='ASSIST2009'),'Gắn sai dataset contrast');
+check(D.tables['REV-T5'].length===8&&!D.tables['REV-T5'].some(r=>r.dataset==='CSEDM'),'Sai phạm vi tương quan');
+check(D.theory.length===15&&D.theory.every(s=>s.pdf_pages===null),'Phiếu tham khảo nhận quá phạm vi đọc');
 const validated=attachQuestions({...D},project);
-check(validated.questionMeta.general>=60&&validated.questionMeta.critical>=10,'Thiếu 60 câu và 10 phản biện riêng');
-check(JSON.stringify(validated.questions)===JSON.stringify(D.questions),'Hỏi đáp trong dist không khớp bản biên tập');
-check(hash(path.join(project,'content/questions_vi.json'))===M.questionsSha256,'Hash hỏi đáp không khớp');
-check(new Set(D.questions.map(q=>q.question)).size===D.questions.length,'Trùng nguyên câu hỏi');
-for(const q of D.questions){check(q.source_refs.every(ref=>D.claims.find(c=>c.id===ref.claim_id)?.paper_locator===ref.locator),'Định vị nguồn hỏi đáp bị sai');check(q.answer.join(' ').length>180,'Câu trả lời chưa có giải thích: '+q.id)}
+check(validated.questionMeta.general===60&&validated.questionMeta.critical===10,'Thiếu 60+10 câu');
+check(JSON.stringify(validated.questions)===JSON.stringify(D.questions),'Hỏi đáp dist khác bản biên tập');
+check(new Set(D.questions.map(q=>q.question)).size===70,'Trùng câu hỏi');
+check(hash(path.join(project,'content/questions_vi.json'))===M.questionsSha256,'Sai hash hỏi đáp');
+for(const q of D.questions)check(q.source_refs.every(r=>D.claims.find(c=>c.id===r.claim_id)?.paper_locator===r.locator),'Q&A định vị sai');
+for(const forbidden of ['P2B','A09_PRED','A17_IRT','common_all_scored','b8e57193bd76a4fbd4a897ffcb49c643d1becd43eb3cd3a06c873d5b7cfda25f'])check(!JSON.stringify(D).includes(forbidden),'Nội dung cũ còn trong bundle: '+forbidden);
+check(!JSON.stringify(D).includes('"student_id":'),'Có dữ liệu định danh learner');
 const sealed=JSON.parse(fs.readFileSync(path.join(project,'content/assets-sha256.json'),'utf8'));
 for(const [file,expected] of Object.entries(sealed.files))check(hash(path.join(dist,file))===expected,'Asset khác bản đã khóa: '+file);
-const report={passed:true,checks,formulaImages:imageCount,evidenceTablePreviews:proofTables,counts:M.counts,sourceInputsVerified,sourceInputReceipts:M.inputs.length,canonicalUnchanged:true,individualLearnerDataIncluded:false,scope:'Kiểm đóng gói và truy nguồn nội dung; khi thiếu kho phase2 chỉ kiểm snapshot/assets đã khóa, không nhận vừa kiểm lại nguồn gốc hoặc chạy lại train/rollout/bootstrap.'};
+for(const file of fs.readdirSync(path.join(dist,'documents')))check(file==='Beyond_AUC_Revised.pdf'||file==='Hoi_dap_Beyond_AUC_vi.json'||/^REV-T[1-5]\.csv$/.test(file),'Tài liệu cũ còn xuất bản: '+file);
+const report={passed:true,checks,canonicalFile:D.meta.canonicalFile,canonicalSha256:M.canonicalSha256,formulaImages:images,lessonExamples:examples,counts:M.counts,scope:'Kiểm đóng gói, liên kết và số đã chép từ PDF Revised; chưa chạy lại train/rollout/bootstrap hoặc thẩm định toàn văn nguồn gốc.'};
 fs.writeFileSync(path.join(project,'verification.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

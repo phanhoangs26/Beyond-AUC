@@ -17,3 +17,7 @@ dialog{border:1px solid #d6e1e7;border-radius:12px;box-shadow:0 24px 100px #102c
 /* Menu chỉ hiện trên màn hình nhỏ. */
 .topbar .menu-toggle{display:none}
 @media(max-width:760px){.topbar .menu-toggle{display:inline-grid}}
+/* Figure extracted from the canonical paper. */
+.research-figure{margin:2rem 0;padding:1rem;border:1px solid #dce5eb;border-radius:16px;background:#fff}
+.research-figure img{display:block;width:100%;height:auto}
+.research-figure figcaption{margin-top:1rem;color:#526878;font-size:.85rem;line-height:1.6}
