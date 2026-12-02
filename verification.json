@@ -1,8 +1,18 @@
 {
   "passed": true,
-  "checks": 1230,
+  "checks": 1280,
   "canonicalFile": "Beyond_AUC_Revised.pdf",
   "canonicalSha256": "1a6c55ba7b8946cdf8ddce58631476167b1af296972d26d461275fd162657784",
+  "questionSource": {
+    "id": "ALGOVENTURE-HTML",
+    "filename": "AlgoVenture_On_Bao_Ve.html",
+    "title": "AlgoVenture · Phòng ôn bảo vệ",
+    "sha256": "a74ceb40cfa5b3dd6955a9bfb6a86ed8f9b1becc090144676ed713b8df1bc215",
+    "imported_on": "2026-12-02",
+    "question_count": 119,
+    "slide_count": 45,
+    "scope": "Bộ câu hỏi chuẩn do người dùng cung cấp; các đáp án dẫn slide/Report theo nguồn này, không tự nhận là số liệu của PDF Revised."
+  },
   "formulaImages": 24,
   "lessonExamples": 21,
   "counts": {
@@ -17,9 +27,10 @@
     "gaps": 12,
     "sources": 6,
     "references": 15,
-    "questions": 70,
-    "generalQuestions": 60,
-    "criticalQuestions": 10
+    "questions": 119,
+    "slideQuestions": 89,
+    "generalQuestions": 12,
+    "criticalQuestions": 18
   },
-  "scope": "Kiểm đóng gói, liên kết và số đã chép từ PDF Revised; chưa chạy lại train/rollout/bootstrap hoặc thẩm định toàn văn nguồn gốc."
+  "scope": "Kiểm đóng gói phần nghiên cứu theo PDF Revised và đối chiếu đủ câu hỏi/đáp án Việt–Anh/bối cảnh với bộ HTML chuẩn; chưa chạy lại thí nghiệm hoặc xác minh mọi kết luận trong Report/slide."
 }

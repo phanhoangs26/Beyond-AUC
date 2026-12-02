@@ -1,0 +1,2443 @@
+{
+  "source": {
+    "id": "ALGOVENTURE-HTML",
+    "filename": "AlgoVenture_On_Bao_Ve.html",
+    "title": "AlgoVenture · Phòng ôn bảo vệ",
+    "sha256": "a74ceb40cfa5b3dd6955a9bfb6a86ed8f9b1becc090144676ed713b8df1bc215",
+    "imported_on": "2026-12-02",
+    "question_count": 119,
+    "slide_count": 45,
+    "scope": "Bộ câu hỏi chuẩn do người dùng cung cấp; các đáp án dẫn slide/Report theo nguồn này, không tự nhận là số liệu của PDF Revised."
+  },
+  "questions": [
+    {
+      "slide": 1,
+      "vi": [
+        "Nếu tôi chỉ biết AlgoVenture là một trò chơi, anh sẽ giới thiệu phần nghiên cứu trong một câu thế nào?",
+        "Nhóm tôi dùng mô phỏng để xem liệu dự đoán câu trả lời của người học chính xác hơn có giúp chọn được bài tiếp theo mà họ học được nhiều hơn hay không."
+      ],
+      "en": [
+        "If I know AlgoVenture only as a game, how would you introduce the research in one sentence?",
+        "We used simulation to ask whether getting better at predicting a learner’s answers also helps us choose a next exercise they will learn more from."
+      ],
+      "source": "R1 §§1–3",
+      "id": 0
+    },
+    {
+      "slide": 2,
+      "vi": [
+        "Trong một màn học thuật toán, người học thực sự làm gì?",
+        "Trong màn Bubble Sort, người học nhìn hai phần tử rồi quyết định có đổi chỗ chúng hay không. Nếu chỉ nhìn mảng đã sắp xếp ở cuối màn, tôi không biết họ có hiểu bước đó không."
+      ],
+      "en": [
+        "What does a learner actually do in an algorithm level?",
+        "In the Bubble Sort level, the learner looks at two items and decides whether to swap them. The final sorted array alone would not tell me whether they understood that step."
+      ],
+      "source": "R1 §2",
+      "id": 1
+    },
+    {
+      "slide": 2,
+      "vi": [
+        "AUC cao hơn trong mô hình theo dõi kiến thức có dẫn đến việc chọn bài tiếp theo tốt hơn khi luyện tập trong mô phỏng không?",
+        "Không phải lúc nào cũng vậy. AKT có AUC cao nhất trên cả hai bộ dữ liệu toán. Nhưng khi cả bốn mô hình nơ-ron cùng dùng GEG để chọn bài trong mô phỏng BKT, SAKT cho mức tăng trung bình lớn nhất."
+      ],
+      "en": [
+        "Does a higher AUC in Knowledge Tracing lead to better next-exercise selection in simulated practice?",
+        "Not reliably. AKT had the best AUC on both maths datasets. But when all four neural models used GEG to choose exercises in the BKT simulation, SAKT gave the largest average gain."
+      ],
+      "source": "R5 §§3.1–3.2",
+      "original": true,
+      "id": 2,
+      "context": {
+        "vi": "Nhóm đo hai việc riêng: dự đoán lượt trả lời trong nhật ký và chọn bài cho người học trong mô phỏng.",
+        "en": "The study evaluates two tasks separately: predicting logged responses and choosing exercises for simulated learners."
+      }
+    },
+    {
+      "slide": 3,
+      "vi": [
+        "Vì sao anh cần mô phỏng cách chọn bài khi nhật ký đã ghi lại nhiều lượt làm?",
+        "Nhật ký cho tôi biết điều gì đã xảy ra với bài người học được giao. Nó không cho biết chuyện gì sẽ xảy ra nếu giao một bài khác. Trong mô phỏng, tôi có thể thử cả hai lựa chọn từ cùng một điểm xuất phát."
+      ],
+      "en": [
+        "Why simulate exercise choices when the logs already contain many attempts?",
+        "The log tells me what happened with the exercise the learner received. It cannot tell me what would have happened with a different one. In the simulation I can try both choices from the same starting point."
+      ],
+      "source": "R1 §3",
+      "id": 3,
+      "context": {
+        "vi": "Trong nhật ký, mỗi lượt chỉ ghi lại bài mà người học thực sự được giao.",
+        "en": "At each turn, the log records only the exercise the learner actually received."
+      }
+    },
+    {
+      "slide": 3,
+      "vi": [
+        "Nếu mô hình xếp đúng thứ tự các bài dễ và khó, anh còn cần biết gì trước khi giao một bài?",
+        "Tôi còn cần biết bài đó sẽ giúp người học tiến bộ bao nhiêu ở kỹ năng đang luyện. Một bài họ có khả năng làm đúng cao có thể chỉ kiểm tra điều họ đã biết."
+      ],
+      "en": [
+        "If a model ranks easy and hard exercises correctly, what else do you need before assigning one?",
+        "I still need to know how much the exercise will help the learner improve the skill they are practising. An exercise they are likely to get right may only test something they already know."
+      ],
+      "source": "R1 §3 · R5 §4.2",
+      "id": 4,
+      "context": {
+        "vi": "Trong nhật ký, mỗi lượt chỉ ghi lại bài mà người học thực sự được giao.",
+        "en": "At each turn, the log records only the exercise the learner actually received."
+      }
+    },
+    {
+      "slide": 4,
+      "vi": [
+        "DKT, SAKT, AKT và simpleKT dự đoán các câu trả lời đã ghi nhận và xếp hạng các lượt trả lời của từng người học tốt đến đâu?",
+        "AKT có AUC tổng thể cao nhất trên cả ba bộ dữ liệu, nghĩa là nó xếp lượt đúng cao hơn lượt sai tốt nhất. Trên bộ lập trình CodeWorkout, AKT cũng đứng đầu khi chỉ so các lượt trả lời của cùng một người."
+      ],
+      "en": [
+        "How well do DKT, SAKT, AKT, and simpleKT predict recorded answers and rank them within each learner?",
+        "AKT had the best overall AUC on all three datasets, meaning it did best at ranking correct responses above incorrect ones. On the CodeWorkout programming data, AKT also led when we compared responses within the same learner."
+      ],
+      "source": "R5 §3.1",
+      "original": true,
+      "id": 5,
+      "context": {
+        "vi": "Trên slide, AUC tổng thể xét các lượt trả lời trong cả nhóm. Rank là chỉ số riêng để xét thứ tự các lượt trả lời của cùng một người.",
+        "en": "The slide reports overall AUC across the group and a separate Rank measure for ordering responses from the same learner."
+      }
+    },
+    {
+      "slide": 4,
+      "vi": [
+        "Nếu dùng cùng quy tắc chọn bài, người học mô phỏng có tiến bộ nhiều hơn khi dùng mô hình có AUC cao hơn không?",
+        "Không phải lúc nào cũng vậy. Khi giữ nguyên quy tắc GEG trong mô phỏng BKT trên hai bộ toán, chỉ một trong 12 phép so sánh giữa các mô hình cho thấy mức tiến bộ của người học khác nhau rõ ràng."
+      ],
+      "en": [
+        "If we use the same rule to choose exercises, do simulated learners make more progress with a model that has a higher AUC?",
+        "Not reliably. With GEG held fixed in BKT on the two maths datasets, only one of twelve model comparisons showed a clear difference in learner progress."
+      ],
+      "source": "R5 §§3.2–3.3",
+      "original": true,
+      "id": 6,
+      "context": {
+        "vi": "Nhóm đo hai việc riêng: dự đoán lượt trả lời trong nhật ký và chọn bài cho người học trong mô phỏng.",
+        "en": "The study evaluates two tasks separately: predicting logged responses and choosing exercises for simulated learners."
+      }
+    },
+    {
+      "slide": 4,
+      "vi": [
+        "Kết quả thay đổi thế nào khi anh đổi các giả định của mô phỏng, bỏ mã câu hỏi hoặc dừng luyện ở mức nắm vững ước tính 95%?",
+        "Thay đổi cách mô phỏng việc học và quên có thể làm thay đổi quy tắc nào hiệu quả hơn. Bỏ mã câu hỏi làm AUC giảm ở cả sáu phép thử. Dừng ở 95% giúp bớt bài, nhưng đôi khi mức nắm vững kỹ năng đang luyện lại thấp hơn."
+      ],
+      "en": [
+        "How do results change when we vary simulator assumptions, remove question IDs, or stop practice at 95% estimated mastery?",
+        "Changing how learners learn and forget can change which rule works better. Removing question IDs lowered AUC in all six tests. Stopping at 95% saved practice, sometimes at the cost of mastery of the practised skill."
+      ],
+      "source": "R5 §§3.4–3.6",
+      "original": true,
+      "id": 7,
+      "context": {
+        "vi": "Thí nghiệm thứ ba thay đổi các thiết lập của phép đánh giá ban đầu để kiểm tra kết luận nào còn giữ được.",
+        "en": "The third experiment varies the original evaluation settings to check which conclusions hold up."
+      }
+    },
+    {
+      "slide": 5,
+      "vi": [
+        "Nếu các nghiên cứu trước đã đặt nghi vấn về mối liên hệ giữa dự đoán và chọn bài, anh bổ sung bằng chứng gì?",
+        "Nhóm tôi thử bốn mô hình với cùng quy tắc chọn bài và cùng lịch sử ban đầu. Lặp lại phép so sánh trong hai môi trường mô phỏng cho thấy kết luận nào phụ thuộc vào cách mô tả người học."
+      ],
+      "en": [
+        "If earlier work already questioned the link between prediction and selection, what evidence do you add?",
+        "We tested four models with the same selection rule and starting histories. Repeating the comparison in two simulators showed which conclusions depended on how we modelled the learner."
+      ],
+      "source": "R3 §§3.2.2, 4",
+      "id": 8,
+      "context": {
+        "vi": "Trong nhật ký, mỗi lượt chỉ ghi lại bài mà người học thực sự được giao.",
+        "en": "At each turn, the log records only the exercise the learner actually received."
+      }
+    },
+    {
+      "slide": 5,
+      "vi": [
+        "Nghiên cứu Code-DKT có chứng minh việc phân tích mã nguồn đã giúp AlgoVenture gợi ý bài tốt hơn không?",
+        "Không. Code-DKT dùng mã Java người học đã nộp để dự đoán câu trả lời. Trong thí nghiệm chọn bài của nhóm tôi, mã câu hỏi chỉ dùng để nhận diện bài tập. Chúng tôi không phân tích mã chương trình của người học."
+      ],
+      "en": [
+        "Does Code-DKT establish that analysing source code improved AlgoVenture recommendations?",
+        "No. Code-DKT used learners’ submitted Java code to predict responses. In our exercise-selection experiment, a question ID just identifies an exercise. We did not analyse anyone’s program code."
+      ],
+      "source": "R3 §§3.2.1, 4 · R1 §5",
+      "id": 9,
+      "context": {
+        "vi": "Đề cương đề cập đến đặc trưng trích từ chương trình người học viết. Mã câu hỏi là mã nhận diện bài tập.",
+        "en": "The proposal mentions features extracted from learners’ programs. A question ID identifies an exercise."
+      }
+    },
+    {
+      "slide": 6,
+      "vi": [
+        "Nếu mô hình dự đoán khả năng trả lời đúng là 70% cho một nhóm lượt làm, anh kiểm tra dự đoán đó thế nào?",
+        "Tôi lấy các lượt mà mô hình dự đoán gần 70% rồi xem thực tế có bao nhiêu phần trăm trả lời đúng. Nếu tỷ lệ ấy cũng gần 70%, dự đoán khá sát đối với nhóm lượt làm này."
+      ],
+      "en": [
+        "How would you check a model’s 70% success prediction for a group of responses?",
+        "I take the attempts the model puts near 70% and check what fraction actually turned out correct. If that fraction is also near 70%, the estimate fits that group of attempts well."
+      ],
+      "source": "R4 §5 · R5 §3.1",
+      "id": 10,
+      "context": {
+        "vi": "Phần này xét độ hiệu chỉnh: một xác suất dự đoán có sát tỷ lệ trả lời đúng quan sát được hay không.",
+        "en": "This section examines calibration: how closely a predicted probability matches the observed success rate."
+      }
+    },
+    {
+      "slide": 6,
+      "vi": [
+        "Nếu một quy tắc giúp giảm số bài phải làm, tôi cần xem thêm những kết quả nào?",
+        "Tôi sẽ xem lúc dừng, người học mô phỏng nắm kỹ năng đang luyện đến đâu và kết quả chung thay đổi thế nào. Nếu chỉ đếm số bài bớt được, tôi sẽ bỏ qua cái giá của việc dừng sớm."
+      ],
+      "en": [
+        "If a rule reduces the number of exercises, which other outcomes should I see?",
+        "I would check how well the simulated learner knows the practised skill when they stop, and what happens to the overall outcome. Counting the exercises saved alone would miss the cost of stopping early."
+      ],
+      "source": "R4 §5 · R5 §3.6",
+      "id": 11,
+      "context": {
+        "vi": "Ở bài luyện một kỹ năng, nhóm so hai cách trên cùng chuỗi luyện tập: làm đủ số lượt hoặc dừng khi ước tính đã đạt ngưỡng.",
+        "en": "In a single-skill lesson, the study compares using the full practice sequence with stopping once estimated mastery reaches the threshold."
+      }
+    },
+    {
+      "slide": 7,
+      "vi": [
+        "Dự đoán câu trả lời tốt hơn có dẫn đến việc chọn bài tiếp theo tốt hơn không?",
+        "Không nhất thiết. TC tìm bài có khả năng làm đúng gần 70%. GEG có thể chọn bài khác vì nó xét cả khả năng làm sai lẫn mức độ các kỹ năng có thể cải thiện nhờ luyện tập."
+      ],
+      "en": [
+        "Does better response prediction lead to better next-exercise selection?",
+        "Not necessarily. TC looks for an exercise near a 70% chance of success. GEG may pick another exercise because it weighs the chance of an error and how readily the skills can improve with practice."
+      ],
+      "source": "R3 §4 · R5 §4.3",
+      "original": true,
+      "id": 12,
+      "context": {
+        "vi": "Nhóm đo hai việc riêng: dự đoán lượt trả lời trong nhật ký và chọn bài cho người học trong mô phỏng.",
+        "en": "The study evaluates two tasks separately: predicting logged responses and choosing exercises for simulated learners."
+      }
+    },
+    {
+      "slide": 7,
+      "vi": [
+        "Mã câu hỏi có giúp việc chọn bài tốt hơn không?",
+        "Mã câu hỏi giúp AUC của cả AKT và simpleKT tăng. Nhưng khi chọn bài trong mô phỏng BKT trên bộ toán 2017, tôi chưa thể nói thêm mã giúp ích hay gây bất lợi."
+      ],
+      "en": [
+        "Do question IDs also improve exercise selection?",
+        "Question IDs improved AUC for both AKT and simpleKT. But for exercise selection in BKT on the 2017 maths data, I could not tell whether adding IDs helped or hurt."
+      ],
+      "source": "R5 §3.5",
+      "original": true,
+      "id": 13,
+      "context": {
+        "vi": "Nhóm huấn luyện các phiên bản có và không có nhánh mã câu hỏi để kiểm tra ảnh hưởng của việc nhận diện từng bài.",
+        "en": "The team trained versions with and without the question-ID branch to test the effect of identifying individual exercises."
+      }
+    },
+    {
+      "slide": 7,
+      "vi": [
+        "Kết quả so sánh các quy tắc chọn bài ổn định đến đâu khi thay đổi giả định về việc học và quên?",
+        "Trong IRT trên bộ toán 2017, GEG tốt hơn chọn ngẫu nhiên ở 19 trong 20 phép so sánh. Trên bộ 2009, hai phiên bản GEG kém hơn chọn ngẫu nhiên ở mức quên cao nhất mà nhóm tôi đã thử."
+      ],
+      "en": [
+        "How stable are policy comparisons across different assumptions about learning and forgetting?",
+        "In IRT on the 2017 maths data, GEG beat random in 19 of 20 comparisons. On the 2009 data, two versions of GEG did worse than random at the highest forgetting rate we tested."
+      ],
+      "source": "R5 §3.4",
+      "original": true,
+      "id": 14,
+      "context": {
+        "vi": "IRT mô phỏng năng lực người học qua từng lượt. Nhóm thử các giả định khác nhau về việc luyện một bài giúp học thêm bao nhiêu và năng lực có thể giảm ra sao.",
+        "en": "IRT simulates learner proficiency turn by turn. The team varied assumptions about how much practice adds and how proficiency can decline."
+      }
+    },
+    {
+      "slide": 7,
+      "vi": [
+        "Điều gì xảy ra với kết quả học tập khi kết thúc luyện tập sớm hơn?",
+        "Trên bộ toán 2009, dừng sớm trong BKT giúp một người học mô phỏng làm ít hơn trung bình 17 câu. Đổi lại, mức nắm vững kỹ năng đang luyện thấp hơn khoảng 2,17 điểm phần trăm so với khi dùng hết số lượt."
+      ],
+      "en": [
+        "What happens to learning outcomes when practice ends earlier?",
+        "On the 2009 maths data, stopping early saved a simulated learner an average of 17 questions in BKT. The trade-off was about 2.17 percentage points less mastery of the skill they were practising than if they had used all the practice turns."
+      ],
+      "source": "R5 §3.6",
+      "original": true,
+      "id": 15,
+      "context": {
+        "vi": "Ở bài luyện một kỹ năng, nhóm so hai cách trên cùng chuỗi luyện tập: làm đủ số lượt hoặc dừng khi ước tính đã đạt ngưỡng.",
+        "en": "In a single-skill lesson, the study compares using the full practice sequence with stopping once estimated mastery reaches the threshold."
+      }
+    },
+    {
+      "slide": 8,
+      "vi": [
+        "Vì sao anh so hai quy tắc chọn bài trên cùng người học và dùng chung điều kiện ngẫu nhiên?",
+        "Tôi muốn so hai quy tắc trên cùng một người học từ cùng điểm xuất phát. Dùng chung các lần rút ngẫu nhiên còn giúp giảm khả năng một quy tắc trông tốt hơn chỉ vì gặp may."
+      ],
+      "en": [
+        "Why match learners and share random conditions when comparing two selection rules?",
+        "I want to compare the rules on the same learner from the same starting point. Sharing the random draws also reduces the chance that one rule looks better just because it got lucky."
+      ],
+      "source": "R4 §§3.1, 5",
+      "id": 16,
+      "context": {
+        "vi": "Mỗi người học có thể xuất hiện trong nhiều lượt chạy mô phỏng. Các quy tắc được so trên những điều kiện tương ứng.",
+        "en": "Each learner may appear in several simulation runs. Rules are compared under matched conditions."
+      }
+    },
+    {
+      "slide": 8,
+      "vi": [
+        "Vì sao anh huấn luyện lại cả hai phiên bản để tìm hiểu đóng góp của mã câu hỏi?",
+        "Nếu chỉ che mã lúc kiểm tra, mô hình vẫn đã học cách dùng mã. Tôi cần hai bản được huấn luyện từ đầu trên cùng cách chia dữ liệu, một bản có mã và một bản không có mã."
+      ],
+      "en": [
+        "Why retrain both versions to study the contribution of question IDs?",
+        "Hiding IDs at test time still leaves a model that learned to use them. I need two versions trained from the start on the same splits, one with IDs and one without."
+      ],
+      "source": "R4 §5 · R5 §3.5",
+      "id": 17,
+      "context": {
+        "vi": "Nhóm huấn luyện các phiên bản có và không có nhánh mã câu hỏi để kiểm tra ảnh hưởng của việc nhận diện từng bài.",
+        "en": "The team trained versions with and without the question-ID branch to test the effect of identifying individual exercises."
+      }
+    },
+    {
+      "slide": 9,
+      "vi": [
+        "Ở bước nào trong thiết kế của anh, dữ liệu quan sát được chuyển sang dữ liệu mô phỏng?",
+        "Khi đánh giá dự đoán, tôi so dự đoán của mô hình với câu trả lời thực tế của người học trong nhật ký. Khi thử chọn bài, mười lượt trả lời đầu cũng lấy từ nhật ký. Từ bài tiếp theo, BKT hoặc IRT sinh câu trả lời của người học mô phỏng."
+      ],
+      "en": [
+        "At what point does your design switch from observed to simulated data?",
+        "For prediction, I compare the model with the real answer in the log. For exercise selection, the first ten responses also come from the log. From the next exercise on, BKT or IRT supplies the simulated learner’s answer."
+      ],
+      "source": "R4 §§1, 3.1",
+      "id": 18,
+      "context": {
+        "vi": "Báo cáo có hai phần đánh giá: chấm dự đoán trên câu trả lời đã ghi và chạy phiên luyện tập với các bài do quy tắc chọn.",
+        "en": "The report evaluates predictions on logged answers and also runs practice sessions using exercises chosen by a rule."
+      }
+    },
+    {
+      "slide": 9,
+      "vi": [
+        "Anh đã cố định những gì trước khi đánh giá trên nhóm người học dành riêng để kiểm tra?",
+        "Trước khi xem kết quả kiểm tra, nhóm tôi đã chốt các mô hình đã huấn luyện, thiết lập mô phỏng, các bài có thể giao và nhóm người học để so sánh. Chúng tôi dùng dữ liệu phát triển riêng để chọn mô hình."
+      ],
+      "en": [
+        "What did you fix before evaluating on the test learners?",
+        "Before looking at test results, we had fixed the trained models, the simulator settings, the exercises they could offer and the learners we would compare. We chose the models using separate development data."
+      ],
+      "source": "R4 §§1, 3.1",
+      "id": 19,
+      "context": {
+        "vi": "Nhóm dùng một tập người học để phát triển mô hình rồi dành riêng những người khác để kiểm tra.",
+        "en": "The team used one set of learners for model development and held out other learners for testing."
+      }
+    },
+    {
+      "slide": 10,
+      "vi": [
+        "Thế nào là “đúng” trong CodeWorkout và trong bộ dữ liệu toán năm 2017?",
+        "Với CodeWorkout, lần chạy chương trình đầu tiên của người học ở mỗi bài chỉ được tính là đúng nếu đạt điểm 1. Với bộ toán 2017, tôi dùng nhãn đã ghi cho từng hành động, gồm cả xin gợi ý và thử lại."
+      ],
+      "en": [
+        "What does “correct” mean in CodeWorkout and in the 2017 math data?",
+        "In CodeWorkout, the learner’s first run on a problem counts as correct only if it scores 1. In the 2017 maths data, I use the recorded label for each action, including hints and retries."
+      ],
+      "source": "R5 §2.1",
+      "id": 20,
+      "context": {
+        "vi": "CodeWorkout ghi các lần chạy chương trình. ASSISTments ghi tương tác của người học khi làm bài toán.",
+        "en": "CodeWorkout records program runs. ASSISTments records learners’ interactions with maths exercises."
+      }
+    },
+    {
+      "slide": 10,
+      "vi": [
+        "506 người học CodeWorkout trong bảng có phải là nhóm anh dùng để so sánh các quy tắc chọn bài không?",
+        "Không. Sau khi lọc còn 506 người. Nhóm tôi dành 101 người để kiểm tra, trong đó 100 người có đủ lịch sử cần thiết để thử các quy tắc trên cùng một nhóm."
+      ],
+      "en": [
+        "Are the 506 CodeWorkout learners in this table the group used to compare policies?",
+        "No. There were 506 learners after filtering. We set aside 101 for testing, and 100 of those had the histories needed to try the selection rules on the same learners."
+      ],
+      "source": "R4 §§2.1–2.4 · R5 §2.1",
+      "id": 21,
+      "context": {
+        "vi": "Bảng dữ liệu trên slide 10 có các cột riêng cho tổng số người học, số người dành để kiểm tra và số người đủ điều kiện so sánh giữa các mô hình.",
+        "en": "The data table on slide 10 has separate columns for all learners, held-out learners and learners eligible for comparisons across models."
+      }
+    },
+    {
+      "slide": 11,
+      "vi": [
+        "Vì sao anh chia dữ liệu theo người học thay vì chia ngẫu nhiên từng câu trả lời?",
+        "Tôi muốn kiểm tra mô hình trên những người nó chưa gặp. Nếu chia ngẫu nhiên từng câu trả lời, lịch sử của cùng một người có thể xuất hiện cả trong tập huấn luyện lẫn tập kiểm tra."
+      ],
+      "en": [
+        "Why split by learner instead of randomly splitting individual answers?",
+        "I wanted to test the model on people it had not seen. Splitting individual responses at random could put some of the same person’s history in both training and testing."
+      ],
+      "source": "R4 §3.1",
+      "id": 22,
+      "context": {
+        "vi": "Nhóm dùng một tập người học để phát triển mô hình rồi dành riêng những người khác để kiểm tra.",
+        "en": "The team used one set of learners for model development and held out other learners for testing."
+      }
+    },
+    {
+      "slide": 11,
+      "vi": [
+        "Vì sao chỉ 368 trong 770 người học dành riêng để kiểm tra ở ASSISTments 2009 có mặt trong phép so sánh trên cùng nhóm?",
+        "Trong 770 người, chỉ 368 người có đủ lịch sử ban đầu mà mọi mô hình đều đọc được ở các thiết lập được so sánh. Dùng cùng 368 người đó giúp phép so sánh công bằng hơn."
+      ],
+      "en": [
+        "Why do only 368 of the 770 held-out ASSISTments 2009 learners appear in your matched comparison?",
+        "Of the 770 learners, only 368 had complete starting histories that all models could read across the settings compared. Using those same learners gives the models a fairer comparison."
+      ],
+      "source": "R4 §3.1 · R5 §2.1",
+      "id": 23,
+      "context": {
+        "vi": "Nhóm dùng một tập người học để phát triển mô hình rồi dành riêng những người khác để kiểm tra.",
+        "en": "The team used one set of learners for model development and held out other learners for testing."
+      }
+    },
+    {
+      "slide": 11,
+      "vi": [
+        "Nếu phiên luyện bắt đầu sau mười lượt, vì sao anh chấm dự đoán từ lượt thứ hai?",
+        "Để dự đoán câu thứ hai, nhóm tôi đã có câu trả lời đầu tiên làm lịch sử. Mười lượt trả lời dùng để khởi tạo việc chọn bài trong mô phỏng. Chúng tôi cũng kiểm tra riêng chất lượng dự đoán từ lượt 11."
+      ],
+      "en": [
+        "If practice starts after ten events, why do you score predictions from the second event?",
+        "For prediction, the first answer already gives us a history for the second question. The ten responses initialise exercise selection in simulation. We also checked prediction separately from turn eleven."
+      ],
+      "source": "R4 §3.1 · R5 §2.1",
+      "id": 24,
+      "context": {
+        "vi": "Báo cáo có hai phần đánh giá: chấm dự đoán trên câu trả lời đã ghi và chạy phiên luyện tập với các bài do quy tắc chọn.",
+        "en": "The report evaluates predictions on logged answers and also runs practice sessions using exercises chosen by a rule."
+      }
+    },
+    {
+      "slide": 12,
+      "vi": [
+        "Trong một vòng trên sơ đồ, bộ phận nào dự đoán, bộ phận nào chọn bài và bộ phận nào sinh câu trả lời?",
+        "Đầu tiên, mô hình KT ước tính khả năng người học làm đúng từng bài. Sau đó, quy tắc chọn một bài. Cuối cùng, BKT hoặc IRT sinh câu trả lời và cập nhật trạng thái người học cho lượt sau."
+      ],
+      "en": [
+        "In one pass through the diagram, which component predicts, which chooses the exercise and which produces the response?",
+        "First the KT model estimates how likely the learner is to get each exercise right. Then the rule picks one exercise. Finally, BKT or IRT generates the answer and updates the learner’s state for the next turn."
+      ],
+      "source": "R4 §§4, 4.2.3",
+      "id": 25,
+      "context": {
+        "vi": "Sơ đồ chọn bài mô tả một vòng lặp gồm mô hình dự đoán, quy tắc chọn bài và môi trường đóng vai người học.",
+        "en": "The exercise-selection diagram shows a loop involving a predictor, a selection rule and an environment acting as the learner."
+      }
+    },
+    {
+      "slide": 12,
+      "vi": [
+        "Sau một câu trả lời sai, vì sao gợi ý tiếp theo có thể thay đổi dù trọng số của mô hình KT vẫn cố định?",
+        "Mô hình vẫn như cũ, nhưng lịch sử giờ đã có bài người học vừa làm sai. Khi mô hình chấm các bài tiếp theo với lịch sử mới, điểm của các bài và gợi ý đưa ra đều có thể thay đổi."
+      ],
+      "en": [
+        "After an incorrect answer, how can the next recommendation change if the KT weights stay fixed?",
+        "The model stays the same, but now its history includes the exercise the learner just got wrong. Scoring the next exercises with that new history can change their scores and the recommendation."
+      ],
+      "source": "R4 §§4.1–4.2.3",
+      "id": 26,
+      "context": {
+        "vi": "Sơ đồ chọn bài mô tả một vòng lặp gồm mô hình dự đoán, quy tắc chọn bài và môi trường đóng vai người học.",
+        "en": "The exercise-selection diagram shows a loop involving a predictor, a selection rule and an environment acting as the learner."
+      }
+    },
+    {
+      "slide": 13,
+      "vi": [
+        "Với bài gắn nhiều kỹ năng, mô hình chấm điểm nhìn thấy gì và có thể bỏ sót thông tin nào?",
+        "Với các lượt đã làm, tôi giữ các nhãn kỹ năng trong lịch sử. Với bài đang cân nhắc để giao, mô hình chỉ dùng nhãn đầu tiên nên có thể bỏ sót kỹ năng thứ hai mà bài đòi hỏi."
+      ],
+      "en": [
+        "For an exercise tagged with several skills, what does the scorer see, and what information can be lost?",
+        "For past attempts, I keep the skill tags in the history. For a candidate exercise, the model uses only the first tag, so it can miss a second skill the exercise requires."
+      ],
+      "source": "R4 §4.1",
+      "id": 27,
+      "context": {
+        "vi": "Một bài có thể được gắn nhiều nhãn kỹ năng. Khi chọn bài, mô hình phải chấm điểm bài ứng viên trước khi thấy câu trả lời.",
+        "en": "An exercise may have several skill tags. During selection the model must score a candidate before seeing its answer."
+      }
+    },
+    {
+      "slide": 13,
+      "vi": [
+        "Anh đưa phiên bản mô hình nào vào mô phỏng và làm sao để nó không thấy đáp án mà nó đang dự đoán?",
+        "Tôi dùng bản lưu có AUC cao nhất trên tập xác thực. Mô hình thấy câu hỏi và lịch sử trước đó. Nhóm tôi kiểm tra rằng đổi đáp án của câu đang dự đoán hoặc đổi một tương tác sau đó đều không làm dự đoán thay đổi."
+      ],
+      "en": [
+        "Which model version goes into simulation, and how do you prevent it from seeing the answer it is predicting?",
+        "I use the checkpoint with the best validation AUC. It sees the question and past history. We check that changing the target answer or a later interaction leaves its prediction unchanged."
+      ],
+      "source": "R4 §4.1",
+      "id": 28,
+      "context": {
+        "vi": "Sau khi huấn luyện, nhóm lưu các phiên bản mô hình để dùng lại trong bước đánh giá.",
+        "en": "After training, the team saves model checkpoints for use during evaluation."
+      }
+    },
+    {
+      "slide": 14,
+      "vi": [
+        "Trong BKT, vì sao người chưa nắm kỹ năng vẫn có thể trả lời đúng, còn người đã nắm vẫn có thể làm sai?",
+        "Trong BKT, người học có thể đoán đúng khi chưa nắm kỹ năng hoặc sơ suất khi đã nắm. Một câu trả lời giúp tôi cập nhật ước lượng, nhưng riêng nó chưa đủ để kết luận người học đã nắm kỹ năng hay chưa."
+      ],
+      "en": [
+        "How can someone answer correctly before mastery or make a mistake after mastery in BKT?",
+        "In BKT, a learner can guess correctly before mastery or slip up after mastery. An answer updates my estimate, but a single answer cannot settle whether the skill is mastered."
+      ],
+      "source": "R4 §4.2.1",
+      "id": 29,
+      "context": {
+        "vi": "Trong BKT có hai góc nhìn: trạng thái kỹ năng bên trong mô phỏng và thông tin mà bộ quan sát có được từ câu trả lời.",
+        "en": "BKT distinguishes the skill state inside the simulation from the information the observer obtains from responses."
+      }
+    },
+    {
+      "slide": 14,
+      "vi": [
+        "Trạng thái nào quyết định kết quả BKT và vì sao nó có thể khác ước lượng của bộ quan sát?",
+        "Tôi dùng trạng thái nắm vững mà BKT lưu cho từng kỹ năng. Bộ quan sát chỉ thấy các câu trả lời. Vì người học có thể đoán đúng hoặc sơ suất, ước lượng của bộ quan sát có thể khác trạng thái được lưu."
+      ],
+      "en": [
+        "Which state determines the BKT outcome, and why can it differ from the observer’s belief?",
+        "I use the mastery state BKT stores for each skill. The observer only sees answers. Because learners can guess or slip up, the observer’s estimate can differ from that state."
+      ],
+      "source": "R4 §4.2.1",
+      "id": 30,
+      "context": {
+        "vi": "Trong BKT có hai góc nhìn: trạng thái kỹ năng bên trong mô phỏng và thông tin mà bộ quan sát có được từ câu trả lời.",
+        "en": "BKT distinguishes the skill state inside the simulation from the information the observer obtains from responses."
+      }
+    },
+    {
+      "slide": 15,
+      "vi": [
+        "Trong IRT, điều gì xảy ra nếu anh tăng độ khó của bài nhưng giữ nguyên năng lực người học?",
+        "Ở cùng mức năng lực, bài khó hơn làm giảm khả năng trả lời đúng. Đó vẫn là một xác suất, nên người học mô phỏng vẫn có thể làm đúng bài khó ấy."
+      ],
+      "en": [
+        "In IRT, what happens if you increase item difficulty while holding proficiency constant?",
+        "At the same ability level, a harder exercise lowers the chance of a correct answer. It is still a chance, so the simulated learner can get that hard exercise right."
+      ],
+      "source": "R4 §4.2.1",
+      "id": 31
+    },
+    {
+      "slide": 15,
+      "vi": [
+        "Vì sao anh dùng hai công thức IRT để tính xác suất trả lời đúng cho các bộ dữ liệu?",
+        "Với bộ toán 2009 và CodeWorkout, tôi lấy năng lực trung bình ở các kỹ năng của bài và tính đến độ khó của bài. Với các bài một kỹ năng trong mô phỏng 2017, tôi xét cả độ khó của kỹ năng lẫn phần điều chỉnh riêng của từng câu."
+      ],
+      "en": [
+        "Why use two IRT response formulas across the datasets?",
+        "For the 2009 maths data and CodeWorkout, I average proficiency across the exercise’s skills and account for the item’s difficulty. For the single-skill exercises in the 2017 simulation, I account for both the skill’s difficulty and the individual question’s adjustment."
+      ],
+      "source": "R4 §4.2.1",
+      "id": 32,
+      "context": {
+        "vi": "Slide 15 trình bày riêng công thức cho ASSISTments 2009 cùng CodeWorkout và công thức cho các bài một kỹ năng trên ASSISTments 2017.",
+        "en": "Slide 15 gives one formula for ASSISTments 2009 and CodeWorkout and another for the single-skill exercises on ASSISTments 2017."
+      }
+    },
+    {
+      "slide": 16,
+      "vi": [
+        "Trong mô hình IRT của anh, kỹ năng B không được luyện sẽ ra sao khi người học luyện kỹ năng A?",
+        "Khi bật cơ chế quên, cả A và B đều có thể giảm sau mỗi lượt. Luyện A giúp bù lại một phần cho A, còn B thì không. Vì vậy điểm chung vẫn có thể giảm ngay khi người học đang luyện."
+      ],
+      "en": [
+        "In your IRT model, what happens to an unpractised skill B while the learner practises skill A?",
+        "When forgetting is switched on, both A and B can lose ground with each turn. Practising A adds something back for A, but not for B. That is how the overall score can fall even while the learner is practising."
+      ],
+      "source": "R4 §4.2.1",
+      "id": 33,
+      "context": {
+        "vi": "IRT mô phỏng năng lực người học qua từng lượt. Nhóm thử các giả định khác nhau về việc luyện một bài giúp học thêm bao nhiêu và năng lực có thể giảm ra sao.",
+        "en": "IRT simulates learner proficiency turn by turn. The team varied assumptions about how much practice adds and how proficiency can decline."
+      }
+    },
+    {
+      "slide": 16,
+      "vi": [
+        "Anh chọn tốc độ học và quên thế nào? Tôi có thể hiểu những giá trị ấy là tốc độ học của sinh viên thật không?",
+        "Tôi chọn thiết lập học và quên khớp nhất với các câu trả lời trong dữ liệu phát triển, theo tiêu chí của từng bộ. Đó là thông số mô phỏng. Nhóm tôi không đo tốc độ học hay quên của sinh viên thật."
+      ],
+      "en": [
+        "How did you choose the learning and forgetting rates, and can I interpret them as real student learning rates?",
+        "I chose the learning and forgetting settings that best fitted the development responses by each dataset’s criterion. They are simulator settings. We did not measure real students’ learning or forgetting rates."
+      ],
+      "source": "R4 §4.2.1, Table 2",
+      "id": 34,
+      "context": {
+        "vi": "IRT mô phỏng năng lực người học qua từng lượt. Nhóm thử các giả định khác nhau về việc luyện một bài giúp học thêm bao nhiêu và năng lực có thể giảm ra sao.",
+        "en": "IRT simulates learner proficiency turn by turn. The team varied assumptions about how much practice adds and how proficiency can decline."
+      }
+    },
+    {
+      "slide": 17,
+      "vi": [
+        "Giả sử hai bài có xác suất làm đúng dự đoán là 68% và 40%, với cùng tốc độ học dương. TC và GEG sẽ chọn bài nào?",
+        "TC chọn bài 68% vì gần mục tiêu 70% hơn. GEG chọn bài 40%. Khi tốc độ học bằng nhau, quy tắc này ưu tiên bài mà người học có khả năng làm sai cao hơn."
+      ],
+      "en": [
+        "Suppose two items have predicted success rates of 68% and 40%, with equal positive learning rates. Which would TC and GEG choose?",
+        "TC picks the 68% question because it is closer to the 70% target. GEG picks the 40% question. With the learning rates tied, that rule favours the exercise the learner is more likely to get wrong."
+      ],
+      "source": "R4 §4.2.2",
+      "id": 35,
+      "context": {
+        "vi": "TC và GEG là hai quy tắc dùng điểm dự đoán để chọn một bài trong cùng danh sách ứng viên.",
+        "en": "TC and GEG are two rules that use prediction scores to select one exercise from the same candidate menu."
+      }
+    },
+    {
+      "slide": 17,
+      "vi": [
+        "Vì sao điểm GEG chỉ là thước đo gần đúng khi anh dùng nó trong IRT?",
+        "GEG dùng tốc độ học của BKT để chấm bài. Trong IRT, điểm ấy vẫn dùng để chọn bài, còn mức tiến bộ của người học trong mô phỏng do IRT tính riêng."
+      ],
+      "en": [
+        "Why is the GEG score only a proxy when you use it in IRT?",
+        "GEG uses a BKT learning rate to score exercises. In IRT that score still guides the choice, but IRT calculates the learner’s actual simulated progress separately."
+      ],
+      "source": "R4 §4.2.2 · R5 §4.2",
+      "id": 36,
+      "context": {
+        "vi": "TC và GEG là hai quy tắc dùng điểm dự đoán để chọn một bài trong cùng danh sách ứng viên.",
+        "en": "TC and GEG are two rules that use prediction scores to select one exercise from the same candidate menu."
+      }
+    },
+    {
+      "slide": 18,
+      "vi": [
+        "Anh có thể mô tả cho tôi một phiên luyện tập đầy đủ theo thiết lập cơ sở không?",
+        "Tôi bắt đầu từ mười câu trả lời thật của người học. Ở mỗi lượt mới, quy tắc chọn một trong tám bài chưa dùng. Mô phỏng sinh câu trả lời, cập nhật người học rồi lặp lại. Một phiên chuẩn đầy đủ có 30 lượt luyện."
+      ],
+      "en": [
+        "Could you walk me through a full baseline practice run?",
+        "I start with ten real responses from the learner. On each new turn the rule picks one of eight unused exercises. The simulator generates an answer, updates the learner and repeats. A complete standard run has 30 practice turns."
+      ],
+      "source": "R4 §4.2.3",
+      "id": 37,
+      "context": {
+        "vi": "Sơ đồ chọn bài mô tả một vòng lặp gồm mô hình dự đoán, quy tắc chọn bài và môi trường đóng vai người học.",
+        "en": "The exercise-selection diagram shows a loop involving a predictor, a selection rule and an environment acting as the learner."
+      }
+    },
+    {
+      "slide": 18,
+      "vi": [
+        "Điều gì xảy ra nếu ở một bước chỉ còn bảy bài đủ điều kiện để chọn?",
+        "Tôi dừng phiên và đánh dấu nó không hợp lệ. Thiết kế yêu cầu tám lựa chọn ở mỗi bước. Còn bảy bài chỉ cho biết thiếu lựa chọn, chứ không cho biết người học đã nắm kỹ năng hay chưa."
+      ],
+      "en": [
+        "What happens if only seven eligible candidates remain at a step?",
+        "I stop the run and mark it invalid. The design requires eight options at every step. Having only seven tells me the menu is too small; it tells me nothing about whether the learner has mastered the skill."
+      ],
+      "source": "R4 §4.2.3",
+      "id": 38,
+      "context": {
+        "vi": "Câu hỏi xét phiên luyện với số lượt cố định trên slide 18. Mỗi bước có yêu cầu về số bài chưa dùng trong danh sách ứng viên.",
+        "en": "This question concerns the fixed-budget run on slide 18. Each step requires a particular number of unused exercises in its candidate menu."
+      }
+    },
+    {
+      "slide": 19,
+      "vi": [
+        "Vì sao bài luyện một kỹ năng có thể kết thúc trước khi người học làm thêm bất kỳ bài nào?",
+        "Ngay sau mười lượt trả lời đầu, tôi kiểm tra xem mức nắm vững ước tính của kỹ năng đích đã đạt 95% trở lên chưa. Nếu đã đạt, bài luyện kết thúc ngay, không giao thêm câu nào."
+      ],
+      "en": [
+        "Why might a focused lesson end before the learner attempts any additional exercise?",
+        "Right after the initial ten responses, I check whether estimated mastery of the target skill is already at 95% or higher. If it is, the focused lesson ends there without assigning another question."
+      ],
+      "source": "R4 §4.2.3 · R5 §3.6",
+      "id": 39,
+      "context": {
+        "vi": "Ở bài luyện một kỹ năng, nhóm so hai cách trên cùng chuỗi luyện tập: làm đủ số lượt hoặc dừng khi ước tính đã đạt ngưỡng.",
+        "en": "In a single-skill lesson, the study compares using the full practice sequence with stopping once estimated mastery reaches the threshold."
+      }
+    },
+    {
+      "slide": 19,
+      "vi": [
+        "Dừng một bài luyện tập trung khác gì với hoàn thành toàn bộ chương trình?",
+        "Bài luyện một kỹ năng dừng khi mức nắm vững ước tính của kỹ năng đó đạt 95%. Để hoàn thành chương trình, mọi kỹ năng mục tiêu đều phải đạt mức này. Hết lượt thì phiên luyện vẫn kết thúc dù chưa đạt mục tiêu."
+      ],
+      "en": [
+        "How does stopping a focused lesson differ from completing the whole curriculum?",
+        "A focused lesson stops at 95% estimated mastery of its one skill. Completing the curriculum requires every target skill to reach that level. Running out of turns ends practice even if the goal is unmet."
+      ],
+      "source": "R4 §4.2.3 · R5 §3.6",
+      "id": 40,
+      "context": {
+        "vi": "Nhóm thử tiêu chí nắm vững cho một kỹ năng và cho toàn bộ kỹ năng mục tiêu. Phiên luyện còn có giới hạn số bài được làm.",
+        "en": "The team tested mastery criteria for one skill and for the full set of target skills. Practice sessions also have an exercise limit."
+      }
+    },
+    {
+      "slide": 20,
+      "vi": [
+        "Anh tính 8.000 bản ghi mô phỏng toàn chương trình trên CSEDM như thế nào? Bao nhiêu bản ghi là từ các lượt chạy mới?",
+        "Nhóm tôi thử hai quy tắc trong mỗi môi trường, tổng cộng hai môi trường. Mỗi tổ hợp dùng 100 người học, mỗi người chạy mười lần. Như vậy có 4.000 lượt mới. Phát lại thêm 4.000 lượt cũ cho tổng cộng 8.000 bản ghi."
+      ],
+      "en": [
+        "How do you get 8,000 CSEDM curriculum records, and how many represent new simulations?",
+        "We tried two rules in each of two simulators. Each combination used 100 learners, ten runs per learner. That gives 4,000 new runs. Replaying another 4,000 earlier runs brought the total to 8,000 records."
+      ],
+      "source": "R4 §§4.2.3, 4.3 · R5 §3.6",
+      "id": 41,
+      "context": {
+        "vi": "Phần bổ sung CSEDM trong Báo cáo 5 gộp các phiên mô phỏng toàn chương trình chạy mới với các phiên cũ được phát lại.",
+        "en": "The CSEDM supplement in Report 5 combines new whole-curriculum simulations with replays of earlier runs."
+      }
+    },
+    {
+      "slide": 20,
+      "vi": [
+        "Vì sao trước khi chạy lại bước dự đoán, anh kiểm tra cả bảng mã bài tập lẫn trọng số đã lưu?",
+        "Nếu nạp nhầm bảng mã, mô hình có thể đọc đúng con số nhưng hiểu đó là một bài tập khác. Tôi đối chiếu cả bảng mã và mô hình đã lưu với các tệp dùng khi huấn luyện."
+      ],
+      "en": [
+        "Why verify the item vocabulary as well as the saved weights before rerunning inference?",
+        "A model can read the right number and still treat it as the wrong exercise if I load the wrong ID mapping. I check both the mapping and the saved model against the files used in training."
+      ],
+      "source": "R4 §4.3",
+      "id": 42,
+      "context": {
+        "vi": "Sau khi huấn luyện, nhóm lưu các phiên bản mô hình để dùng lại trong bước đánh giá.",
+        "en": "After training, the team saves model checkpoints for use during evaluation."
+      }
+    },
+    {
+      "slide": 21,
+      "vi": [
+        "Cùng một lượt trả lời đúng, hai mô hình dự đoán 0,9 và 0,6. Theo điểm Brier, hai dự đoán này khác nhau thế nào?",
+        "Đáp án đúng được ghi là 1. Dự đoán 0,9 lệch 0,1, còn dự đoán 0,6 lệch 0,4. Bình phương hai độ lệch được lỗi 0,01 và 0,16, nên ở lượt này dự đoán 0,9 tốt hơn."
+      ],
+      "en": [
+        "For the same correct answer, two models predict 0.9 and 0.6. How does Brier score compare them?",
+        "A correct answer is recorded as 1. The 0.9 prediction misses by 0.1, while the 0.6 prediction misses by 0.4. Squaring those gaps gives errors of 0.01 and 0.16, so 0.9 is better on this attempt."
+      ],
+      "source": "R4 §5 · R5 §3.1",
+      "id": 43,
+      "context": {
+        "vi": "Đây là ví dụ tính lỗi cho một lượt trả lời có nhãn đúng. Brier đo bình phương độ lệch giữa xác suất và nhãn thực tế.",
+        "en": "This example scores one response labelled correct. Brier measures the squared gap between the probability and the observed label."
+      }
+    },
+    {
+      "slide": 21,
+      "vi": [
+        "Khi tính sai số hiệu chuẩn, vì sao anh cho các nhóm xác suất có nhiều lượt trả lời trọng số lớn hơn?",
+        "Tôi muốn mỗi lượt dự đoán đóng góp như nhau vào điểm chung. Vì vậy, sau khi đo độ lệch trong từng nhóm, tôi cho nhóm có nhiều lượt dự đoán trọng số lớn hơn."
+      ],
+      "en": [
+        "When computing calibration error, why do you give more weight to bins containing more responses?",
+        "I want each prediction to have the same say in the overall score. So after measuring the gap within each group, I give more weight to groups that contain more predictions."
+      ],
+      "source": "R4 §5",
+      "id": 44,
+      "context": {
+        "vi": "Phần này xét độ hiệu chỉnh: một xác suất dự đoán có sát tỷ lệ trả lời đúng quan sát được hay không.",
+        "en": "This section examines calibration: how closely a predicted probability matches the observed success rate."
+      }
+    },
+    {
+      "slide": 21,
+      "vi": [
+        "Anh dùng hàm mất mát log ở bước nào trong nghiên cứu?",
+        "Tôi dùng lỗi log trên các câu trả lời trong tập phát triển để chọn một trong chín thiết lập học và quên cho bộ toán 2017. Dự đoán sai mà lại rất chắc chắn sẽ bị phạt nặng."
+      ],
+      "en": [
+        "Where does log loss enter your study?",
+        "I used log loss on the development responses to choose among nine learning and forgetting settings for the 2017 maths data. A confident wrong prediction gets a heavy penalty."
+      ],
+      "source": "R4 §4.2.1, Table 2",
+      "id": 45,
+      "context": {
+        "vi": "Nhóm thử chín thiết lập IRT cho dữ liệu toán 2017 và cần một tiêu chí để chọn thiết lập cơ sở.",
+        "en": "The team tested nine IRT settings for the 2017 maths data and needed a criterion for selecting the base setting."
+      }
+    },
+    {
+      "slide": 22,
+      "vi": [
+        "Người học trả lời đúng mọi câu ảnh hưởng thế nào đến chỉ số Rank tính trong từng người học?",
+        "Người đó không đóng góp vào Rank. Tôi cần một lượt đúng và một lượt sai của cùng người để xem mô hình có xếp lượt đúng cao hơn không. Người đúng hết không có cặp nào như vậy."
+      ],
+      "en": [
+        "How does a learner who answers every question correctly affect within-learner Rank?",
+        "That learner contributes nothing to Rank. I need one correct and one incorrect answer from the same person to see whether the model ranks the correct one higher. Someone who got everything right supplies no such pair."
+      ],
+      "source": "R4 §§3.2, 5",
+      "id": 46,
+      "context": {
+        "vi": "Trên slide, AUC tổng thể xét các lượt trả lời trong cả nhóm. Rank là chỉ số riêng để xét thứ tự các lượt trả lời của cùng một người.",
+        "en": "The slide reports overall AUC across the group and a separate Rank measure for ordering responses from the same learner."
+      }
+    },
+    {
+      "slide": 22,
+      "vi": [
+        "Độ lệch chuẩn của năm giá trị AUC cho anh biết gì về khả năng lặp lại kết quả?",
+        "Nó cho tôi biết AUC dao động bao nhiêu giữa năm lần chia dữ liệu huấn luyện. Cả năm đều dùng cùng một giá trị khởi tạo ngẫu nhiên (seed). Muốn biết điểm xuất phát ảnh hưởng đến đâu, tôi phải huấn luyện lại với các giá trị khác."
+      ],
+      "en": [
+        "What does the standard deviation of five AUCs tell you about repeatability?",
+        "It tells me how much AUC varied across our five training splits. All five used the same starting seed. I would have to retrain with other seeds to find out how much the starting point matters."
+      ],
+      "source": "R4 §3.2 · R5 §3.1",
+      "id": 47,
+      "context": {
+        "vi": "Sau khi huấn luyện, nhóm lưu các phiên bản mô hình để dùng lại trong bước đánh giá.",
+        "en": "After training, the team saves model checkpoints for use during evaluation."
+      }
+    },
+    {
+      "slide": 23,
+      "vi": [
+        "Trong kết quả IRT, anh phân biệt mức tăng từ đầu đến cuối với lợi thế so với chọn ngẫu nhiên thế nào?",
+        "Tôi lấy điểm cuối trừ điểm đầu để xem kết quả tăng hay giảm. Rồi tôi so mức thay đổi ấy với luyện ngẫu nhiên. Trong IRT cơ sở trên cả hai bộ toán, GEG giảm ít hơn chọn ngẫu nhiên."
+      ],
+      "en": [
+        "How do you distinguish absolute gain from advantage over random in the IRT results?",
+        "I subtract the starting score from the final score to see whether a rule gained or lost ground. Then I compare that change with random practice. In base IRT on both maths datasets, GEG lost less than random."
+      ],
+      "source": "R4 §5 · R5 §3.3",
+      "id": 48,
+      "context": {
+        "vi": "Trong IRT, kết quả được đo trên một bộ câu hỏi đánh giá cố định. Báo cáo trình bày cả thay đổi qua phiên và chênh lệch so với luyện ngẫu nhiên.",
+        "en": "IRT outcomes are measured on a fixed assessment set. The report gives both the change over a session and the difference from random practice."
+      }
+    },
+    {
+      "slide": 23,
+      "vi": [
+        "Khi nào tỷ lệ thu hẹp khoảng cách với oracle có ý nghĩa trong phân tích của anh?",
+        "Tôi chỉ dùng tỷ lệ này khi oracle tốt hơn chọn ngẫu nhiên. Nó cho biết quy tắc của nhóm đạt được bao nhiêu phần lợi thế của oracle khi oracle chỉ nhìn trước một bước."
+      ],
+      "en": [
+        "When is the oracle-gap ratio meaningful in your analysis?",
+        "I use the ratio only when the oracle beats random. It tells me what share of that one-step oracle’s advantage our rule captures."
+      ],
+      "source": "R4 §5",
+      "id": 49,
+      "context": {
+        "vi": "Oracle là quy tắc đối chứng được xem trạng thái thật của người học mô phỏng khi chọn bài. Quy tắc thông thường không được xem trạng thái ấy.",
+        "en": "The oracle is a reference rule that sees the simulated learner’s true state when choosing an exercise. Ordinary rules do not see that state."
+      }
+    },
+    {
+      "slide": 23,
+      "vi": [
+        "Trong phép thử độ nhạy có xét mức thử thách của bài, xác suất làm đúng bao nhiêu cho mức tăng do học lớn nhất theo giả định?",
+        "Là 50%, tính theo khả năng làm đúng trong mô phỏng trước khi làm bài. Đây là giả định của phép thử này. Còn 70% của TC là mục tiêu riêng áp dụng cho dự đoán của mô hình chấm bài."
+      ],
+      "en": [
+        "In your challenge-dependent sensitivity test, what success probability gives the largest assumed learning increment?",
+        "It is 50%, using the simulator’s chance of success before the attempt. That is an assumption of this test. TC’s 70% is a separate target applied to the scorer’s prediction."
+      ],
+      "source": "R4 §5 · R5 §3.4",
+      "id": 50,
+      "context": {
+        "vi": "IRT mô phỏng năng lực người học qua từng lượt. Nhóm thử các giả định khác nhau về việc luyện một bài giúp học thêm bao nhiêu và năng lực có thể giảm ra sao.",
+        "en": "IRT simulates learner proficiency turn by turn. The team varied assumptions about how much practice adds and how proficiency can decline."
+      }
+    },
+    {
+      "slide": 24,
+      "vi": [
+        "Vì sao anh cần khoảng tin cậy đồng thời khi báo cáo hàng trăm phép so sánh?",
+        "Với hàng trăm phép so sánh, một chênh lệch có thể trông đáng tin chỉ do ngẫu nhiên. Tính các khoảng cho cả nhóm cùng lúc giúp tôi tránh kết luận một quy tắc tốt hơn chỉ vì tình cờ thấy chênh lệch."
+      ],
+      "en": [
+        "Why do you need simultaneous intervals when reporting hundreds of comparisons?",
+        "With hundreds of comparisons, a gap can look convincing by chance. Calculating intervals for the whole set together helps me avoid calling one selection rule better on a chance finding."
+      ],
+      "source": "R4 §3.2 · R5 §3.2",
+      "id": 51,
+      "context": {
+        "vi": "Báo cáo dùng các khoảng tin cậy để thể hiện độ bất định khi so sánh kết quả của các quy tắc chọn bài.",
+        "en": "The report uses confidence intervals to express uncertainty when comparing outcomes across selection rules."
+      }
+    },
+    {
+      "slide": 24,
+      "vi": [
+        "Trong phép lấy mẫu lại chính của BKT, anh giữ những quan sát nào đi cùng nhau và vì sao?",
+        "Tôi lấy mẫu lại người học và các giá trị khởi tạo mô phỏng. Với mỗi cặp người học và giá trị khởi tạo được chọn, tôi giữ kết quả của cả hai quy tắc đi cùng nhau để vẫn so chúng trong cùng điều kiện."
+      ],
+      "en": [
+        "In the main BKT bootstrap, which observations stay together and why?",
+        "I resample learners and simulation seeds. For every learner–seed pair selected, I keep both rules’ results together. That way I am still comparing what the two rules did under matched conditions."
+      ],
+      "source": "R4 §3.2",
+      "id": 52,
+      "context": {
+        "vi": "Mỗi người học có thể xuất hiện trong nhiều lượt chạy mô phỏng. Các quy tắc được so trên những điều kiện tương ứng.",
+        "en": "Each learner may appear in several simulation runs. Rules are compared under matched conditions."
+      }
+    },
+    {
+      "slide": 25,
+      "vi": [
+        "Dựa vào sơ đồ, anh có thể mô tả đường đi của kết quả sau khi người học hoàn thành một màn không?",
+        "Unity gửi lượt làm và các thao tác của người học lên máy chủ. Máy chủ kiểm tra lượt làm, ghi lại tiến độ rồi gửi kết quả về để người học xem trong trò chơi."
+      ],
+      "en": [
+        "Using the diagram, can you trace a result after a learner finishes a level?",
+        "Unity sends the attempt and the learner’s actions to the server. The server checks the attempt, records progress and sends the result back for the learner to see in the game."
+      ],
+      "source": "Canva #25, #37 · WF-01",
+      "id": 53,
+      "context": {
+        "vi": "Trên sơ đồ kiến trúc ở slide 25, người học dùng Unity, giảng viên dùng cổng web và hệ thống có một máy chủ xử lý kết quả.",
+        "en": "In the architecture diagram on slide 25, learners use Unity, instructors use a web portal and a server processes results."
+      }
+    },
+    {
+      "slide": 25,
+      "vi": [
+        "Vì sao người học làm bài trong Unity mà giảng viên lại xem được kết quả trên web?",
+        "Kết quả được lưu trên máy chủ. Unity gửi kết quả lên đó, còn cổng web lấy kết quả của đúng người học và đúng bài giao để giảng viên xem."
+      ],
+      "en": [
+        "How would you explain why an instructor can see results on the web when learners work in Unity?",
+        "The result is stored on the server. Unity sends it there, and the web portal retrieves it for the right learner and assignment so the instructor can see it."
+      ],
+      "source": "Canva #25, #41 · WF-03",
+      "id": 54,
+      "context": {
+        "vi": "Trên sơ đồ kiến trúc ở slide 25, người học dùng Unity, giảng viên dùng cổng web và hệ thống có một máy chủ xử lý kết quả.",
+        "en": "In the architecture diagram on slide 25, learners use Unity, instructors use a web portal and a server processes results."
+      }
+    },
+    {
+      "slide": 26,
+      "vi": [
+        "Trước khi tôi tạo tài khoản, anh có thể cho tôi thử những gì ở chế độ khách?",
+        "Ở chế độ khách, có thể khám phá bản đồ và chơi thử màn Bubble Sort. Muốn tham gia lớp và nộp bài được giao, người dùng cần đăng nhập với tư cách người học."
+      ],
+      "en": [
+        "What could you show me as a guest before I create an account?",
+        "As a guest, you can explore the map and try the Bubble Sort level. To join a class and submit assigned work, you need to sign in as a learner."
+      ],
+      "source": "Canva #26 · Actors & Features",
+      "id": 55
+    },
+    {
+      "slide": 26,
+      "vi": [
+        "Với một bài học đã có, trách nhiệm của quản trị viên và giảng viên khác nhau thế nào?",
+        "Quản trị viên cấu hình bài học và quyết định khi nào xuất bản. Sau khi bài được xuất bản, giảng viên có thể giao cho lớp và theo dõi tiến độ từng người học."
+      ],
+      "en": [
+        "For an existing lesson, how do administrator and instructor responsibilities differ?",
+        "The administrator configures the lesson and decides when to publish it. Once it is published, the instructor can assign it to a class and follow each learner’s progress."
+      ],
+      "source": "Canva #26, #41, #43",
+      "id": 56
+    },
+    {
+      "slide": 27,
+      "vi": [
+        "Anh dùng gì để huấn luyện các mô hình, và bản mẫu gợi ý bài dùng mô hình nào?",
+        "Nhóm tôi dùng Python, PyTorch và pyKT để huấn luyện và so sánh bốn mô hình. Khi người học yêu cầu thêm bài Bubble Sort trong bản mẫu, simpleKT chấm điểm các bài hiện có."
+      ],
+      "en": [
+        "What did you use to train the models, and which model appears in the recommendation prototype?",
+        "We trained and compared four models using Python, PyTorch and pyKT. When a learner asks for another Bubble Sort exercise in the prototype, simpleKT scores the available exercises."
+      ],
+      "source": "Canva #27, #37",
+      "id": 57,
+      "context": {
+        "vi": "Phần demo có nhánh luyện thêm Bubble Sort sau khi đã có các lượt làm được chấm. Gợi ý này tách với việc mở bài tiếp theo trên bản đồ.",
+        "en": "The demo has an optional Bubble Sort practice branch after scored attempts are available. This recommendation is separate from unlocking the next map lesson."
+      }
+    },
+    {
+      "slide": 27,
+      "vi": [
+        "Anh có thể cho biết người học dùng công cụ gì để chơi một màn và giảng viên dùng công cụ gì để giao màn đó không?",
+        "Người học chơi màn đó trong ứng dụng Unity. Giảng viên giao bài qua cổng web React. Cả hai cùng dùng một máy chủ Spring Boot."
+      ],
+      "en": [
+        "Can you identify the tools a learner uses to play a level and an instructor uses to assign it?",
+        "The learner plays the level in the Unity app. The instructor assigns it through the React web portal. Both use the same Spring Boot server."
+      ],
+      "source": "Canva #25, #27",
+      "id": 58
+    },
+    {
+      "slide": 28,
+      "vi": [
+        "Nếu chỉ cho tôi xem bảng AUC, anh còn cần gì để đánh giá việc chọn bài tập?",
+        "Tôi cần so việc luyện bằng bài được gợi ý với luyện ngẫu nhiên trong mô phỏng. Ở BKT, tôi đo mức nắm vững kỹ năng. Ở IRT, tôi đo xác suất làm đúng kỳ vọng trên một bộ câu hỏi đánh giá cố định."
+      ],
+      "en": [
+        "If you only showed me the AUC table, what else would you need to assess exercise selection?",
+        "I need to compare recommended practice with random practice in simulation. In BKT I measure skill mastery. In IRT I measure expected correctness on a fixed assessment set."
+      ],
+      "source": "Canva #28 · Evaluation Strategy",
+      "id": 59,
+      "context": {
+        "vi": "Bảng dự đoán chấm mô hình trên đáp án trong nhật ký. Bảng chọn bài theo dõi kết quả của người học mô phỏng sau khi nhận bài luyện.",
+        "en": "The prediction table scores models against logged answers. The selection table tracks what happens after simulated learners receive practice."
+      }
+    },
+    {
+      "slide": 28,
+      "vi": [
+        "Vì sao anh giữ cách chọn ngẫu nhiên khi đã có quy tắc biết trạng thái thật của người học mô phỏng?",
+        "Chọn ngẫu nhiên giúp tôi xem việc gợi ý có ích gì thêm so với bốc bài bất kỳ. Quy tắc còn lại cho thấy có thể đạt được gì ở bước kế tiếp nếu biết trạng thái thật của người học."
+      ],
+      "en": [
+        "Why keep random selection if you also have a rule that knows the simulator’s true state?",
+        "Random selection shows whether recommending an exercise adds anything over drawing one at random. The other rule shows what is possible on the next step if the learner’s true state is known."
+      ],
+      "source": "Canva #17, #28 · Evaluation Strategy",
+      "id": 60,
+      "context": {
+        "vi": "Oracle là quy tắc đối chứng được xem trạng thái thật của người học mô phỏng khi chọn bài. Quy tắc thông thường không được xem trạng thái ấy.",
+        "en": "The oracle is a reference rule that sees the simulated learner’s true state when choosing an exercise. Ordinary rules do not see that state."
+      }
+    },
+    {
+      "slide": 29,
+      "vi": [
+        "Theo thứ tự, mỗi thí nghiệm của anh nhằm trả lời câu hỏi nào?",
+        "Đầu tiên, nhóm tôi đối chiếu dự đoán với câu trả lời đã ghi. Tiếp theo, chúng tôi kiểm tra gợi ý bài có cải thiện kết quả của người học mô phỏng không. Cuối cùng, chúng tôi thay giả định, bỏ mã câu hỏi và thử dừng sớm để xem kết luận nào thay đổi."
+      ],
+      "en": [
+        "In order, which question did you intend each experiment to answer?",
+        "First we test predictions against logged answers. Second we test whether recommendations improve simulated learner outcomes. Third we vary assumptions, remove question IDs and try early stopping to see which conclusions change."
+      ],
+      "source": "Canva #29 · Experimental Setup",
+      "id": 61,
+      "context": {
+        "vi": "Slide 29 trình bày ba thí nghiệm theo thứ tự: dự đoán, chọn bài và kiểm tra độ nhạy của kết quả.",
+        "en": "Slide 29 presents three experiments in order: prediction, exercise selection and sensitivity testing."
+      }
+    },
+    {
+      "slide": 29,
+      "vi": [
+        "Năm lần chia dữ liệu khác gì với mười giá trị khởi tạo ngẫu nhiên dùng trong mô phỏng?",
+        "Năm lần chia tạo ra năm bản đã huấn luyện cho mỗi mô hình, tất cả cùng dùng giá trị khởi tạo ngẫu nhiên (seed) là 42 khi huấn luyện. Mười giá trị khởi tạo mô phỏng cho phép thử các quy tắc chọn bài trong cùng điều kiện ngẫu nhiên."
+      ],
+      "en": [
+        "How do the five data folds differ from the ten simulation seeds?",
+        "The five splits give five trained versions of each model, all using training seed 42. The ten simulation seeds let different selection rules be tested under matched random conditions."
+      ],
+      "source": "Canva #11, #20, #29",
+      "id": 62,
+      "context": {
+        "vi": "Thiết lập trên slide 29 có hai bước khác nhau: tạo các bản mô hình và dùng các bản đã cố định để chạy mô phỏng.",
+        "en": "The setup on slide 29 has two distinct stages: training model versions and running simulations with those versions fixed."
+      }
+    },
+    {
+      "slide": 30,
+      "vi": [
+        "Trên ASSISTments 2017, vì sao anh chưa chọn ngay AKT để gợi ý bài khi AUC của nó đạt 0,7688?",
+        "AUC 0,7688 cho tôi biết AKT xếp hạng các lượt trả lời tốt. Tuy nhiên, trên bộ này, SAKT có mức tăng trung bình cao nhất trong bốn mô hình nơ-ron dùng GEG trong BKT. Tôi cần xem cả hai kết quả."
+      ],
+      "en": [
+        "Looking at ASSISTments 2017, why wouldn’t you immediately choose AKT for recommendations given its AUC of 0.7688?",
+        "An AUC of 0.7688 tells me AKT ranks responses well. Yet on this dataset SAKT gave the largest average gain of the four neural models using GEG in BKT. I need both results."
+      ],
+      "source": "R5 §§3.1–3.3",
+      "id": 63,
+      "context": {
+        "vi": "Bảng dự đoán chấm mô hình trên đáp án trong nhật ký. Bảng chọn bài theo dõi kết quả của người học mô phỏng sau khi nhận bài luyện.",
+        "en": "The prediction table scores models against logged answers. The selection table tracks what happens after simulated learners receive practice."
+      }
+    },
+    {
+      "slide": 30,
+      "vi": [
+        "Trên CodeWorkout, anh giải thích thế nào về bốn kết quả BKT chưa rõ và bốn kết quả IRT kém hơn chọn ngẫu nhiên?",
+        "Trong BKT, nhóm tôi chưa thể nói phiên bản nào trong bốn phiên bản GEG có lợi hay bất lợi so với chọn ngẫu nhiên. Trong IRT, người học mô phỏng tiến bộ ở cả bốn phiên bản nhưng tiến bộ nhiều hơn khi chọn ngẫu nhiên."
+      ],
+      "en": [
+        "On CodeWorkout, how do you explain four inconclusive BKT results and four IRT results below random?",
+        "In BKT, we could not tell whether any of the four GEG versions helped or hurt compared with random selection. In IRT, simulated learners improved under all four, but improved more under random selection."
+      ],
+      "source": "R5 §§3.2–3.3",
+      "id": 64,
+      "context": {
+        "vi": "Trong IRT, kết quả được đo trên một bộ câu hỏi đánh giá cố định. Báo cáo trình bày cả thay đổi qua phiên và chênh lệch so với luyện ngẫu nhiên.",
+        "en": "IRT outcomes are measured on a fixed assessment set. The report gives both the change over a session and the difference from random practice."
+      }
+    },
+    {
+      "slide": 31,
+      "vi": [
+        "Trên ASSISTments 2009, anh diễn giải thế nào về chênh lệch ước tính SAKT trừ DKT là +0,0634 điểm phần trăm?",
+        "Khi dùng GEG trong BKT, mức tăng thành thạo trung bình của SAKT cao hơn DKT 0,0634 điểm phần trăm. Khoảng tin cậy nằm hẳn trên 0, nên chiều chênh lệch rõ dù mức chênh rất nhỏ."
+      ],
+      "en": [
+        "On ASSISTments 2009, how do you interpret the SAKT-minus-DKT estimate of +0.0634 percentage points?",
+        "Using GEG in BKT, SAKT’s average mastery gain exceeded DKT’s by 0.0634 percentage points. The interval stays above zero, so the direction is clear even though the difference is tiny."
+      ],
+      "source": "R5 §3.2",
+      "id": 65,
+      "context": {
+        "vi": "Slide 31 so SAKT với DKT khi cả hai cùng dùng quy tắc GEG trong BKT. Đơn vị trên bảng là điểm phần trăm.",
+        "en": "Slide 31 compares SAKT with DKT when both use GEG in BKT. The table reports percentage points."
+      }
+    },
+    {
+      "slide": 31,
+      "vi": [
+        "Vì sao anh nhấn mạnh AUC của simpleKT tăng 0,0640 khi cả bốn khoảng tin cậy liên quan đến lợi ích chọn bài trong BKT đều chứa 0?",
+        "Trên bộ năm 2017, mã câu hỏi làm AUC của simpleKT tăng 0,0640. Để đánh giá việc chọn bài trong BKT, nhóm tôi thử cả AKT và simpleKT, mỗi mô hình với hai quy tắc. Bốn phép so sánh đó vẫn chưa cho biết mã câu hỏi có ích hay không."
+      ],
+      "en": [
+        "Why highlight the +0.0640 AUC change for simpleKT when all four relevant BKT utility intervals include zero?",
+        "On the 2017 dataset, question IDs raised simpleKT’s AUC by 0.0640. For exercise selection in BKT we tested both AKT and simpleKT with two rules each. Those four comparisons leave the benefit of IDs unresolved."
+      ],
+      "source": "R5 §§3.2, 3.5",
+      "id": 66,
+      "context": {
+        "vi": "Phép thử trên ASSISTments 2017 so phiên bản có và không có mã câu hỏi. Báo cáo tách kết quả dự đoán khỏi lợi ích của việc chọn bài.",
+        "en": "The ASSISTments 2017 experiment compares versions with and without question IDs. The report separates prediction results from exercise-selection utility."
+      }
+    },
+    {
+      "slide": 31,
+      "vi": [
+        "Cả tám khoảng tin cậy của TC trong BKT trên dữ liệu toán đều chứa 0. Điều đó có chứng minh việc nhắm mức 70% là vô ích không?",
+        "Không. Trong tám phép thử này, tôi chưa thể nói chắc nhắm mức 70% tốt hơn hay kém hơn chọn ngẫu nhiên. Kết quả vẫn cho phép cả hai khả năng."
+      ],
+      "en": [
+        "All eight math BKT intervals for TC include zero. Does that prove targeting 70% is useless?",
+        "No. In these eight tests I could not say with confidence that targeting 70% did better or worse than choosing at random. The results still allow for either possibility."
+      ],
+      "source": "R5 §3.2",
+      "id": 67,
+      "context": {
+        "vi": "TC nhắm tới bài có xác suất làm đúng dự đoán gần 70%. Trên hai bộ toán, nhóm so TC với chọn ngẫu nhiên trong BKT.",
+        "en": "TC targets an exercise with predicted correctness near 70%. On the two maths datasets, the team compared TC with random selection in BKT."
+      }
+    },
+    {
+      "slide": 32,
+      "vi": [
+        "Trong bảng, Random có giá trị 0,000. Điều đó có nghĩa là người học không tiến bộ khi luyện ngẫu nhiên không?",
+        "Số 0 có được vì lấy kết quả của quy tắc ngẫu nhiên trừ chính nó. Muốn biết luyện ngẫu nhiên có ích không, tôi phải so kết quả của người học mô phỏng ở cuối phiên với lúc họ bắt đầu."
+      ],
+      "en": [
+        "Random is shown as 0.000 in the table. Does that say a learner makes no progress with random practice?",
+        "The zero comes from subtracting the random rule’s own result from itself. To see whether random practice helped, I need to compare the simulated learners at the end of the session with where they started."
+      ],
+      "source": "R5 §§3.2, 5",
+      "id": 68,
+      "context": {
+        "vi": "Bảng so sánh trên slide 32 dùng dữ liệu ASSISTments 2009 và mô phỏng BKT. Random là mốc đối chiếu cho các quy tắc chọn bài.",
+        "en": "The comparison table on slide 32 uses ASSISTments 2009 and the BKT simulation. Random is the reference for the exercise-selection rules."
+      }
+    },
+    {
+      "slide": 32,
+      "vi": [
+        "GEG dùng BKT chấm điểm đạt mức tăng +0,609 điểm phần trăm trên ASSISTments 2009. Vì sao anh chưa thể kết luận BKT tốt hơn mọi mô hình nơ-ron?",
+        "BKT chọn bài trong một môi trường BKT, và mô hình chấm điểm của nó được khớp trên toàn bộ người học trong tập phát triển. Nó làm tốt trong thiết lập đó. Chừng ấy chưa đủ để xếp BKT trên các mô hình nơ-ron nói chung."
+      ],
+      "en": [
+        "BKT-scored GEG gained +0.609 percentage points on ASSISTments 2009. Why not conclude that BKT beats every neural model?",
+        "BKT selected exercises in a BKT environment and its scorer was fitted on all development learners. It performed well in that setup. That is not enough to rank it above neural models in general."
+      ],
+      "source": "R5 §§3.2, 5",
+      "id": 69,
+      "context": {
+        "vi": "Bảng so sánh trên slide 32 dùng dữ liệu ASSISTments 2009 và mô phỏng BKT. Random là mốc đối chiếu cho các quy tắc chọn bài.",
+        "en": "The comparison table on slide 32 uses ASSISTments 2009 and the BKT simulation. Random is the reference for the exercise-selection rules."
+      }
+    },
+    {
+      "slide": 33,
+      "vi": [
+        "Vì sao bảy trong tám phép so sánh cho kết quả tốt hơn ngẫu nhiên, trong khi chỉ một trong 12 chênh lệch giữa các mô hình là rõ ràng?",
+        "Trong BKT trên hai bộ toán, 7/8 là khi so GEG với chọn ngẫu nhiên. Còn 1/12 là số chênh lệch rõ giữa các mô hình dùng GEG. Nhiều mô hình cùng tốt hơn ngẫu nhiên vẫn có thể cho kết quả rất gần nhau."
+      ],
+      "en": [
+        "How can seven of eight comparisons beat random while only one of twelve differences between models is clear?",
+        "In BKT on the two maths datasets, 7/8 compares GEG with random. The 1/12 counts clear differences between models using GEG. Several models can beat random and still be very close to one another."
+      ],
+      "source": "R5 §§3.1–3.2 · R6 §1.1",
+      "id": 70,
+      "context": {
+        "vi": "Slide 33 tóm tắt kết quả BKT trên hai bộ toán với hai mẫu số, 8 và 12. Cả hai đều liên quan tới GEG.",
+        "en": "Slide 33 summarises BKT results on the two maths datasets using two denominators, 8 and 12. Both concern GEG."
+      }
+    },
+    {
+      "slide": 33,
+      "vi": [
+        "Anh có thể lấy một ví dụ trên slide này về hai thước đo dẫn tới hai lựa chọn khác nhau không?",
+        "Trên bộ toán 2009, AKT xếp lượt đúng cao hơn lượt sai tốt nhất. Nếu cần xác suất dự đoán sát với tỷ lệ đúng quan sát được, tôi sẽ xem xét SAKT vì nó có sai số hiệu chuẩn nhỏ nhất."
+      ],
+      "en": [
+        "Can you give an example on this slide of two metrics favouring different choices?",
+        "On the 2009 maths data, AKT ranked correct responses above incorrect ones best. If I needed probabilities close to observed success rates, I would look to SAKT, which had the smallest calibration error."
+      ],
+      "source": "R5 §3.1",
+      "id": 71,
+      "context": {
+        "vi": "Slide 33 đặt cạnh nhau AUC của AKT và sai số hiệu chỉnh ECE của SAKT trên ASSISTments 2009.",
+        "en": "Slide 33 places AKT’s AUC alongside SAKT’s calibration error (ECE) on ASSISTments 2009."
+      }
+    },
+    {
+      "slide": 34,
+      "vi": [
+        "Liệu kết luận của anh còn đúng với người mới vào AlgoVenture, khi họ chưa có lịch sử ban đầu mà mô hình dùng được không?",
+        "Tôi chưa biết. Tất cả những người nhóm tôi so sánh đều đã có đủ lịch sử mà mô hình dùng được. Với người mới chơi, chúng tôi cần thử riêng các gợi ý được đưa ra khi có rất ít lịch sử."
+      ],
+      "en": [
+        "Would your conclusions hold for brand-new AlgoVenture learners without a supported starting history?",
+        "I do not know yet. Everyone we compared already had enough history the models could use. For someone just starting the game, we need a separate test of recommendations made with very little history."
+      ],
+      "source": "R4 §6 · R6 §3",
+      "id": 72
+    },
+    {
+      "slide": 34,
+      "vi": [
+        "Vì sao anh chưa thể quy khác biệt giữa CodeWorkout và ASSISTments cho việc một bên là lập trình, bên kia là toán?",
+        "Nhật ký, ngân hàng bài và nhóm người học đều khác nhau. Chỉ với một bộ dữ liệu lập trình, tôi chưa tách được ảnh hưởng của môn học khỏi những khác biệt đó."
+      ],
+      "en": [
+        "Why can’t you attribute the difference between CodeWorkout and ASSISTments to programming versus mathematics?",
+        "The logs, exercise banks and learner groups all differ. With only one programming dataset, I cannot separate the effect of the subject from those other differences."
+      ],
+      "source": "R1 §5 · R6 §§3, 5.4",
+      "id": 73
+    },
+    {
+      "slide": 35,
+      "vi": [
+        "Nếu trước hết mở rộng thí nghiệm về độ ổn định, anh sẽ thay đổi gì và giữ cố định gì?",
+        "Tôi sẽ giữ nguyên cách chia dữ liệu, các quy tắc chọn bài và các thước đo. Tôi sẽ huấn luyện lại từ những điểm khởi đầu ngẫu nhiên khác nhau để xem các kết luận còn đúng không."
+      ],
+      "en": [
+        "If you extended the stability experiment first, what would you change and hold fixed?",
+        "I would keep the data splits, selection rules and measures fixed. I would retrain from different random starting points to see whether the conclusions still hold."
+      ],
+      "source": "R6 §§5.1, 5.4",
+      "id": 74,
+      "context": {
+        "vi": "Quy trình lưu mô hình và thông số để chạy lại. Các bản mô hình trong nghiên cứu dùng cùng giá trị khởi tạo huấn luyện.",
+        "en": "The workflow saves models and settings for reruns. The study’s checkpoints share the same training seed."
+      }
+    },
+    {
+      "slide": 35,
+      "vi": [
+        "Nếu tôi yêu cầu bằng chứng trực tiếp về sinh viên học thuật toán, tiếp theo anh sẽ đo gì?",
+        "Tôi sẽ so hai cách giao bài luyện và cho cả hai nhóm sinh viên làm cùng bài kiểm tra kỹ năng thuật toán. Tôi sẽ đo kết quả học ngay sau đó, khả năng ghi nhớ về sau và số bài cần luyện."
+      ],
+      "en": [
+        "If I required direct evidence for students learning algorithms, what would you measure next?",
+        "I would compare two ways of assigning practice and give both student groups the same algorithm-skills test. I would measure immediate learning, later retention and the number of exercises needed."
+      ],
+      "source": "R6 §§5.3–5.4",
+      "id": 75,
+      "context": {
+        "vi": "Kết quả học tập trong thí nghiệm chọn bài đến từ người học mô phỏng. Thử nghiệm với sinh viên thật là hướng nghiên cứu tiếp theo.",
+        "en": "Learning outcomes in the exercise-selection experiments come from simulated learners. A study with real students is proposed as future work."
+      }
+    },
+    {
+      "slide": 36,
+      "vi": [
+        "Nếu tôi chỉ xem phần demo, anh có thể cho tôi thấy bốn kết quả nào?",
+        "Trong phần demo, có thể kiểm tra bài tiếp theo đủ điều kiện đã mở trên bản đồ, xem lại đáp án trong Sandbox và xem tiến độ bài giao của đúng học viên. Phần demo quản trị cho thấy khi đổi trạng thái xuất bản, hệ thống cho mở hay chặn lượt làm mới."
+      ],
+      "en": [
+        "If I only watch the demo, which four outcomes can you show me?",
+        "You can check that the next eligible lesson unlocks on the map, review an answer in Sandbox and see the right learner’s assignment progress. The admin demo shows whether a new attempt opens or is blocked when the publication status changes."
+      ],
+      "source": "Canva #36 · Demo Plan",
+      "id": 76,
+      "context": {
+        "vi": "Slide 36 giới thiệu bốn phần demo: học trên bản đồ, tự luyện trong Sandbox, giao bài cho lớp và quản trị bài học.",
+        "en": "Slide 36 introduces four demo workflows: map lessons, Sandbox practice, class assignments and lesson administration."
+      }
+    },
+    {
+      "slide": 36,
+      "vi": [
+        "Anh dùng bằng chứng nào để kiểm tra phần mềm chạy đúng và để đánh giá giá trị của việc gợi ý bài?",
+        "Phần demo kiểm tra cách phần mềm hoạt động, chẳng hạn việc mở bài tiếp theo khi đủ điều kiện. Nhóm tôi đánh giá riêng việc gợi ý bằng cách so với luyện ngẫu nhiên trong mô phỏng. Muốn chứng minh tác động trên sinh viên thật vẫn cần một nghiên cứu với sinh viên."
+      ],
+      "en": [
+        "What evidence do you use for working software and for the value of exercise recommendations?",
+        "The demo tests behaviour, such as unlocking the next eligible lesson. We evaluate recommendations separately against random practice in simulation. Showing an effect on real students still requires a student study."
+      ],
+      "source": "Canva #34, #36 · Demo Plan",
+      "id": 77,
+      "context": {
+        "vi": "Slide 36 giới thiệu bốn phần demo: học trên bản đồ, tự luyện trong Sandbox, giao bài cho lớp và quản trị bài học.",
+        "en": "Slide 36 introduces four demo workflows: map lessons, Sandbox practice, class assignments and lesson administration."
+      }
+    },
+    {
+      "slide": 37,
+      "vi": [
+        "Vì sao bài tiếp theo của tôi vẫn bị khóa sau khi máy chủ xác thực lượt làm Bubble Sort của tôi?",
+        "Lượt làm được chấp nhận có nghĩa là kết quả của lượt đó hợp lệ. Muốn mở bài tiếp theo, người học còn phải đạt điều kiện hoàn thành và các điều kiện tiên quyết, đồng thời bài tiếp theo phải được xuất bản."
+      ],
+      "en": [
+        "How would you explain my next lesson staying locked after the backend verifies my Bubble Sort attempt?",
+        "An accepted attempt means the result of that run is valid. Unlocking the next lesson also requires meeting the completion and prerequisite conditions, and the next lesson must be published."
+      ],
+      "source": "Canva #37 · WF-01",
+      "id": 78,
+      "context": {
+        "vi": "Trong quy trình trên slide 37–38, người học kết thúc một lượt Bubble Sort rồi xem kết quả. Sơ đồ có cả nhánh bản đồ và nhánh gợi ý luyện thêm.",
+        "en": "In the workflow on slides 37–38, a learner finishes a Bubble Sort attempt and views the result. The diagram includes both a map branch and an optional practice recommendation."
+      }
+    },
+    {
+      "slide": 37,
+      "vi": [
+        "Khi anh yêu cầu luyện thêm Bubble Sort, bản mẫu dự đoán cụ thể điều gì?",
+        "Nó dự đoán một việc cụ thể: với bài Bubble Sort đang cân nhắc, khả năng người học quyết định đúng ở lần đầu phải chọn có đổi chỗ hai phần tử hay không là bao nhiêu? simpleKT ước lượng điều đó từ những lượt làm trước đã được chấm."
+      ],
+      "en": [
+        "What exactly does the prototype predict when you request extra Bubble Sort practice?",
+        "It predicts one specific thing: on the Bubble Sort exercise being considered, how likely is the learner to make the right first decision about swapping two items? simpleKT estimates that from previously scored attempts."
+      ],
+      "source": "Canva #27, #37 · WF-01",
+      "id": 79,
+      "context": {
+        "vi": "Phần demo có nhánh luyện thêm Bubble Sort sau khi đã có các lượt làm được chấm. Gợi ý này tách với việc mở bài tiếp theo trên bản đồ.",
+        "en": "The demo has an optional Bubble Sort practice branch after scored attempts are available. This recommendation is separate from unlocking the next map lesson."
+      }
+    },
+    {
+      "slide": 38,
+      "vi": [
+        "Nếu không dùng được gợi ý, anh sẽ chỉ cho tôi nhánh nào trên sơ đồ?",
+        "Tôi sẽ theo nhánh hiển thị kết quả đã xác thực và cho người học chọn một bài đang mở trên bản đồ. Họ vẫn nhận kết quả của lượt vừa làm. Chỉ gợi ý luyện thêm là chưa dùng được ở thời điểm đó."
+      ],
+      "en": [
+        "Which path would you show me in the diagram if recommendations are unavailable?",
+        "I would follow the branch that shows the verified result and lets the learner pick an available lesson on the map. They still get the result of their attempt. What is unavailable at that point is the optional practice recommendation."
+      ],
+      "source": "Canva #38 · WF-01",
+      "id": 80,
+      "context": {
+        "vi": "Trong quy trình trên slide 37–38, người học kết thúc một lượt Bubble Sort rồi xem kết quả. Sơ đồ có cả nhánh bản đồ và nhánh gợi ý luyện thêm.",
+        "en": "In the workflow on slides 37–38, a learner finishes a Bubble Sort attempt and views the result. The diagram includes both a map branch and an optional practice recommendation."
+      }
+    },
+    {
+      "slide": 39,
+      "vi": [
+        "Anh có thể cho tôi một ví dụ để phân biệt ba chế độ Sandbox không?",
+        "Với Bubble Sort, tôi dùng Experiment để theo dõi các bước chạy. Muốn xem nó khác Insertion Sort thế nào trên cùng một mảng, tôi dùng Compare. Để tự kiểm tra, tôi vào Challenge làm một vòng mười câu."
+      ],
+      "en": [
+        "Can you give me an example that distinguishes the three Sandbox modes?",
+        "For Bubble Sort, I use Experiment to follow its steps. To see how it differs from Insertion Sort on the same array, I use Compare. To test myself, I go into Challenge for a round of ten questions."
+      ],
+      "source": "Canva #39 · WF-02",
+      "id": 81,
+      "context": {
+        "vi": "Sandbox có các chế độ Experiment, Compare và Challenge. Sơ đồ ở slide 40 đi theo nhánh người học làm bài tự kiểm tra trong Challenge.",
+        "en": "Sandbox has Experiment, Compare and Challenge modes. The diagram on slide 40 follows a learner taking a Challenge quiz."
+      }
+    },
+    {
+      "slide": 39,
+      "vi": [
+        "Nếu người học đạt 8/10 trong Sandbox, anh liên hệ điểm đó với tiến độ bài được giao trên lớp thế nào?",
+        "Tôi hiểu 8/10 là điểm tự luyện trong Sandbox. Để kiểm tra bài được giao, tôi mở đúng bài giao đó và xem các lượt làm đã được ghi nhận cho người học ấy. Điểm Sandbox không được chuyển sang."
+      ],
+      "en": [
+        "If a learner gets 8/10 in Sandbox, how would you relate that score to class assignment progress?",
+        "I read 8/10 as a self-practice score in Sandbox. To check assigned work, I open that assignment and look at the attempts credited to that learner. The Sandbox score does not carry over."
+      ],
+      "source": "Canva #39, #41 · WF-02",
+      "id": 82
+    },
+    {
+      "slide": 40,
+      "vi": [
+        "Trên sơ đồ Challenge, anh có thể chỉ ra thao tác nào chuyển đáp án từ trạng thái đã chọn sang đã chấm không?",
+        "Bước quyết định là nộp đáp án. Chỉ chọn một phương án thì vẫn chưa được chấm. Sau khi nộp, Unity chấm đáp án và hiển thị đáp án đúng nếu người học chọn sai."
+      ],
+      "en": [
+        "Can you point out what moves an answer from selected to graded in the Challenge diagram?",
+        "The key step is submitting the answer. Selecting an option alone leaves it ungraded. After submission, Unity marks the answer and shows the correct one if the learner chose incorrectly."
+      ],
+      "source": "Canva #40 · WF-02",
+      "id": 83,
+      "context": {
+        "vi": "Sandbox có các chế độ Experiment, Compare và Challenge. Sơ đồ ở slide 40 đi theo nhánh người học làm bài tự kiểm tra trong Challenge.",
+        "en": "Sandbox has Experiment, Compare and Challenge modes. The diagram on slide 40 follows a learner taking a Challenge quiz."
+      }
+    },
+    {
+      "slide": 41,
+      "vi": [
+        "Điều gì xảy ra nếu một người trong danh sách nhận đã được giao bộ thử thách này?",
+        "Hệ thống chặn lần giao bài đó. Tôi sẽ bỏ những người đã nhận bộ bài khỏi danh sách, chọn các thành viên lớp vẫn cần nhận rồi giao lại khi chưa đến hạn nộp."
+      ],
+      "en": [
+        "What happens if someone in the recipient list has already received this challenge set?",
+        "The system blocks that assignment attempt. I would remove anyone who already received the set, select the class members who still need it and assign it again while the deadline is still ahead."
+      ],
+      "source": "Canva #41 · WF-03",
+      "id": 84,
+      "context": {
+        "vi": "Ở quy trình lớp học, giảng viên giao một bộ gồm hai thử thách cho các thành viên được chọn, kèm hạn nộp.",
+        "en": "In the classroom workflow, an instructor assigns a two-challenge set with a deadline to selected class members."
+      }
+    },
+    {
+      "slide": 42,
+      "vi": [
+        "Tôi sẽ thấy gì trong báo cáo sau khi một học viên hoàn thành thử thách đầu tiên trong hai thử thách được giao?",
+        "Tôi mở bài giao đó và chỉ vào dòng của chính học viên ấy. Khi hệ thống xác nhận họ hoàn thành thử thách đầu đúng hạn, tiến độ tăng từ 0/2 lên 1/2. Nộp trễ thì số bài hoàn thành không đổi."
+      ],
+      "en": [
+        "What should I see in the report after one learner finishes the first of two assigned challenges?",
+        "I open that assignment and point to the learner’s own entry. Once the system verifies that they completed the first challenge on time, their progress moves from zero out of two to one out of two. A late submission leaves the count unchanged."
+      ],
+      "source": "Canva #42 · WF-03",
+      "id": 85,
+      "context": {
+        "vi": "Ở quy trình lớp học, giảng viên giao một bộ gồm hai thử thách cho các thành viên được chọn, kèm hạn nộp.",
+        "en": "In the classroom workflow, an instructor assigns a two-challenge set with a deadline to selected class members."
+      }
+    },
+    {
+      "slide": 43,
+      "vi": [
+        "Anh kiểm tra thế nào để biết thời gian làm bài mà quản trị viên vừa thay đổi đã có hiệu lực?",
+        "Tôi lưu thời gian mới rồi mở lại bài để kiểm tra giá trị đã lưu. Sau đó tôi làm mới Unity, bắt đầu một lượt mới và so đồng hồ của lượt đó với giá trị tôi đã đặt."
+      ],
+      "en": [
+        "How would you verify that an administrator’s change to the time limit took effect?",
+        "I save the new time limit and reopen the lesson to check the stored value. Then I refresh Unity, start a new attempt and compare its timer with the value I set."
+      ],
+      "source": "Canva #43 · WF-04",
+      "id": 86,
+      "context": {
+        "vi": "Trong demo quản trị, quản trị viên lưu cấu hình bài trên web rồi người học mở lại bài đó trong Unity.",
+        "en": "In the administration demo, an administrator saves lesson settings on the web and the learner revisits the same lesson in Unity."
+      }
+    },
+    {
+      "slide": 44,
+      "vi": [
+        "Anh có thể mô tả một cách kiểm tra xem việc ngừng xuất bản bài học làm thay đổi điều gì không?",
+        "Tôi chọn bài mà người học đã có tiến độ, ngừng xuất bản rồi làm mới trò chơi. Với cùng người học đó, tôi kiểm tra hai việc: tiến độ cũ vẫn xem được và không thể bắt đầu lượt làm mới."
+      ],
+      "en": [
+        "Can you describe a check that shows what unpublishing a lesson changes?",
+        "I choose a lesson where the learner already has recorded progress, unpublish it and refresh the game. With the same learner I check two things: the old progress is still visible, and a new attempt cannot be started."
+      ],
+      "source": "Canva #44 · WF-04",
+      "id": 87,
+      "context": {
+        "vi": "Trong demo quản trị, quản trị viên lưu cấu hình bài trên web rồi người học mở lại bài đó trong Unity.",
+        "en": "In the administration demo, an administrator saves lesson settings on the web and the learner revisits the same lesson in Unity."
+      }
+    },
+    {
+      "slide": 45,
+      "vi": [
+        "Trước khi kết thúc, anh muốn tôi nhớ điều gì khi chọn mô hình cho AlgoVenture?",
+        "Tôi sẽ đánh giá mô hình dựa cả vào điều xảy ra sau khi nó gợi ý bài. AKT dẫn đầu về AUC trên cả ba bộ dữ liệu, nhưng riêng kết quả ấy chưa cho biết sinh viên thật có học được nhiều hơn từ các bài nó gợi ý hay không."
+      ],
+      "en": [
+        "Before we close, what should I remember when choosing a model for AlgoVenture?",
+        "I would judge the model by what happens after it recommends an exercise, too. AKT led on AUC on all three datasets, but that alone cannot tell us whether real students learn more from its recommendations."
+      ],
+      "source": "Canva #33, #45 · Key Findings",
+      "id": 88
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Nếu hoạt ảnh sắp xếp trông có vẻ đúng, anh còn kiểm tra gì trước khi dùng nó để đặt câu hỏi?",
+        "Tôi sẽ đối chiếu từng lần so sánh và đổi chỗ với thuật toán gốc. Mảng cuối đúng vẫn có thể che mất một bước sai ở giữa, và đó có thể chính là bước người học được yêu cầu dự đoán."
+      ],
+      "en": [
+        "If the sorting animation looks right, what else would you check before using it for questions?",
+        "I would check each comparison and swap against the reference algorithm. A correct final array can hide a wrong intermediate step, and that step might be the one the learner is asked to predict."
+      ],
+      "source": "R1 §2, §4.2; R2 §6",
+      "id": 89
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Tôi có thể kiểm tra đóng góp riêng của từng thành viên bằng cách nào?",
+        "Tôi sẽ bắt đầu từ Báo cáo 2. Minh được giao phần thí nghiệm, Tấn Dũng phụ trách cổng web, Sơn phụ trách máy chủ, còn Linh phụ trách trò chơi Unity. Tôi sẽ đối chiếu từng nhiệm vụ với kết quả, mã hoặc bài kiểm thử tương ứng."
+      ],
+      "en": [
+        "How could I check each member’s individual contribution?",
+        "I would start with Report 2. Minh was assigned experiments, Tấn Dũng the web portal, Sơn the server and Linh the Unity game. I would match each assignment to its results, code or tests."
+      ],
+      "source": "R2 §5",
+      "id": 90
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Phát hiện nào từ nghiên cứu trước khiến anh dùng hai môi trường mô phỏng người học?",
+        "Doroudi và cộng sự nhận thấy kết quả của một quy tắc dạy học có thể đổi khi mô hình người học thay đổi. Điều đó khiến nhóm tôi thử cùng một quy tắc chọn bài trong cả BKT lẫn IRT."
+      ],
+      "en": [
+        "Which finding from earlier work led you to use two learner simulators?",
+        "Doroudi and colleagues found that a teaching rule’s results can change with the learner model. That prompted us to test the same selection rule in both BKT and IRT."
+      ],
+      "source": "R3 §3.2.2, §4",
+      "id": 91,
+      "context": {
+        "vi": "Phần tổng quan nghiên cứu xem xét cách đánh giá một quy tắc dạy học khi thay đổi mô hình đại diện cho người học.",
+        "en": "The literature review considers how to evaluate a teaching rule when the model representing the learner changes."
+      }
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Hai bài tập bằng điểm theo quy tắc chọn bài. Anh quyết định thế nào để người khác có thể lặp lại được kết quả?",
+        "Khi bằng điểm, tôi lấy bài đứng trước theo thứ tự cố định trong ngân hàng bài. Với cùng lịch sử và cùng các bài ứng viên, chạy lại vẫn chọn đúng bài ấy."
+      ],
+      "en": [
+        "Two exercises tie under the selection rule. How do you make the decision reproducible?",
+        "For a tie, I take the exercise that comes first in the fixed question-bank order. With the same history and the same candidate exercises, a rerun will pick the same one."
+      ],
+      "source": "R4 §4.2.2–4.2.3",
+      "id": 92,
+      "context": {
+        "vi": "Ở một bước chọn bài, quy tắc chấm các bài trong danh sách hiện tại. Hai ứng viên có thể nhận cùng điểm.",
+        "en": "At a selection step, the rule scores exercises on the current menu. Two candidates can receive the same score."
+      }
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Anh sẽ giải thích thế nào cho một giảng viên về sự khác nhau giữa xác suất trả lời đúng và việc hiểu bài?",
+        "Ngay trong BKT, người chưa nắm kỹ năng vẫn có thể đoán đúng một câu. Vì vậy, khả năng làm đúng câu tiếp theo dù cao vẫn chưa đủ để kết luận người học đã hiểu bài."
+      ],
+      "en": [
+        "How would you explain the difference between a correct-answer probability and understanding to a teacher?",
+        "Even in BKT, someone who has not mastered a skill can guess an answer correctly. So a high chance of answering the next question correctly is not enough to establish understanding."
+      ],
+      "source": "R3 §3.3; R5 §3.1–3.2",
+      "id": 93
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Đề cương của anh đặt mục tiêu 2.000 người dùng đồng thời. Anh cần bằng chứng nào mới có thể kết luận hệ thống đạt mục tiêu đó?",
+        "2.000 người dùng đồng thời là mục tiêu trong đề cương. Tôi cần thử tải ở mức đó, ghi thời gian đáp ứng, tỷ lệ lỗi, phần cứng và các thao tác được thử. Thí nghiệm chọn bài không đo các yếu tố này."
+      ],
+      "en": [
+        "Your proposal targets 2,000 concurrent users. What evidence would establish that the system meets that target?",
+        "Two thousand concurrent users is a proposal target. I would need a load test at that level with response times, error rates, hardware and operations tested. The exercise-selection experiments did not measure those."
+      ],
+      "source": "RBL §3.1d; R5 §6.3; R6 §5.2",
+      "id": 94
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Nếu một nhóm khác muốn kiểm tra một con số, anh sẽ cung cấp cho họ những gì?",
+        "Tôi sẽ chỉ rõ nguồn và phiên bản dữ liệu, giải thích cách lọc và cách chia người học. Để họ tính lại con số ấy, tôi sẽ cung cấp mô hình đã lưu, các thiết lập và mã tính toán."
+      ],
+      "en": [
+        "Another group wants to verify one number. What would you give them?",
+        "I would identify the data source and version and explain the filtering and learner splits. To let them reproduce that number, I would provide the saved model, settings and calculation code."
+      ],
+      "source": "R2 §7.1; R4 §4.3",
+      "id": 95,
+      "context": {
+        "en": "Report 5 gives numerical results for each experiment, including AUC values for predicting responses.",
+        "vi": "Báo cáo 5 trình bày số liệu của từng thí nghiệm, trong đó có các giá trị AUC khi dự đoán câu trả lời."
+      }
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Khi dùng dữ liệu người học công khai, anh vẫn có những trách nhiệm gì?",
+        "Nhóm tôi dùng mã người học và báo cáo kết quả theo nhóm. Việc chia sẻ vẫn phải theo điều kiện của nguồn dữ liệu. Với nghiên cứu trong lớp, tôi cần có sự đồng thuận và giải thích rõ dữ liệu sẽ được dùng thế nào."
+      ],
+      "en": [
+        "What responsibilities remain when you use public learner data?",
+        "We use learner codes and report group results. Sharing remains subject to the source’s terms. For a classroom study, I would need consent and a clear explanation of how the data would be used."
+      ],
+      "source": "R4 §2.4; R6 §5.4",
+      "id": 96
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Nếu ứng dụng phía người học báo nhầm rằng một bài đã hoàn thành, gợi ý tiếp theo có thể bị ảnh hưởng thế nào?",
+        "Gợi ý tiếp theo có thể dựa trên một kết quả người học chưa từng đạt. Vì vậy, trước khi dùng bản ghi, máy chủ cần xác minh người học, lượt làm của họ và kết quả lượt đó."
+      ],
+      "en": [
+        "If a client incorrectly reports a completed exercise, how could that affect the next recommendation?",
+        "The next recommendation could rely on something the learner never achieved. That is why the server needs to verify the learner, their attempt and its outcome before using the record."
+      ],
+      "source": "R1 §3, §6; R2 §2.1",
+      "id": 97
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Trong một màn sắp xếp, anh sẽ tính hành động nào là một lượt làm bài?",
+        "Tôi sẽ ghi nhận lựa chọn có đổi chỗ hai phần tử hay không khi người học gửi câu trả lời. Khi đó tôi có một đáp án đúng hoặc sai gắn với một kỹ năng. Còn tạm dừng hoạt ảnh thì không có đáp án nào để chấm."
+      ],
+      "en": [
+        "In a sorting level, which action would you count as an attempt?",
+        "I would record the learner’s submitted swap decision. That gives me a correct or incorrect answer linked to a skill. Pausing the animation gives me no answer to score."
+      ],
+      "source": "R1 §2; R2 §1.2; R6 §5.3",
+      "id": 98
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Nếu điểm tăng sau khi chơi, anh sẽ tách tác dụng của gợi ý thích ứng khỏi tác dụng của chính trò chơi thế nào?",
+        "Tôi sẽ giữ nguyên trò chơi, nội dung và phản hồi cho hai nhóm, chỉ thay đổi cách giao bài luyện. Sau đó cả hai cùng làm một bài kiểm tra gồm các câu mới để nhóm tôi so kết quả."
+      ],
+      "en": [
+        "If scores improve after playing, how would you separate adaptive recommendations from the effect of the game itself?",
+        "I would keep the game, content and feedback the same for both groups and change only how practice is assigned. Both would then take the same test with new questions so we could compare outcomes."
+      ],
+      "source": "R1 §5–6; R6 §4, §5.4",
+      "id": 99,
+      "context": {
+        "vi": "Kết quả học tập trong thí nghiệm chọn bài đến từ người học mô phỏng. Thử nghiệm với sinh viên thật là hướng nghiên cứu tiếp theo.",
+        "en": "Learning outcomes in the exercise-selection experiments come from simulated learners. A study with real students is proposed as future work."
+      }
+    },
+    {
+      "group": "general",
+      "vi": [
+        "Là giảng viên, tôi cần biết gì trước khi dùng một gợi ý bài tập?",
+        "Tôi sẽ cho giảng viên biết bài đó luyện kỹ năng nào, tiêu chí chọn bài nào khiến nó được ưu tiên và liệu lịch sử của người học có đủ để mô hình chấm điểm bài đó hay chưa."
+      ],
+      "en": [
+        "As an instructor, what would I need to know before using a recommendation?",
+        "I would tell the instructor which skill the exercise practises, what selection criterion favoured it and whether there is enough learner history for the model to score it."
+      ],
+      "source": "R2 §2.1; R6 §2.2, §5.3",
+      "id": 100
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Bản đăng ký của anh đề xuất dùng đặc trưng mã nguồn. Bằng chứng nào cho thấy anh đã kiểm tra chúng?",
+        "Mã nguồn là phần đã đề xuất. Các thí nghiệm của nhóm tôi dùng mã bài tập, nhãn kỹ năng và lịch sử trả lời. Chúng tôi chưa thử mô hình nhận chương trình do người học viết làm đầu vào."
+      ],
+      "en": [
+        "Your registration proposed source-code features. What evidence shows you tested them?",
+        "Source code was proposed. Our experiments used exercise IDs, skill tags and response histories. We have not tested a model that takes the learners’ programs as input."
+      ],
+      "source": "RBL §4 B–C; R5 §5, §6.4; R6 §5.1",
+      "id": 101,
+      "context": {
+        "vi": "Đề cương đề cập đến đặc trưng trích từ chương trình người học viết. Mã câu hỏi là mã nhận diện bài tập.",
+        "en": "The proposal mentions features extracted from learners’ programs. A question ID identifies an exercise."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Anh đã so sánh ba bộ dữ liệu. Vì sao khả năng chuyển mô hình sang miền khác vẫn còn là câu hỏi mở?",
+        "Nhóm tôi huấn luyện và kiểm tra riêng trong từng bộ dữ liệu. Muốn kiểm tra khả năng chuyển miền, tôi sẽ ghép các kỹ năng tương ứng giữa hai bộ rồi đánh giá mô hình đã học ở bộ thứ nhất trên người học của bộ thứ hai."
+      ],
+      "en": [
+        "You compared three datasets. Why does that leave cross-domain transfer open?",
+        "We trained and tested separately within each dataset. To test transfer, I would match the skills across datasets and evaluate a model trained on the first one with learners from the second."
+      ],
+      "source": "R5 §2.1, §6.4; R6 §5.4",
+      "id": 102
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Vì sao tôi nên thận trọng với các kết luận về sinh viên Việt Nam học thuật toán?",
+        "Hai bộ dữ liệu chính của nhóm tôi là dữ liệu toán. Bộ lập trình chỉ có 50 bài đủ điều kiện và dùng các lần chạy đầu tiên. Chúng tôi chưa đo kết quả của sinh viên Việt Nam học thuật toán ngay trong AlgoVenture."
+      ],
+      "en": [
+        "Why should I be cautious about claims for Vietnamese students learning algorithms?",
+        "Our two main datasets are from maths. The programming set has only 50 eligible exercises and uses first runs. We have no measured outcome for Vietnamese students learning algorithms in AlgoVenture itself."
+      ],
+      "source": "R4 §2.3; R5 §2.1, §6.4",
+      "id": 103,
+      "context": {
+        "vi": "Kết quả học tập trong thí nghiệm chọn bài đến từ người học mô phỏng. Thử nghiệm với sinh viên thật là hướng nghiên cứu tiếp theo.",
+        "en": "Learning outcomes in the exercise-selection experiments come from simulated learners. A study with real students is proposed as future work."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Nếu một sinh viên cần sửa chương trình nhiều lần mới giải được bài, quy tắc chỉ lấy lần chạy đầu của anh bỏ sót điều gì?",
+        "Tôi chỉ thấy lần chạy đầu có đạt trọn điểm hay không. Những lần sửa sau bị bỏ qua, và một chương trình gần đúng cũng nhận cùng nhãn với chương trình không được điểm nào."
+      ],
+      "en": [
+        "If a student needs several edits to solve a task, what does your first-run rule miss?",
+        "I only see whether the first run earned full credit. Later fixes are lost, and a nearly correct program gets the same label as one that earned no credit."
+      ],
+      "source": "R4 §2.3, §6; R6 §3",
+      "id": 104,
+      "context": {
+        "vi": "CodeWorkout ghi các lần chạy chương trình. ASSISTments ghi tương tác của người học khi làm bài toán.",
+        "en": "CodeWorkout records program runs. ASSISTments records learners’ interactions with maths exercises."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Người học có nhiều lượt trả lời có ảnh hưởng đến điểm xếp hạng trong từng người bằng người có ít lượt không?",
+        "Không nhất thiết. Trọng số của mỗi người phụ thuộc vào số cặp gồm một lượt đúng và một lượt sai mà họ đóng góp. Ai có nhiều cặp như vậy hơn sẽ có ảnh hưởng lớn hơn."
+      ],
+      "en": [
+        "Does a learner with many responses have the same influence on your within-learner ranking score as one with few?",
+        "Not necessarily. Each learner is weighted by the number of correct–incorrect pairs they supply. The learner with more such pairs has more influence."
+      ],
+      "source": "R4 §3.1, §5; R6 §3",
+      "id": 105,
+      "context": {
+        "vi": "Trên slide, AUC tổng thể xét các lượt trả lời trong cả nhóm. Rank là chỉ số riêng để xét thứ tự các lượt trả lời của cùng một người.",
+        "en": "The slide reports overall AUC across the group and a separate Rank measure for ordering responses from the same learner."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Trên CSEDM, vì sao độ khớp của dự đoán vẫn chưa cho biết sinh viên thật có quên sau mỗi bài tập hay không?",
+        "Thiết lập IRT cơ sở trên CSEDM vốn đã giả định có quên. Mô hình giữ nguyên năng lực thực ra có điểm Brier tốt hơn một chút. Dữ liệu này chưa chứng minh được sinh viên quên sau mỗi câu."
+      ],
+      "en": [
+        "In CSEDM, why does predictive fit leave open whether real students forget after each exercise?",
+        "The base CSEDM IRT setting already assumed forgetting. A model with unchanged ability actually had a slightly better Brier score. These data cannot establish that students forget after every question."
+      ],
+      "source": "R6 §3; R4 §4.2.1",
+      "id": 106,
+      "context": {
+        "vi": "Trong phân tích CSEDM, nhóm đối chiếu một thiết lập IRT có quên với một mô hình giữ nguyên năng lực.",
+        "en": "The CSEDM analysis compares an IRT setting with forgetting against a model that keeps proficiency fixed."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Các khoảng tin cậy anh đã công bố có bao hàm độ bất định do ước lượng lại mô hình mô phỏng người học không?",
+        "Không. Khi tính các khoảng đã báo cáo, mô hình và thông số mô phỏng được giữ cố định. Muốn đo độ bất định do ước lượng các thông số đó, tôi phải ước lượng lại rồi lặp lại phép so sánh."
+      ],
+      "en": [
+        "Would your published confidence intervals cover uncertainty from refitting the learner simulator?",
+        "No. The reported intervals keep the model and simulator settings fixed. To measure uncertainty from estimating those settings, I would need to refit them and repeat the comparison."
+      ],
+      "source": "R4 §3.2, §6; R6 §2",
+      "id": 107,
+      "context": {
+        "vi": "Báo cáo dùng các khoảng tin cậy để thể hiện độ bất định khi so sánh kết quả của các quy tắc chọn bài.",
+        "en": "The report uses confidence intervals to express uncertainty when comparing outcomes across selection rules."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Vì sao một đoạn báo cáo nêu một phép so sánh có chênh lệch rõ, còn đoạn khác lại nêu hai?",
+        "Phân tích chính dùng khoảng tin cậy đồng thời trong từng bộ dữ liệu. Trong 12 cặp mô hình trên hai bộ toán, một cặp có chênh lệch rõ. Phân tích bổ sung dùng hiệu chỉnh Holm riêng cho 12 cặp đó và thấy hai cặp. Tôi báo cáo kết quả của phân tích chính."
+      ],
+      "en": [
+        "Why does one passage report one clear comparison and another report two?",
+        "The main analysis uses simultaneous intervals within each dataset. Across the twelve model pairs on the two maths datasets, one difference was clear. The supplementary Holm adjustment on just those twelve pairs found two. I report the main result."
+      ],
+      "source": "R4 §5; R5 §3.2, §4.3",
+      "id": 108,
+      "context": {
+        "vi": "Báo cáo 5 có phân tích chính và phân tích bổ sung cho 12 cặp so sánh trực tiếp giữa các mô hình dùng GEG trong BKT trên hai bộ toán.",
+        "en": "Report 5 gives a main analysis and a supplementary analysis of twelve head-to-head comparisons between models using GEG in BKT on the two maths datasets."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Trên CSEDM, ưu tiên kỹ năng còn yếu cho mức tăng ước tính +1,250 điểm phần trăm trong BKT. Vì sao anh chưa khuyên dùng ngay?",
+        "Mức trung bình là dương, nhưng kết quả BKT vẫn cho phép khả năng quy tắc này kém hơn chọn ngẫu nhiên. Trong IRT, nó thực sự kém hơn ngẫu nhiên. Với bằng chứng ấy, tôi chưa khuyên dùng."
+      ],
+      "en": [
+        "In CSEDM, prioritising weak skills produced an estimated +1.250 percentage points in BKT. Why not recommend it immediately?",
+        "The average is positive, but the BKT result still allows the rule to be worse than random. In IRT it did worse than random. I would not recommend it on that evidence."
+      ],
+      "source": "R5 §3.6",
+      "id": 109,
+      "context": {
+        "en": "In the CSEDM curriculum supplement, the reported gain is relative to random selection. The team tested the rule in both BKT and IRT.",
+        "vi": "Trong phần bổ sung về toàn chương trình trên CSEDM, mức tăng được tính so với chọn ngẫu nhiên. Nhóm thử quy tắc này trong cả BKT và IRT."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Anh có thể coi quy tắc nhìn thấy trạng thái ẩn của người học là giới hạn trên về hiệu quả của cả buổi học không?",
+        "Không. Quy tắc ấy biết trạng thái thật của người học trong mô phỏng, nhưng chỉ chọn bài có kết quả kỳ vọng tốt nhất ở bước kế tiếp. Nó không tìm chuỗi bài tốt nhất cho cả buổi, nên kết quả của nó không phải giới hạn trên cho cả buổi học."
+      ],
+      "en": [
+        "Can you call the rule that sees the learner’s hidden state an upper bound for an entire lesson?",
+        "No. That rule knows the learner’s true state in the simulation, but it picks the exercise with the best expected outcome one step ahead. It does not search for the best whole sequence, so its result is not a ceiling for the entire lesson."
+      ],
+      "source": "R4 §4.2.2, §5; R6 §3",
+      "id": 110,
+      "context": {
+        "vi": "Oracle là quy tắc đối chứng được xem trạng thái thật của người học mô phỏng khi chọn bài. Quy tắc thông thường không được xem trạng thái ấy.",
+        "en": "The oracle is a reference rule that sees the simulated learner’s true state when choosing an exercise. Ordinary rules do not see that state."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Một bài cần hai kỹ năng. Vì sao đảo thứ tự nhãn kỹ năng có thể làm đổi gợi ý của mô hình nơ-ron?",
+        "Khi chấm bài tiếp theo, mô hình dùng nhãn kỹ năng đầu tiên. Đảo hai nhãn sẽ đổi kỹ năng mà nó nhìn thấy. Bài vẫn như cũ, nhưng điểm của bài có thể đổi, kéo theo gợi ý cũng có thể đổi."
+      ],
+      "en": [
+        "A task requires two skills. Why might swapping their label order change a neural recommendation?",
+        "When scoring the next exercise, the model uses the first skill tag. Reordering the two tags changes which skill it sees. The exercise stays the same, but its score and hence the recommendation can change."
+      ],
+      "source": "R4 §2.3, §6; R6 §3",
+      "id": 111,
+      "context": {
+        "vi": "Một bài có thể được gắn nhiều nhãn kỹ năng. Khi chọn bài, mô hình phải chấm điểm bài ứng viên trước khi thấy câu trả lời.",
+        "en": "An exercise may have several skill tags. During selection the model must score a candidate before seeing its answer."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Khi bỏ nhánh mã câu hỏi của AKT, có phải anh chỉ thay đổi một yếu tố không?",
+        "Không. Bỏ nhánh mã câu hỏi còn làm thay đổi số tham số AKT học và cách nó ràng buộc các tham số đó trong quá trình huấn luyện. Nhóm tôi đo tác động của việc bỏ cả nhánh."
+      ],
+      "en": [
+        "When you removed AKT’s question-ID branch, did you change only one thing?",
+        "No. Removing the ID branch also changes how many parameters AKT learns and how it constrains them during training. We measured the effect of removing that whole branch."
+      ],
+      "source": "R5 §3.5, §4.5; R6 §5.1",
+      "id": 112,
+      "context": {
+        "vi": "Nhóm huấn luyện các phiên bản có và không có nhánh mã câu hỏi để kiểm tra ảnh hưởng của việc nhận diện từng bài.",
+        "en": "The team trained versions with and without the question-ID branch to test the effect of identifying individual exercises."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Bộ 472 câu đánh giá chung có giải thích được vì sao BKT và IRT cho kết quả khác nhau không?",
+        "Chưa. Cùng 472 câu hỏi cho tôi một cách đo kết quả thống nhất. Hai mô phỏng vẫn biểu diễn kỹ năng, việc học và việc quên theo những cách khác nhau. Muốn tách riêng nguyên nhân, tôi phải thay từng giả định một."
+      ],
+      "en": [
+        "Does the common 472-item probe explain why BKT and IRT gave different results?",
+        "Not yet. The same 472 questions give me a common way to measure the outcomes. The simulators still represent skills, learning and forgetting differently. I would need to change one assumption at a time to isolate the cause."
+      ],
+      "source": "R4 §4.2.3, §5; R6 §3",
+      "id": 113,
+      "context": {
+        "vi": "Trên ASSISTments 2017, nhóm đánh giá BKT và IRT trên cùng một bộ 472 câu để so kết quả theo cùng thước đo.",
+        "en": "On ASSISTments 2017, the team evaluated BKT and IRT on the same 472 assessment items to compare outcomes on a common scale."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Nếu lợi thế chỉ là 0,00520 điểm phần trăm nhưng khoảng tin cậy nằm trên 0, anh có cho rằng đáng triển khai không?",
+        "Chỉ dựa vào đó thì chưa. Quy tắc này nhỉnh hơn chọn ngẫu nhiên trong mô phỏng, nhưng chênh lệch rất nhỏ. Trước khi triển khai, tôi muốn thấy mức tăng đủ lớn để có ý nghĩa với người học thật."
+      ],
+      "en": [
+        "If an advantage is only 0.00520 percentage points but its interval is above zero, would you call it worth deploying?",
+        "Not on that basis. The rule edged out random in simulation, but the difference was tiny. Before deployment I would want to see a gain large enough to matter to real learners."
+      ],
+      "source": "R5 §3.3; R6 §4, §5.4",
+      "id": 114,
+      "context": {
+        "vi": "Con số này là mức hơn chọn ngẫu nhiên tính theo điểm phần trăm trong thí nghiệm GEG với IRT trên dữ liệu toán.",
+        "en": "This figure is an advantage over random selection in percentage points from the GEG experiment with IRT on maths data."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Nếu không ai đạt ngưỡng ở tất cả kỹ năng trong 30 câu, có phải mọi quy tắc chọn bài đều thất bại không?",
+        "Không. Để mỗi kỹ năng còn dưới ngưỡng được luyện ít nhất một lần, đã cần tối thiểu 80 lượt trong bộ toán 2017 và 90 lượt trong bộ 2009. Với 30 lượt, không quy tắc nào có thể cho người học luyện đủ một lượt qua các kỹ năng đó."
+      ],
+      "en": [
+        "If nobody reached the all-skill threshold in 30 questions, did every policy fail?",
+        "No. Even covering the skills still below threshold would require at least 80 turns in the 2017 maths data and 90 in the 2009 data. With only 30 turns, no rule could cover them all."
+      ],
+      "source": "R4 §4.2.3; R5 §3.6",
+      "id": 115,
+      "context": {
+        "vi": "Nhóm thử tiêu chí nắm vững cho một kỹ năng và cho toàn bộ kỹ năng mục tiêu. Phiên luyện còn có giới hạn số bài được làm.",
+        "en": "The team tested mastery criteria for one skill and for the full set of target skills. Practice sessions also have an exercise limit."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Anh đánh giá hai quy tắc dừng ở hai thời điểm kết thúc khác nhau. Vì sao kết quả chung có thể trông tốt hơn khi dừng sớm?",
+        "Trong IRT, các kỹ năng không được luyện có thể giảm sau mỗi lượt. Dừng sớm đồng nghĩa với đo sớm hơn, khi những kỹ năng đó trải qua ít lượt có thể suy giảm hơn. Điều này có thể khiến kết quả chung trông tốt hơn."
+      ],
+      "en": [
+        "You assessed the two stopping rules at different end times. Why might overall performance look better after stopping early?",
+        "In IRT, unpractised skills can decline each turn. Stopping early means measuring them sooner, after fewer opportunities to decay. That can make the overall score look better."
+      ],
+      "source": "R5 §3.6, §4.4",
+      "id": 116,
+      "context": {
+        "vi": "Ở bài luyện một kỹ năng, nhóm so hai cách trên cùng chuỗi luyện tập: làm đủ số lượt hoặc dừng khi ước tính đã đạt ngưỡng.",
+        "en": "In a single-skill lesson, the study compares using the full practice sequence with stopping once estimated mastery reaches the threshold."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Nếu tự chạy lại nghiên cứu một cách độc lập, tôi sẽ gặp điểm yếu nào?",
+        "Người chạy lại có thể dùng mã, các thiết lập và các mô hình đã lưu, nhưng hồ sơ huấn luyện thiếu thông tin phần cứng cụ thể và phiên bản vá Python chính xác. Tôi sẽ ghi lại cả hai rồi chạy lại nghiên cứu trong một môi trường mới."
+      ],
+      "en": [
+        "What weakness would I encounter in an independent reproduction?",
+        "Someone rerunning the study can use the code, settings and saved models, but the training records lack the exact hardware and Python patch version. I would document both and rerun the work in a fresh environment."
+      ],
+      "source": "R4 §6; R6 §5.2, §5.4",
+      "id": 117,
+      "context": {
+        "vi": "Quy trình lưu mô hình và thông số để chạy lại. Các bản mô hình trong nghiên cứu dùng cùng giá trị khởi tạo huấn luyện.",
+        "en": "The workflow saves models and settings for reruns. The study’s checkpoints share the same training seed."
+      }
+    },
+    {
+      "group": "weak",
+      "vi": [
+        "Nghiên cứu chưa được đăng ký trước. Anh sẽ làm gì để lần kiểm chứng tiếp theo đáng tin cậy hơn?",
+        "Tôi sẽ công bố trước câu hỏi chính, nhóm người học, thước đo, quy tắc dừng và các nhóm sẽ được so sánh. Nếu nhận thấy điều mới sau khi xem dữ liệu, tôi sẽ ghi rõ đó là phân tích thăm dò."
+      ],
+      "en": [
+        "The study was not preregistered. How would you strengthen the next replication?",
+        "I would publish the main question, learner group, measures, stopping rule and comparison groups in advance. If I spotted something new after seeing the data, I would label that analysis as exploratory."
+      ],
+      "source": "R4 §6; R6 §5.4",
+      "id": 118
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "vi": "AlgoVenture",
+      "en": "AlgoVenture",
+      "cue": {
+        "vi": "AlgoVenture cho người học luyện thuật toán từng bước. Nhóm tôi dùng mô phỏng để xem khi giữ nguyên quy tắc chọn bài, mô hình dự đoán chính xác hơn có giúp quy tắc ấy chọn bài tốt hơn không.",
+        "en": "AlgoVenture lets learners practise algorithms one step at a time. We used simulation to ask whether the same selection rule chooses better exercises when its predictor is more accurate."
+      }
+    },
+    {
+      "slide": 2,
+      "vi": "Bối cảnh",
+      "en": "Context",
+      "cue": {
+        "vi": "Hình vẽ tĩnh có thể cho thấy mảng đã sắp xếp, nhưng người học vẫn cần hiểu vì sao hai phần tử đổi chỗ. Trong Unity, người học dự đoán rồi thực hiện từng bước. Nhóm tôi nghiên cứu xem sau đó nên cho họ luyện bài nào.",
+        "en": "A static diagram can show a sorted array, yet the learner still needs to understand why two items swap. In Unity, learners predict and perform the steps, and our study asks what practice should come next."
+      }
+    },
+    {
+      "slide": 3,
+      "vi": "Vấn đề",
+      "en": "Problem",
+      "cue": {
+        "vi": "Nhật ký chỉ ghi câu trả lời cho những bài người học đã thử. Để so sánh các cách chọn bài từ cùng một điểm xuất phát, nhóm tôi chạy từng quy tắc với người học mô phỏng.",
+        "en": "Logs record answers only for attempted exercises. To compare alternative choices from the same starting point, we ran each selection rule with simulated learners."
+      }
+    },
+    {
+      "slide": 4,
+      "vi": "Mục tiêu nghiên cứu",
+      "en": "Research Objectives",
+      "cue": {
+        "vi": "Chúng tôi hỏi mô hình dự đoán tốt đến đâu và liệu dự đoán tốt hơn có giúp chọn bài tốt hơn. Câu hỏi thứ ba xem kết quả thay đổi thế nào khi đổi giả định mô phỏng, bỏ mã câu hỏi hoặc dừng luyện sớm.",
+        "en": "We ask how well the models predict and whether better predictions lead to better exercise choices. Our third question tests how results change under different simulator assumptions, removal of item IDs or early stopping."
+      }
+    },
+    {
+      "slide": 5,
+      "vi": "Nghiên cứu liên quan",
+      "en": "Prior Work",
+      "cue": {
+        "vi": "Nghiên cứu trước cho thấy các mô hình có sai số dự đoán gần nhau vẫn có thể đề xuất số bài luyện khác nhau. Vì vậy, nhóm tôi đánh giá cả những quyết định đưa ra từ các dự đoán ấy.",
+        "en": "Earlier studies showed that models with similar prediction error can recommend different amounts of practice. That motivated us to evaluate the decisions made from the predictions."
+      }
+    },
+    {
+      "slide": 6,
+      "vi": "Các thước đo đánh giá",
+      "en": "Evaluation Metrics",
+      "cue": {
+        "vi": "AUC cho biết mô hình xếp các dự đoán theo thứ tự tốt đến đâu. Độ hiệu chuẩn cho biết xác suất dự đoán gần với tỷ lệ đúng quan sát được đến đâu. Với mỗi quy tắc chọn bài, nhóm tôi đo cả mức tiến bộ và số câu người học đã thử.",
+        "en": "AUC measures how predictions are ordered, while calibration checks whether predicted probabilities match observed rates. For practice policies, we measure both gains and the number of questions attempted."
+      }
+    },
+    {
+      "slide": 7,
+      "vi": "Phân tích mức độ đáp ứng và khoảng trống · Câu hỏi còn bỏ ngỏ",
+      "en": "Fit–Gap Analysis · Open questions",
+      "cue": {
+        "vi": "Điều còn bỏ ngỏ là làm thế nào để dự đoán chính xác giúp đưa ra quyết định dạy học hữu ích. Nhóm tôi xem xét vai trò của mã câu hỏi, các giả định về học và quên, và cái giá của việc dừng luyện sớm.",
+        "en": "The open question is how an accurate prediction translates into a useful teaching decision. We examine question identity, assumptions about learning and forgetting, and the cost of stopping early."
+      }
+    },
+    {
+      "slide": 8,
+      "vi": "Phân tích mức độ đáp ứng và khoảng trống · Đóng góp của nhóm",
+      "en": "Fit–Gap Analysis · Our contributions",
+      "cue": {
+        "vi": "Chúng tôi giữ cùng nhóm người học và quy tắc chọn bài để so bốn mô hình. Sau đó, chúng tôi kiểm tra vai trò của nhánh mã câu hỏi, so hai môi trường mô phỏng và thử quy tắc dừng sớm.",
+        "en": "We compare four models while holding the learners and selection rule fixed. We then test the role of the question-ID branch, compare simulator environments and examine early stopping."
+      }
+    },
+    {
+      "slide": 9,
+      "vi": "Thiết kế nghiên cứu",
+      "en": "Research Design",
+      "cue": {
+        "vi": "Sau khi sắp xếp nhật ký theo thứ tự sự kiện, chúng tôi chia dữ liệu theo người học. Một nhánh kiểm tra dự đoán trên đáp án đã ghi. Nhánh kia dùng phần lịch sử đầu để khởi tạo phiên luyện mô phỏng.",
+        "en": "We order the event histories and split the data by learner. One branch evaluates recorded answers, while the other initializes simulated practice from the opening history."
+      }
+    },
+    {
+      "slide": 10,
+      "vi": "Thu thập dữ liệu",
+      "en": "Data Collection",
+      "cue": {
+        "vi": "Hai bộ ASSISTments cung cấp dữ liệu học toán, còn CodeWorkout bổ sung dữ liệu lập trình nhập môn. Các số trên slide được tính sau bước xử lý dữ liệu ban đầu, trước khi chọn cùng một nhóm người học để đánh giá.",
+        "en": "Two ASSISTments datasets supply mathematics records, and CodeWorkout adds introductory programming. The counts here follow initial preprocessing and come before matching learners for evaluation."
+      }
+    },
+    {
+      "slide": 11,
+      "vi": "Chọn mẫu và phân tích",
+      "en": "Sampling & Analytics",
+      "cue": {
+        "vi": "Các nhóm dùng chung để so sánh gồm 368 người học ở ASSISTments 2009, 332 ở ASSISTments 2017 và 100 ở CodeWorkout. Phần đánh giá dự đoán chính bắt đầu từ tương tác thứ hai. Mô phỏng cơ sở dùng mười tương tác đầu để khởi tạo.",
+        "en": "The matched cohorts contained 368 learners in ASSISTments 2009, 332 in ASSISTments 2017 and 100 in CodeWorkout. Primary prediction starts at the second event. The base simulation uses ten events for initialization."
+      }
+    },
+    {
+      "slide": 12,
+      "vi": "Phương pháp đề xuất",
+      "en": "Proposed Method",
+      "cue": {
+        "vi": "Ở mỗi bước, mô hình dự đoán khả năng trả lời đúng, quy tắc chọn một bài tập, rồi người học mô phỏng đưa ra câu trả lời và cập nhật trạng thái của mình.",
+        "en": "There are three roles at each step. The scorer predicts correctness, the policy picks an exercise, and the simulated learner generates a response and updates its state."
+      }
+    },
+    {
+      "slide": 13,
+      "vi": "Các mô hình theo dõi kiến thức dùng để chấm điểm",
+      "en": "Knowledge-Tracing Scorers",
+      "cue": {
+        "vi": "DKT, SAKT, AKT và simpleKT đều dự đoán xác suất trả lời đúng. Nhóm tôi dựa vào AUC trên tập xác thực để chọn bản lưu của từng mô hình, rồi giữ nguyên trọng số khi so sánh các lựa chọn bài tập.",
+        "en": "DKT, SAKT, AKT and simpleKT all predict the chance of a correct response. We select checkpoints using validation AUC and keep their weights fixed when comparing exercise choices."
+      }
+    },
+    {
+      "slide": 14,
+      "vi": "Môi trường người học BKT",
+      "en": "BKT Learner Environment",
+      "cue": {
+        "vi": "Trong BKT, mỗi kỹ năng ở trạng thái đã nắm hoặc chưa nắm. Bộ quan sát ước lượng trạng thái đó từ câu trả lời, vì người học có thể đoán đúng hoặc sơ suất trả lời sai.",
+        "en": "In BKT, each skill is either mastered or unmastered. The observer estimates that state from answers because learners can guess correctly or make a slip."
+      }
+    },
+    {
+      "slide": 15,
+      "vi": "Xác suất trả lời trong IRT",
+      "en": "IRT Response Probabilities",
+      "cue": {
+        "vi": "IRT kết hợp năng lực hiện tại của người học với độ khó của câu hỏi để mô phỏng câu trả lời. Xác suất mà môi trường dùng để tạo câu trả lời khác với điểm mô hình dự đoán cung cấp cho quy tắc chọn bài.",
+        "en": "IRT combines current proficiency with item difficulty to generate a response. The environment’s response probability is distinct from the predictor’s score used to choose an exercise."
+      }
+    },
+    {
+      "slide": 16,
+      "vi": "Học và quên trong IRT",
+      "en": "IRT Learning and Forgetting",
+      "cue": {
+        "vi": "Trong IRT, năng lực có thể giảm qua mỗi lượt luyện. Kỹ năng vừa luyện cũng được tăng thêm một mức. Nhóm tôi chọn mức học và mức quên dựa vào độ khớp của dự đoán trên tập phát triển.",
+        "en": "In IRT, proficiency can decay on every practice step. Practised skills also receive a learning increment. We selected learning and forgetting settings for predictive fit on the development data."
+      }
+    },
+    {
+      "slide": 17,
+      "vi": "Quy tắc chọn bài tập",
+      "en": "Exercise-Selection Policies",
+      "cue": {
+        "vi": "Chọn ngẫu nhiên là mốc so sánh. TC tìm bài có xác suất đúng gần 70% nhất. GEG ưu tiên bài mà người học dễ làm sai và có kỹ năng với tốc độ học ước lượng cao hơn.",
+        "en": "Random selection is our baseline. TC targets a 70% chance of success, while GEG favours exercises likely to be answered incorrectly when their skills have higher fitted learning rates."
+      }
+    },
+    {
+      "slide": 18,
+      "vi": "Lượt luyện tập với số bước cố định",
+      "en": "Fixed-Budget Rollout",
+      "cue": {
+        "vi": "Sau mười câu trả lời khởi động, mỗi quy tắc được dành ba mươi lượt luyện theo thiết kế cố định. Ở mỗi lượt, quy tắc chọn một trong tám bài. Câu hỏi đã dùng sẽ được loại khỏi các lượt chọn sau.",
+        "en": "After ten warm-up responses, each policy follows a fixed budget of thirty practice steps. It chooses from eight candidates per step, and a used question is excluded from later menus."
+      }
+    },
+    {
+      "slide": 19,
+      "vi": "Dừng theo ngưỡng thành thạo",
+      "en": "Mastery-Based Stopping",
+      "cue": {
+        "vi": "Quy tắc dừng dựa trên xác suất nắm vững kỹ năng do bộ quan sát ước lượng. Bài luyện tập trung có thể dừng khi kỹ năng đích đạt 95%. Để dừng toàn bộ bài luyện, mọi kỹ năng đích đều phải đạt ngưỡng này.",
+        "en": "Stopping uses the observer’s estimate of mastery. A focused lesson can stop at 95% for its target skill, whereas global stopping requires every target skill to reach that threshold."
+      }
+    },
+    {
+      "slide": 20,
+      "vi": "Triển khai và lượt chạy CSEDM",
+      "en": "Implementation and CSEDM Runs",
+      "cue": {
+        "vi": "Nhóm tôi lưu trọng số, cấu hình và các bảng mã để có thể chạy lại cùng những mô hình chấm điểm. Phần thí nghiệm bổ sung theo chương trình học CSEDM có 4.000 phiên mới và 4.000 lượt chạy lại.",
+        "en": "We archived model weights, settings and vocabularies so the same scorers could be run again. The CSEDM curriculum supplement has 4,000 new episodes and 4,000 replays."
+      }
+    },
+    {
+      "slide": 21,
+      "vi": "Sai số dự đoán và độ hiệu chuẩn",
+      "en": "Prediction Error and Calibration",
+      "cue": {
+        "vi": "Brier và RMSE đo mức sai lệch của xác suất dự đoán. ECE chia dự đoán thành mười khoảng rồi so xác suất dự đoán trung bình với tỷ lệ đúng quan sát được trong từng khoảng.",
+        "en": "Brier and RMSE measure the size of probability errors. ECE groups predictions into ten bins and compares their mean predictions with their observed success rates."
+      }
+    },
+    {
+      "slide": 22,
+      "vi": "Khả năng phân biệt và độ dao động giữa các lần chia dữ liệu",
+      "en": "Discrimination and Fold Variation",
+      "cue": {
+        "vi": "AUC chung xét cặp câu đúng và sai của cả tập. Chỉ số Rank xét các cặp ngay trong lịch sử từng người, nên một người chỉ trả lời đúng hoặc chỉ trả lời sai không đóng góp cặp nào.",
+        "en": "Global AUC considers correct–incorrect pairs across the whole panel. Rank compares answers within each learner, so a history with only correct or only incorrect answers contributes no pairs."
+      }
+    },
+    {
+      "slide": 23,
+      "vi": "Cách tính lợi ích và kiểm tra độ nhạy",
+      "en": "Utility and Sensitivity Formulas",
+      "cue": {
+        "vi": "Mức tiến bộ được tính từ ngay sau khởi động đến hết lượt luyện. Chúng tôi trừ mức tiến bộ khi chọn ngẫu nhiên và báo chênh lệch bằng điểm phần trăm.",
+        "en": "Gain is measured from the end of warm-up to the end of practice. We subtract the gain under random selection and report the difference in percentage points."
+      }
+    },
+    {
+      "slide": 24,
+      "vi": "Khoảng tin cậy đồng thời bằng lấy mẫu lại",
+      "en": "Simultaneous Bootstrap Intervals",
+      "cue": {
+        "vi": "Chúng tôi lấy mẫu lại 5.000 lần và giữ các chính sách đi theo cặp để so. Khoảng tin cậy đồng thời xét cả một nhóm phép so sánh, vì vậy phải đọc mỗi khoảng trong đúng nhóm đã xác định.",
+        "en": "We resample 5,000 times and keep policies paired for comparison. Simultaneous intervals account for a family of comparisons, so each interval is interpreted within its declared family."
+      }
+    },
+    {
+      "slide": 25,
+      "vi": "Kiến trúc hệ thống",
+      "en": "System Architecture",
+      "cue": {
+        "vi": "Trò chơi và cổng giảng viên, quản trị viên đều kết nối với máy chủ qua REST API. Máy chủ xử lý tài khoản, tiến độ, lớp học và nhật ký học tập, rồi lưu hoặc truy xuất dữ liệu cần thiết.",
+        "en": "The game and the instructor and admin portals connect to the backend through a REST API. The backend handles accounts, progress, classes and learning logs and stores or retrieves the necessary data."
+      }
+    },
+    {
+      "slide": 26,
+      "vi": "Vai trò và chức năng",
+      "en": "Actors & Features",
+      "cue": {
+        "vi": "Khách có thể chơi thử. Học viên đăng nhập để luyện tập và tham gia lớp. Giảng viên giao bài và theo dõi tiến độ, còn quản trị viên phụ trách quyền truy cập và nội dung được xuất bản.",
+        "en": "Guests can try the game, while signed-in learners practise and join classes. Instructors assign and track work, and administrators manage access and published content."
+      }
+    },
+    {
+      "slide": 27,
+      "vi": "Công nghệ sử dụng",
+      "en": "Technology Stack",
+      "cue": {
+        "vi": "Unity chạy trò chơi, React chạy các cổng web và Spring Boot xử lý logic ứng dụng. Phần nghiên cứu dùng Python và PyTorch. Trong nguyên mẫu, simpleKT dự đoán khả năng người học quyết định đúng ở lần đầu phải chọn có đổi chỗ hay không trong một bài Bubble Sort đang được cân nhắc.",
+        "en": "Unity runs the game, React powers the portals and Spring Boot handles application logic. The research uses Python and PyTorch. In the prototype, simpleKT estimates the chance of a correct first swap decision on a candidate Bubble Sort task."
+      }
+    },
+    {
+      "slide": 28,
+      "vi": "Chiến lược đánh giá",
+      "en": "Evaluation Strategy",
+      "cue": {
+        "vi": "Nhóm tôi đánh giá dự đoán bằng câu trả lời trong nhật ký, rồi đánh giá việc chọn bài trong hai môi trường mô phỏng. Chọn ngẫu nhiên và các quy tắc tham chiếu khác giúp giải thích mức tiến bộ của từng quy tắc.",
+        "en": "We evaluate predictions on logged answers and exercise choices in two simulated environments. Random selection and additional reference rules help us interpret each policy’s gains."
+      }
+    },
+    {
+      "slide": 29,
+      "vi": "Bố trí thí nghiệm",
+      "en": "Experimental Setup",
+      "cue": {
+        "vi": "Ba thí nghiệm lần lượt xem xét dự đoán, cách chọn thứ tự bài luyện và độ nhạy của kết quả. Các phép so sánh dùng cùng những người học đủ điều kiện.",
+        "en": "The three experiments cover prediction, sequencing and sensitivity. They use matched eligible learners so the comparisons share a common basis."
+      }
+    },
+    {
+      "slide": 30,
+      "vi": "Kết quả",
+      "en": "Results",
+      "cue": {
+        "vi": "AKT có AUC cao nhất trên cả ba bộ dữ liệu. Trong IRT, trên hai bộ toán, xác suất trả lời đúng kỳ vọng giảm ít hơn với cả bốn cách dùng GEG so với chọn ngẫu nhiên. Trên CodeWorkout, xác suất này tăng với GEG nhưng tăng ít hơn so với chọn ngẫu nhiên.",
+        "en": "AKT led on AUC across all three datasets. Under IRT, all four GEG policies lost less than random practice on both maths datasets. On CodeWorkout their expected correctness rose, but by less than random practice."
+      }
+    },
+    {
+      "slide": 31,
+      "vi": "Phân tích",
+      "en": "Analysis",
+      "cue": {
+        "vi": "Ở ASSISTments 2009, SAKT hơn DKT 0,0634 điểm phần trăm khi dùng GEG trong BKT. Đây là một chênh lệch nhỏ. Trên cả hai bộ toán, chưa có bằng chứng rõ TC hơn chọn ngẫu nhiên trong BKT.",
+        "en": "On ASSISTments 2009, SAKT exceeded DKT by 0.0634 percentage points with GEG in BKT. The difference is small, and none of the BKT math comparisons established a TC advantage over random."
+      }
+    },
+    {
+      "slide": 32,
+      "vi": "So sánh",
+      "en": "Comparison",
+      "cue": {
+        "vi": "Trên ASSISTments 2009, GEG dùng điểm dự đoán của BKT cho mức tiến bộ cao hơn chọn ngẫu nhiên 0,609 điểm phần trăm. Mô hình BKT đối chứng này cùng họ với mô hình mô phỏng và được ước lượng từ dữ liệu của toàn bộ người học trong tập phát triển.",
+        "en": "On ASSISTments 2009, BKT-scored GEG gained 0.609 percentage points over random. The control shares the simulator family and was fitted on all development learners."
+      }
+    },
+    {
+      "slide": 33,
+      "vi": "Các phát hiện chính",
+      "en": "Key Findings",
+      "cue": {
+        "vi": "AKT dẫn đầu về AUC, nhưng trong BKT chỉ một trong 12 đối chiếu trực tiếp giữa các mô hình nơ-ron dùng GEG trên hai bộ toán cho biết rõ chiều chênh lệch. Ở ASSISTments 2009, dừng sớm trong BKT tiết kiệm 17 câu nhưng mức thành thạo của kỹ năng đang luyện giảm 2,17 điểm phần trăm so với luyện đủ lượt.",
+        "en": "AKT led on AUC, yet only one of twelve direct neural GEG comparisons had a clear direction in BKT across the two maths datasets. In ASSISTments 2009, early stopping in BKT saved 17 questions and reduced mastery of the practised skill by 2.17 percentage points relative to the full lesson."
+      }
+    },
+    {
+      "slide": 34,
+      "vi": "Hạn chế",
+      "en": "Limitations",
+      "cue": {
+        "vi": "Kết quả phụ thuộc vào nhóm người học đủ điều kiện, các mô hình đã huấn luyện và giả định về học và quên. Dữ liệu hiện có chưa cho biết người học AlgoVenture ngoài thực tế sẽ tiến bộ bao nhiêu.",
+        "en": "Results depend on eligible learners, the fitted models and assumptions about learning and forgetting. The available data do not tell us how much actual AlgoVenture learners would improve."
+      }
+    },
+    {
+      "slide": 35,
+      "vi": "Hướng phát triển",
+      "en": "Future Work",
+      "cue": {
+        "vi": "Bước tiếp theo, nhóm tôi sẽ huấn luyện lại mô hình từ các lần khởi tạo độc lập. Để kiểm tra các giả định, nhóm dự kiến dùng bài đánh giá chung và đo xem sau một thời gian người học còn nhớ được bao nhiêu. Cách chọn bài cấu trúc dữ liệu và thuật toán cũng cần được đánh giá với người học thật.",
+        "en": "Next, we would train with independent initializations and check the assumptions using common assessments and delayed retention. DSA exercise choices also need evaluation with real learners."
+      }
+    },
+    {
+      "slide": 36,
+      "vi": "Kế hoạch trình diễn",
+      "en": "Demo Plan",
+      "cue": {
+        "vi": "Phần trình diễn có bốn quy trình. Nhóm tôi sẽ mở khóa một bài học trên bản đồ, xem lại những câu chưa trả lời đúng, theo dõi bài đã giao và dùng trạng thái xuất bản của bài học để kiểm soát việc bắt đầu lượt làm mới.",
+        "en": "The demo shows four workflows. We unlock a map lesson, review missed answers, track assigned work and use lesson publication to control new attempts."
+      }
+    },
+    {
+      "slide": 37,
+      "vi": "WF-01 · Hoàn thành bài và chọn nhiệm vụ tiếp theo",
+      "en": "WF-01 · Complete a lesson and choose the next task",
+      "cue": {
+        "vi": "Tôi bắt đầu với một bài Bubble Sort đã mở, hoàn thành bài rồi kiểm tra kết quả đã được xác thực. Khi đạt điều kiện hoàn thành, người học có thể mở khóa bài kế tiếp đủ điều kiện. Họ cũng có thể yêu cầu luyện thêm khi có bài.",
+        "en": "I start with an available Bubble Sort lesson, finish it and check the verified result. Meeting completion conditions can unlock the next eligible lesson, and extra practice can be requested when available."
+      }
+    },
+    {
+      "slide": 38,
+      "vi": "WF-01 · Sơ đồ hoạt động",
+      "en": "WF-01 · Activity diagram",
+      "cue": {
+        "vi": "Sơ đồ cho thấy hai quyết định riêng. Điều kiện hoàn thành quyết định người học có được mở bài trên bản đồ hay không. Việc có bài Bubble Sort để luyện thêm phụ thuộc vào lịch sử làm bài đã chấm và việc hệ thống có gợi ý hay không.",
+        "en": "The diagram shows two separate decisions. Completion conditions govern map access, while scored history and recommendation availability determine whether extra Bubble Sort practice is offered."
+      }
+    },
+    {
+      "slide": 39,
+      "vi": "WF-02 · Khám phá thuật toán và tự kiểm tra kỹ năng trong Sandbox",
+      "en": "WF-02 · Explore algorithms and test your skills in Sandbox",
+      "cue": {
+        "vi": "Trong Sandbox, học viên có thể xem từng bước của một thuật toán, so hai thuật toán trên cùng đầu vào hoặc làm mười câu tự kiểm tra. Sau lượt kiểm tra, học viên có thể xem lại câu sai và câu bỏ qua.",
+        "en": "Sandbox lets learners step through one algorithm, compare two on the same input or take a ten-question self-test. They can review incorrect and unanswered questions afterward."
+      }
+    },
+    {
+      "slide": 40,
+      "vi": "WF-02 · Sơ đồ hoạt động",
+      "en": "WF-02 · Activity diagram",
+      "cue": {
+        "vi": "Khi người học chọn một phương án, câu trả lời vẫn chờ gửi. Sau khi họ nhấn gửi, hệ thống chấm câu trả lời và cho phép họ làm tiếp hoặc xem lại phiên hiện tại.",
+        "en": "Choosing an option leaves the answer pending until the learner submits it. The system then grades it and lets the learner continue or review the current session."
+      }
+    },
+    {
+      "slide": 41,
+      "vi": "WF-03 · Giao thử thách và theo dõi kết quả lớp",
+      "en": "WF-03 · Assign challenges and track class results",
+      "cue": {
+        "vi": "Giảng viên giao hai bài học đã xuất bản cho những thành viên được chọn trong lớp. Khi một học viên hoàn thành hợp lệ một bài, báo cáo ghi nhận người đó đã hoàn thành một trong hai bài được giao.",
+        "en": "The instructor assigns two published lessons to selected class members. Once a learner validly completes one, the report records one out of two for that learner on that assignment."
+      }
+    },
+    {
+      "slide": 42,
+      "vi": "WF-03 · Sơ đồ hoạt động",
+      "en": "WF-03 · Activity diagram",
+      "cue": {
+        "vi": "Sơ đồ cho thấy hạn nộp ảnh hưởng thế nào đến tiến độ được ghi nhận. Hoàn thành bài hợp lệ và đúng hạn thì số bài đã hoàn thành tăng lên. Nếu nộp muộn, con số đó giữ nguyên.",
+        "en": "The diagram shows how the deadline affects recorded progress. A valid on-time completion advances the count, while a late submission leaves the previous count intact."
+      }
+    },
+    {
+      "slide": 43,
+      "vi": "WF-04 · Cấu hình và kiểm tra trạng thái xuất bản bài học",
+      "en": "WF-04 · Configure a lesson and verify publication",
+      "cue": {
+        "vi": "Tôi lưu thay đổi trên một bài đang có, mở lại cấu hình rồi làm mới Unity trước khi kiểm tra lượt mới. Quy trình đó cho thấy cài đặt quản trị đã tới ứng dụng của học viên.",
+        "en": "I save changes to an existing lesson, reopen its configuration and refresh Unity before checking a new attempt. This verifies that the saved settings reach the learner application."
+      }
+    },
+    {
+      "slide": 44,
+      "vi": "WF-04 · Sơ đồ hoạt động",
+      "en": "WF-04 · Activity diagram",
+      "cue": {
+        "vi": "Dùng cùng một học viên và cùng một bài học giúp xem riêng tác động của trạng thái xuất bản. Sau khi ngừng xuất bản bài và làm mới ứng dụng, học viên không thể bắt đầu lượt làm mới. Tiến độ đã ghi vẫn được giữ lại.",
+        "en": "Using the same learner and lesson isolates the effect of publication. After unpublishing and refreshing the app, new attempts are blocked and recorded progress remains."
+      }
+    },
+    {
+      "slide": 45,
+      "vi": "Cảm ơn mọi người đã lắng nghe!",
+      "en": "Thank you for listening!",
+      "cue": {
+        "vi": "Nhóm tôi kết luận rằng cần đánh giá cả dự đoán lẫn quyết định chọn bài. Chúng tôi xin nhận câu hỏi về kết quả mô phỏng và những điểm còn cần kiểm chứng với người học thật.",
+        "en": "Our conclusion is that both predictions and exercise-selection decisions deserve evaluation. We welcome questions about what the simulations showed and what still needs testing with real learners."
+      }
+    }
+  ],
+  "chapters": [
+    [
+      1,
+      8,
+      "Vấn đề và mục tiêu",
+      "Problem and objectives"
+    ],
+    [
+      9,
+      24,
+      "Phương pháp nghiên cứu",
+      "Research methods"
+    ],
+    [
+      25,
+      29,
+      "Hệ thống và thực nghiệm",
+      "System and experiments"
+    ],
+    [
+      30,
+      35,
+      "Kết quả và giới hạn",
+      "Results and limitations"
+    ],
+    [
+      36,
+      45,
+      "Trình diễn và kết luận",
+      "Demo and closing"
+    ]
+  ],
+  "reports": [
+    {
+      "id": "R1",
+      "title": "Report 1 · Giới thiệu đề tài",
+      "english_title": "Project introduction",
+      "href": "https://drive.google.com/file/d/1YNIEql07DB5abtashApy45MdmbkBzjO-/view"
+    },
+    {
+      "id": "R2",
+      "title": "Report 2 · Đề xuất và kế hoạch nghiên cứu",
+      "english_title": "Research proposal and plan",
+      "href": "https://drive.google.com/file/d/1jjSqnWy6M_PUEFt2qXTRM7wg8rgG3KrZ/view"
+    },
+    {
+      "id": "R3",
+      "title": "Report 3 · Tổng quan tài liệu",
+      "english_title": "Literature review",
+      "href": "https://drive.google.com/file/d/1_g84wQiKGG2-yqR4s8M5pnbkhvQh71D9/view"
+    },
+    {
+      "id": "R4",
+      "title": "Report 4 · Phương pháp nghiên cứu",
+      "english_title": "Methodology",
+      "href": "https://drive.google.com/file/d/12KI7mWxwlNjwI0BOvypmqhfSIiAJYbXE/view"
+    },
+    {
+      "id": "R5",
+      "title": "Report 5 · Thực nghiệm và kết quả",
+      "english_title": "Experiments and results",
+      "href": "https://drive.google.com/file/d/1imehr0k-Ji0B9cG6qBf3hTlLeq2BMOc8lXNEyvmrfUU/view"
+    },
+    {
+      "id": "R6",
+      "title": "Report 6 · Thảo luận và hướng phát triển",
+      "english_title": "Discussion and future work",
+      "href": "https://drive.google.com/file/d/1l4ETpN_aUV5R1rmdxX4FR1xr1roewwJy/view"
+    }
+  ],
+  "deck_url": "https://www.canva.com/design/DAHa4vKLq6Y/view"
+}

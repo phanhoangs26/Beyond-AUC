@@ -1,5 +1,7 @@
 # Chuyển nguồn nghiên cứu sang Revised · 30/11/2026
 
+Ghi chú ngày 02/12/2026: phần hỏi đáp trong lịch sử dưới đây đã được thay bằng bộ 119 câu do người dùng cung cấp. Xem `DEFENSE_BANK_IMPORT.md` cho trạng thái hiện hành; phần nghiên cứu vẫn theo PDF Revised.
+
 ## Nguồn chính
 
 Chỉ dùng `Beyond_AUC_Revised.pdf`, 8 trang, SHA-256 `1a6c55ba7b8946cdf8ddce58631476167b1af296972d26d461275fd162657784`.

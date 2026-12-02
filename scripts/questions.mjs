@@ -1,21 +1,32 @@
 import fs from 'node:fs';
 import path from 'node:path';
+
 export function attachQuestions(data,project){
  const catalog=JSON.parse(fs.readFileSync(path.join(project,'content/questions_vi.json'),'utf8'));
- if(catalog.canonical_sha256!==data.meta.canonicalSha256)throw Error('Hỏi đáp không cùng bản chuẩn');
- const sets={claim_ids:new Set(data.claims.map(x=>x.id)),formula_ids:new Set(data.formulas.map(x=>x.id)),term_ids:new Set(data.terms.map(x=>x.id)),gap_ids:new Set(data.gaps.map(x=>x.id)),lesson_ids:new Set(data.lessons.map(x=>x.id))};
- const seen=new Set();
+ const original=JSON.parse(fs.readFileSync(path.join(project,'content/defense/source.json'),'utf8'));
+ const receipt=JSON.parse(fs.readFileSync(path.join(project,'content/defense/import-receipt.json'),'utf8'));
+ if(catalog.source?.id!=='ALGOVENTURE-HTML'||catalog.source.sha256!==original.source.sha256||catalog.source.sha256!==receipt.source_sha256)throw Error('Nguồn bộ hỏi đáp không khớp');
+ const input=new Map(original.questions.map(q=>[q.id,q])),seen=new Set(),represented=new Set();
+ const counts={slide:0,general:0,critical:0};
  for(const q of catalog.questions){
-  if(seen.has(q.id)||!q.question||!q.short_answer||!q.answer?.length||!q.claim_ids.length)throw Error('Câu hỏi thiếu nội dung hoặc trùng mã: '+q.id);seen.add(q.id);
-  for(const [field,ids] of Object.entries(sets))for(const id of q[field]||[])if(!ids.has(id))throw Error('Liên kết hỏi đáp hỏng: '+q.id+' / '+id);
-  for(const ref of q.source_refs)if(ref.source_id!==data.meta.canonicalSourceId||!ref.paper_pages.length||ref.paper_pages.some(p=>p<1||p>data.meta.paperPages))throw Error('Câu hỏi thiếu định vị nguồn: '+q.id);
-  if(catalog.answer_style==='direct'){
-   if(q.answer.length!==1||q.answer[0]!==q.short_answer)throw Error('Cần một câu trả lời trực tiếp: '+q.id);
-   if(q.kind==='critical'&&!q.question.startsWith('Vì sao '))throw Error('Phản biện cần hỏi Vì sao: '+q.id);
+  if(seen.has(q.id)||!/^AV-\d{3}$/.test(q.id)||!q.question||!q.short_answer||q.answer?.length!==1||q.answer[0]!==q.short_answer)throw Error('Câu hỏi thiếu/trùng nội dung: '+q.id);
+  seen.add(q.id);
+  if(!Object.hasOwn(counts,q.kind))throw Error('Nhóm không hợp lệ: '+q.id);counts[q.kind]++;
+  if(!q.source_refs?.length||!q.origins?.length)throw Error('Câu hỏi thiếu nguồn: '+q.id);
+  for(const ref of q.source_refs){if(!ref.source_id||!ref.locator||!ref.title)throw Error('Thiếu định vị nguồn: '+q.id);if(ref.href&&!/^https:\/\//.test(ref.href))throw Error('Đường dẫn nguồn không an toàn: '+q.id)}
+  for(const origin of q.origins){
+   const src=input.get(origin.question_id);
+   if(!src||represented.has(src.id))throw Error('Thiếu hoặc gán trùng câu nguồn: '+q.id);
+   represented.add(src.id);
+   if(q.question!==src.vi[0].trim()||q.answer[0]!==src.vi[1].trim()||q.context!==(src.context?.vi||'').trim())throw Error('Nội dung tiếng Việt lệch bộ chuẩn: '+q.id);
+   if(q.english?.question!==src.en[0].trim()||q.english?.answer?.[0]!==src.en[1].trim()||q.english?.context!==(src.context?.en||'').trim())throw Error('Nội dung tiếng Anh lệch bộ chuẩn: '+q.id);
+   if(origin.source_label!==src.source||origin.slide!==(src.slide??null))throw Error('Nguồn/slide lệch: '+q.id);
   }
  }
- const general=catalog.questions.filter(q=>q.kind==='general').length,critical=catalog.questions.filter(q=>q.kind==='critical').length;
- if(general<60||critical<10)throw Error('Cần ít nhất 60 câu nền tảng và 10 phản biện riêng');
- data.questions=catalog.questions;data.questionMeta={general,critical,total:catalog.questions.length,answerStyle:catalog.answer_style,priorityNote:catalog.critical_priority_note};
+ if(represented.size!==input.size||catalog.questions.length!==receipt.imported_questions||JSON.stringify(counts)!==JSON.stringify(catalog.counts))throw Error('Mất câu hỏi hoặc sai số lượng sau hợp nhất');
+ if(JSON.stringify(catalog.slides)!==JSON.stringify(original.slides))throw Error('Mất tiêu đề/bối cảnh slide gốc');
+ data.questions=catalog.questions;
+ data.questionMeta={...counts,total:catalog.questions.length,languages:catalog.languages,answerStyle:catalog.answer_style,source:catalog.source,deckNumberingNote:catalog.deck.numbering_note};
+ data.qaSlides=catalog.slides;data.qaChapters=catalog.chapters;data.qaReports=catalog.reports;data.qaDeck=catalog.deck;
  return data;
 }
